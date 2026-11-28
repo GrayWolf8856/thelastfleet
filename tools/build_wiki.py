@@ -480,7 +480,8 @@ def build_items(a, images):
         pics = [p for p in dir_pics(folder) if not skip.search(os.path.basename(p))]
         if status == 'notused': return []
         out = pick_loaded(pics, 3)
-        it['_captions'] = {p: 'fully loaded' for p in out if LOADED.search(os.path.basename(p))}
+        # "loadedCaption": what the loaded views show, e.g. "fully loaded, a gun on every mount" (the renders of 28 Nov 2026)
+        it['_captions'] = {p: clean(o.get('loadedCaption') or 'fully loaded', cid) for p in out if LOADED.search(os.path.basename(p))}
         for x in o.get('extraPictures') or []:
             p = os.path.join(folder, x['file'])
             if os.path.isfile(p):
@@ -682,7 +683,7 @@ def make_pictures(items, images):
             rel = images.make(p, 'runners/img/%s/%s-%d.jpg' % (sec, base, n), crop=crop)
             cap = 'Render of the %s model' % ('final' if it['status'] == 'final' else 'current')
             if caps.get(p): cap += ', ' + caps[p]
-            it['pictures'].append(dict(src=rel, caption=cap, alt='The %s%s' % (it['name'], ', fully loaded' if caps.get(p) == 'fully loaded' else '')))
+            it['pictures'].append(dict(src=rel, caption=cap, alt='The %s%s' % (it['name'], (', ' + caps[p]) if (caps.get(p) or '').startswith('fully loaded') else '')))
         for mk, p in it.pop('_candidates', []) or []:
             rel = images.make(p, 'runners/img/%s/%s-%s.jpg' % (sec, base, mk))
             it['pictures'].append(dict(src=rel, caption='Candidate by %s' % MAKERS.get(mk, mk), alt='%s, candidate by %s' % (it['name'], MAKERS.get(mk, mk))))
@@ -699,6 +700,8 @@ def make_pictures(items, images):
         if renders:
             first = renders[0]['src']
             it['thumb'] = images.make(os.path.join(images.out, first), 'runners/img/thumb/%s.jpg' % base, maxpx=480, quality=72) if not images.dry else first
+            if sec == 'ships':   # the fleet table's picture: bigger than the list thumbnail, sharp on a phone held close
+                it['row_img'] = images.make(os.path.join(images.out, first), 'runners/img/fleet/%s.jpg' % base, maxpx=800, quality=74) if not images.dry else first
         elif th and os.path.isfile(th) and it['status'] != 'notused':
             it['thumb'] = images.make(th, 'runners/img/thumb/%s.jpg' % base, maxpx=480, quality=80)
 
@@ -853,6 +856,8 @@ def render_section(key, items, a, chrome, by_id):
     for i in items: counts[i['status']] = counts.get(i['status'], 0) + 1
     summary = ' · '.join('%s %d' % (STATUS[k][0], n) for k, n in sorted(counts.items(), key=lambda kv: STATUS[kv[0]][2]))
     body = ['    <h1 class="h-st">%s</h1>' % esc(title), '    <p class="wiki-lead">%s</p>' % esc(blurb), '    <p class="ship-meta">%d in all · %s</p>' % (len(items), esc(summary))]
+    if key == 'ships':
+        body.append('<p class="lore-link"><a class="btn" href="fleet.html">See the whole fleet in one table: pictures and every stat</a></p>')
     if len(groups) > 1:
         body.append('<nav class="cls-jump">%s</nav>' % ''.join('<a href="#%s">%s</a>' % (g[0], re.sub(r'<[^>]+>', '', g[1])) for g in groups))
     if key == 'bounties':
@@ -862,6 +867,72 @@ def render_section(key, items, a, chrome, by_id):
             gk, gn if '<' in gn else esc(gn), ('<p>%s</p>' % esc(gb)) if gb else '', ''.join(card_html(i, item_url(i), sub, W) for i, sub in rows)))
     crumbs = [('Wiki', '../../index.html'), ('Runners', '../index.html'), (title, None)]
     return page(chrome, 3, '%s — Runners' % title, '%s of Runners, The Last Fleet: %s' % (title, blurb), crumbs, '\n    '.join(body), kick='Runners')
+
+
+MOUNT_SIZES = [('small', 'S', 'small'), ('medium', 'M', 'medium'), ('large', 'L', 'large'), ('main-gun', 'MG', 'main-gun barbette')]
+# Her sheet's rows, sorted into the fleet table's four groups. Rows not named here go under Gear.
+FT_CARGO = ['Containers on deck', 'Pallet places', 'Hidden pallets', 'Scrap', 'Below deck', 'Fish hold']
+FT_SKIP = {'Size', 'Speed / hull', 'Price', 'Weapon mounts', 'Built on'}
+
+
+def mounts_html(text):
+    """'9: 4 small, 3 medium, 2 large' -> the total and one chip per gun size (S/M/L/MG), with the rest of the note."""
+    m = re.match(r'\s*(\d+)\s*:?\s*(.*)', text or '')
+    if not m: return md_inline(text)
+    chips = ''.join('<i class="mt mt-%s" title="%d %s">%d%s</i>' % (cls.lower(), int(n.group(1)), word, int(n.group(1)), cls)
+                    for key, cls, word in MOUNT_SIZES for n in [re.search(r'(\d+)\s+%s' % key, m.group(2))] if n)
+    note = re.sub(r'^[\d\s,a-z-]*?(small|medium|large|main-gun barbettes?)(,\s*\d+\s+(small|medium|large|main-gun barbettes?))*\s*', '', m.group(2)).strip(' ,')
+    return '<b class="ft-big">%s</b> %s%s' % (m.group(1), chips, (' <span class="ft-note">%s</span>' % md_inline(note.strip('()'))) if note else '')
+
+
+def render_fleet_table(items, chrome):
+    """runners/ships/fleet.html: every player ship on one page, her fully loaded picture on the left and her whole
+    sheet on the right (Kyle, 28 Nov 2026: "a table view ... the ship picture in the left and all the information to the right")."""
+    W = '../../'; body = []
+    ships = [i for i in items if i['section'] == 'ships']
+    body += ['    <h1 class="h-st">The fleet table</h1>',
+             '    <p class="wiki-note">Runners is in development. Details will change.</p>',
+             '    <p class="wiki-lead">Every ship a runner can own, side by side: her picture fully loaded, with a gun on every mount, and her whole sheet. Tap a ship for her own page.</p>',
+             '    <p class="ship-meta">%d ships · 5 classes · <a href="index.html">Back to the ship cards</a></p>' % len(ships),
+             '<nav class="cls-jump">%s</nav>' % ''.join('<a href="#%s">%s</a>' % (ck, cn) for ck, cn, _ in CLASSES),
+             '<p class="ft-key"><i class="mt mt-s">S</i> small mount <i class="mt mt-m">M</i> medium <i class="mt mt-l">L</i> large <i class="mt mt-mg">MG</i> main-gun barbette'
+             ' · 8 pallets fill one 20 ft container · the guns in the pictures are examples: a runner buys and fits her own.</p>']
+    for ck, cn, cb in CLASSES:
+        g = sorted([i for i in ships if i['cls'].lower() == ck], key=lambda i: (i['level'] or 0, i['id']))
+        if not g: continue
+        rows = []
+        for it in g:
+            t = dict(it['table'])
+            sh = re.match(r'\s*(\d+)\s*m/s,\s*([\d,]+)\s*HP', t.get('Speed / hull', '') or '')
+            head = [('Hull', '%s HP' % sh.group(2) if sh else None), ('Top speed', '%s m/s' % sh.group(1) if sh else None),
+                    ('Price', md_inline(t.get('Price'))), ('Size', md_inline(t.get('Size')))]
+            cargo = [(k, md_inline(t[k])) for k in FT_CARGO if t.get(k)]
+            gear = [(k, md_inline(v)) for k, v in it['table'] if k not in FT_SKIP and k not in FT_CARGO and v]
+            parent = it.get('parent')
+            pic = ('<img src="%s" alt="The %s, fully loaded" loading="lazy" width="800" height="500">' % (esc(W + it['row_img']), esc(it['name']))
+                   if it.get('row_img') else '<span class="noimg">Picture to come</span>')
+            def dl(rows_, cls=''):
+                rows_ = [(k, v) for k, v in rows_ if v]
+                return '<dl class="ft-dl%s">%s</dl>' % (cls, ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (esc(k), v) for k, v in rows_)) if rows_ else ''
+            rows.append('''<article class="ft-row" id="%s">
+  <a class="ft-pic" href="%s">%s</a>
+  <div class="ft-info">
+    <h3><a href="%s">%s</a> <small>%s · Level %s%s</small> %s</h3>
+    %s
+    %s
+    <h4>Cargo</h4>%s
+    <h4>Weapons</h4><p class="ft-guns">%s</p>
+    %s
+  </div>
+</article>''' % (esc(slug(it['name'])), esc(item_url(it)), pic, esc(item_url(it)), esc(it['name']), esc(it['id']), esc(it['level']),
+                 ' · built on the %s' % esc(next((s['name'] for s in ships if s['id'] == parent), '')) if parent else '', pill(it['status']),
+                 ('<p class="ft-lead">%s</p>' % md_inline(it['quote'])) if it.get('quote') else '',
+                 dl(head, ' ft-head'), dl(cargo), mounts_html(t.get('Weapon mounts')),
+                 ('<h4>Gear</h4>' + dl(gear)) if gear else ''))
+        body.append('<section class="cls" id="%s"><h2>%s <small class="ft-count">%d ships</small></h2><p>%s</p>%s</section>' % (ck, esc(cn), len(g), esc(cb), '\n'.join(rows)))
+    crumbs = [('Wiki', '../../index.html'), ('Runners', '../index.html'), ('Player ships', 'index.html'), ('Fleet table', None)]
+    return page(chrome, 3, 'The fleet table — Runners', 'Every Runners player ship on one page: fully loaded pictures, hull, speed, price, cargo, holds, weapon mounts and gear.',
+                crumbs, '\n    '.join(body), kick='Runners · Player ships').replace('<main id="main" class="wiki">', '<main id="main" class="wiki wiki-wide">', 1)
 
 
 def render_runners_home(items, a, chrome, built):
@@ -900,6 +971,7 @@ def render_wiki_home(items, chrome):
     <ul class="wiki-sections">
       <li><a href="runners/index.html"><b>Runners</b><span>Every ship and piece of gear: %d entries, %d with a final model.</span></a></li>
       <li><a href="runners/ships/index.html"><b>Runners: player ships</b><span>The 38 ships a runner can buy, by class.</span></a></li>
+      <li><a href="runners/ships/fleet.html"><b>Runners: the fleet table</b><span>Every player ship on one page, fully loaded, with her stats.</span></a></li>
       <li><span class="soon"><b>Artemis Protocol</b><span>Coming later.</span></span></li>
       <li><span class="soon"><b>Runners Lite</b><span>Coming later.</span></span></li>
     </ul>
@@ -942,6 +1014,7 @@ def main():
         if not g: continue
         pages['runners/%s/index.html' % k] = render_section(k, g, a, chrome, by_id)
         for i in g: pages['runners/%s/%s' % (k, item_url(i))] = render_item(i, a, chrome, by_id)
+    pages['runners/ships/fleet.html'] = render_fleet_table(items, chrome)
     status = dict(title='The Last Fleet wiki: Runners status', updated=datetime.datetime.now().astimezone().isoformat(timespec='seconds'),
                   statuses={k: v[0] for k, v in STATUS.items()},
                   items=[{k: i.get(k) for k in ('id', 'section', 'name', 'cls', 'level', 'faction', 'status', 'decided', 'sha256') + (('maker', 'version') if a.show_makers else ()) if i.get(k) is not None}

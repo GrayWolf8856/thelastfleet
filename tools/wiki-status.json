@@ -7,7 +7,7 @@
     "Containers on deck": "7 × 20 ft, one high"
    },
    "decidedBy": "Kyle, 14 Nov 2026: the Corvette costs 26,000 CR (World Atlas, Ships); Kyle, 27 Nov 2026: warships carry more cargo, one high (World Atlas, Ships)",
-   "pictures": "wiki-renders/loaded-approved/S-13-corvette",
+   "pictures": "wiki-renders/fully-loaded/S-13-corvette",
    "works": [
     "Cargo: 7 × 20 ft containers, one high so every gun fires clear over them: 4 across behind the bridge and 3 on the stern deck. Plus 2 pallets on deck. A crane at the berth lifts cargo on and off from above; nothing rolls on.",
     "Below deck: stores hold, 30 units. A deck hatch opens onto it and the crane works straight down through the hatch.",
@@ -15,7 +15,9 @@
     "Fighting: 9 weapon mounts (4 small, 3 medium, 2 large). The player buys and fits the guns; each one trains and fires on its own pad.",
     "Handling: 38 m/s top speed, 1100 hull points."
    ],
-   "quote": "All-round warship: a strong hull, two large guns, seven containers and a stores hold."
+   "quote": "All-round warship: a strong hull, two large guns, seven containers and a stores hold.",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "P-TOL-3": {
    "status": "approved",
@@ -103,7 +105,7 @@
    "status": "approved",
    "decided": "2026-11-26",
    "decidedBy": "Kyle, 17 Nov 2026: the starter is the Rust bucket, her own model. In both games since 18 Nov 2026 (Runners PR #75; Lite has the same model). Kyle, 25 Nov 2026: give her her own card, since every player starts in her. Kyle, 25 Nov 2026 (World Atlas, Storage): \"The starter Rust bucket carries one container plus her three pallet places (was three pallets only)\". Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"",
-   "pictures": "wiki-renders/container-deck-other-ships/S-00-rust-bucket/v2",
+   "pictures": "wiki-renders/fully-loaded/S-00-rust-bucket",
    "quote": "The boat every player starts in: a Scrapper that was due for the scrapyard. Booker gives the Runner a boat nobody wanted.",
    "look": "The Scrapper run down: bent rails, the wheelhouse roof rusted through, the windows boarded up, and rust streaks and patched plating from bow to stern.",
    "works": [
@@ -122,7 +124,9 @@
     "Containers on deck": "1 × 20 ft",
     "Pallet places": "3"
    },
-   "atlas": "Starter: the player's Scrapper is the **Rust bucket**, her own model: the approved Scrapper made into a boat that was due for the scrapyard: bent rails, roof rusted through, windows boarded up. Booker gives the Runner a boat nobody wanted. The clean Scrapper is the one you can buy. Because she's in bad shape the Rust bucket is slightly slower and weaker: 45 m/s and 90 hull points (clean Scrapper 48 m/s, 100)."
+   "atlas": "Starter: the player's Scrapper is the **Rust bucket**, her own model: the approved Scrapper made into a boat that was due for the scrapyard: bent rails, roof rusted through, windows boarded up. Booker gives the Runner a boat nobody wanted. The clean Scrapper is the one you can buy. Because she's in bad shape the Rust bucket is slightly slower and weaker: 45 m/s and 90 hull points (clean Scrapper 48 m/s, 100).",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-01": {
    "quote": "The clean Scrapper: the starter Rust bucket rebuilt at ARI's yard. Picks up loose scrap and carries one container and a few pallets. Cannot tow.",
@@ -141,11 +145,13 @@
     "Containers on deck": "1 × 20 ft"
    },
    "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\" Kyle, 17 Nov 2026: the starter is the Rust bucket; the clean Scrapper is the one you can buy (game: scrapper_refit, 500 CR, 48 m/s, 100 HP).",
-   "pictures": "wiki-renders/container-deck-other-ships/S-01-scrapper/v2",
-   "decided": "2026-11-26"
+   "pictures": "wiki-renders/fully-loaded/S-01-scrapper",
+   "decided": "2026-11-26",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-19": {
-   "pictures": "wiki-renders/container-deck-other-ships/S-19-recovery-workboat/v2",
+   "pictures": "wiki-renders/fully-loaded/S-19-recovery-workboat",
    "facts": {
     "Containers on deck": "2 × 20 ft"
    },
@@ -159,10 +165,12 @@
     "Handling: 38 m/s top speed, 200 hull points."
    ],
    "decided": "2026-11-26",
-   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\""
+   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-20": {
-   "pictures": "wiki-renders/container-deck-other-ships/S-20-salvage-launch/v2",
+   "pictures": "wiki-renders/fully-loaded/S-20-salvage-launch",
    "facts": {
     "Containers on deck": "1 × 20 ft"
    },
@@ -175,10 +183,12 @@
     "Handling: 40 m/s top speed, 160 hull points."
    ],
    "decided": "2026-11-26",
-   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\""
+   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-21": {
-   "pictures": "wiki-renders/container-deck-other-ships/S-21-salvage-tender/v2",
+   "pictures": "wiki-renders/fully-loaded/S-21-salvage-tender",
    "facts": {
     "Containers on deck": "3 × 20 ft"
    },
@@ -193,10 +203,12 @@
     "Handling: 34 m/s top speed, 400 hull points."
    ],
    "decided": "2026-11-26",
-   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\""
+   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-22": {
-   "pictures": "wiki-renders/container-deck-other-ships/S-22-barge-hound/v2",
+   "pictures": "wiki-renders/fully-loaded/S-22-barge-hound",
    "facts": {
     "Containers on deck": "2 × 20 ft"
    },
@@ -210,10 +222,12 @@
     "Handling: 33 m/s top speed, 450 hull points."
    ],
    "decided": "2026-11-26",
-   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\""
+   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-23": {
-   "pictures": "wiki-renders/container-deck-other-ships/S-23-atlas/v2",
+   "pictures": "wiki-renders/fully-loaded/S-23-atlas",
    "facts": {
     "Containers on deck": "8 × 20 ft"
    },
@@ -228,10 +242,12 @@
     "Handling: 30 m/s top speed, 1000 hull points."
    ],
    "decided": "2026-11-26",
-   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\""
+   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-24": {
-   "pictures": "wiki-renders/container-deck-other-ships/S-24-salvage-dredger/v2",
+   "pictures": "wiki-renders/fully-loaded/S-24-salvage-dredger",
    "facts": {
     "Containers on deck": "4 × 20 ft"
    },
@@ -245,10 +261,12 @@
     "Handling: 30 m/s top speed, 850 hull points."
    ],
    "decided": "2026-11-26",
-   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\""
+   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-05": {
-   "pictures": "wiki-renders/container-deck-other-ships/S-05-scout-skiff/v2",
+   "pictures": "wiki-renders/fully-loaded/S-05-scout-skiff",
    "facts": {
     "Containers on deck": "1 × 20 ft",
     "Pallet places": "none: her container stands over the engine hatch"
@@ -260,10 +278,12 @@
     "Handling: 60 m/s top speed, 80 hull points."
    ],
    "decided": "2026-11-26",
-   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\""
+   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-06": {
-   "pictures": "wiki-renders/container-deck-other-ships/S-06-dart/v2",
+   "pictures": "wiki-renders/fully-loaded/S-06-dart",
    "facts": {
     "Containers on deck": "1 × 20 ft"
    },
@@ -274,10 +294,12 @@
     "Handling: 54 m/s top speed, 110 hull points."
    ],
    "decided": "2026-11-26",
-   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\""
+   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-07": {
-   "pictures": "wiki-renders/container-deck-other-ships/S-07-gunrunner/v2",
+   "pictures": "wiki-renders/fully-loaded/S-07-gunrunner",
    "facts": {
     "Containers on deck": "1 × 20 ft"
    },
@@ -288,10 +310,12 @@
     "Handling: 42 m/s top speed, 220 hull points."
    ],
    "decided": "2026-11-26",
-   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\""
+   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-10": {
-   "pictures": "wiki-renders/container-deck-other-ships/S-10-patrol-escort/v2",
+   "pictures": "wiki-renders/fully-loaded/S-10-patrol-escort",
    "facts": {
     "Containers on deck": "2 × 20 ft"
    },
@@ -303,10 +327,12 @@
     "Handling: 40 m/s top speed, 600 hull points."
    ],
    "decided": "2026-11-26",
-   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\""
+   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-12": {
-   "pictures": "wiki-renders/container-deck-other-ships/S-12-rocket-barge/v2",
+   "pictures": "wiki-renders/fully-loaded/S-12-rocket-barge",
    "facts": {
     "Containers on deck": "3 × 20 ft"
    },
@@ -317,10 +343,12 @@
     "Handling: 34 m/s top speed, 600 hull points."
    ],
    "decided": "2026-11-26",
-   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\""
+   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-17": {
-   "pictures": "wiki-renders/container-deck-other-ships/S-17-armed-liner/v2",
+   "pictures": "wiki-renders/fully-loaded/S-17-armed-liner",
    "facts": {
     "Containers on deck": "6 × 20 ft"
    },
@@ -332,10 +360,12 @@
     "Handling: 34 m/s top speed, 2200 hull points."
    ],
    "decided": "2026-11-26",
-   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\""
+   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-34": {
-   "pictures": "wiki-renders/container-deck-other-ships/S-34-fishing-boat/v2",
+   "pictures": "wiki-renders/fully-loaded/S-34-fishing-boat",
    "facts": {
     "Containers on deck": "1 × 20 ft"
    },
@@ -348,10 +378,12 @@
     "Handling: 36 m/s top speed, 130 hull points."
    ],
    "decided": "2026-11-26",
-   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\""
+   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-36": {
-   "pictures": "wiki-renders/container-deck-other-ships/S-36-seiner/v2",
+   "pictures": "wiki-renders/fully-loaded/S-36-seiner",
    "facts": {
     "Containers on deck": "2 × 20 ft"
    },
@@ -364,10 +396,12 @@
     "Handling: 34 m/s top speed, 550 hull points."
    ],
    "decided": "2026-11-26",
-   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\""
+   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-26": {
-   "pictures": "wiki-renders/container-deck-other-ships/S-26-supply-runner/v2",
+   "pictures": "wiki-renders/fully-loaded/S-26-supply-runner",
    "facts": {
     "Containers on deck": "1 × 20 ft"
    },
@@ -380,10 +414,12 @@
     "Handling: 46 m/s top speed, 110 hull points."
    ],
    "decided": "2026-11-26",
-   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\""
+   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-25": {
-   "pictures": "2-ships/S-25-mule/container-deck-v3/pictures",
+   "pictures": "wiki-renders/fully-loaded/S-25-mule",
    "facts": {
     "Containers on deck": "8 × 20 ft, two high"
    },
@@ -396,10 +432,12 @@
     "Handling: 36 m/s top speed, 180 hull points."
    ],
    "decided": "2026-11-26",
-   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\""
+   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-27": {
-   "pictures": "2-ships/S-27-workhorse/container-deck-v3/pictures",
+   "pictures": "wiki-renders/fully-loaded/S-27-workhorse",
    "facts": {
     "Containers on deck": "18 × 20 ft, two high (the forward bay one high)"
    },
@@ -412,10 +450,12 @@
     "Handling: 34 m/s top speed, 450 hull points."
    ],
    "decided": "2026-11-26",
-   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\""
+   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-28": {
-   "pictures": "2-ships/S-28-landing-craft/container-deck-v2/pictures",
+   "pictures": "wiki-renders/fully-loaded/S-28-landing-craft",
    "facts": {
     "Containers on deck": "6 × 20 ft, one high, in the well deck"
    },
@@ -428,10 +468,12 @@
     "Handling: 34 m/s top speed, 380 hull points."
    ],
    "decided": "2026-11-26",
-   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\""
+   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-29": {
-   "pictures": "2-ships/S-29-freighter/container-deck-v3/pictures",
+   "pictures": "wiki-renders/fully-loaded/S-29-freighter",
    "facts": {
     "Containers on deck": "28 × 20 ft, two high (the forward bay one high)"
    },
@@ -445,15 +487,19 @@
     "Handling: 31 m/s top speed, 850 hull points."
    ],
    "decided": "2026-11-26",
-   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\""
+   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-30": {
-   "pictures": "2-ships/S-30-refitted-tanker/container-deck-v2/pictures",
+   "pictures": "wiki-renders/fully-loaded/S-30-refitted-tanker",
    "decided": "2026-11-26",
-   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\""
+   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-31": {
-   "pictures": "2-ships/S-31-leviathan/container-deck-v2/pictures",
+   "pictures": "wiki-renders/fully-loaded/S-31-leviathan",
    "facts": {
     "Containers on deck": "72 × 20 ft, two high",
     "Weapon mounts": "16: 16 small, 8 each side (light guns only)",
@@ -472,20 +518,26 @@
     "Proposal: container spots are marked on deck with corner sockets, so every box has a visible home."
    ],
    "decided": "2026-11-26",
-   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\""
+   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-32": {
-   "pictures": "2-ships/S-32-fleet-tanker/container-deck-v2/pictures",
+   "pictures": "wiki-renders/fully-loaded/S-32-fleet-tanker",
    "decided": "2026-11-26",
-   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\""
+   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-33": {
-   "pictures": "2-ships/S-33-crude-tanker/container-deck-v2/pictures",
+   "pictures": "wiki-renders/fully-loaded/S-33-crude-tanker",
    "decided": "2026-11-26",
-   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\""
+   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-02": {
-   "pictures": "wiki-renders/container-deck-other-ships/S-02-wisp/v2",
+   "pictures": "wiki-renders/fully-loaded/S-02-wisp",
    "extraPictures": [
     {
      "file": "xray_hidden_pallets.png",
@@ -513,10 +565,12 @@
     "The way in is hidden and animated. When it is shut, nothing on deck gives it away: no handles, hinges or seams that an ordinary ship would not have."
    ],
    "decided": "2026-11-26",
-   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\""
+   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-03": {
-   "pictures": "wiki-renders/container-deck-other-ships/S-03-shade/v2",
+   "pictures": "wiki-renders/fully-loaded/S-03-shade",
    "extraPictures": [
     {
      "file": "xray_hidden_pallets.png",
@@ -545,12 +599,14 @@
     "The way in is hidden and animated. When it is shut, nothing on deck gives it away: no handles, hinges or seams that an ordinary ship would not have."
    ],
    "decided": "2026-11-26",
-   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\""
+   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-18": {
    "quote": "The heaviest hitter: three main-gun barbettes and the strongest hull. The slowest Hunter and the dearest warship in the game.",
    "decidedBy": "Kyle, 26 Nov 2026: the Leviathan (100,000 CR) is now the dearest ship; Kyle, 27 Nov 2026: warships carry more cargo, one high (World Atlas, Ships)",
-   "pictures": "wiki-renders/loaded-approved/S-18-battleship",
+   "pictures": "wiki-renders/fully-loaded/S-18-battleship",
    "facts": {
     "Containers on deck": "5 × 20 ft, one high"
    },
@@ -560,22 +616,32 @@
     "Loot: sunk pirates leave pallets floating, each with a random load. A net boom on each side swings out over the water and scoops a pallet up as she drives past. It lands on one of her 3 pallet places, so a full deck takes no more. She has no magnet, so she cannot lift scrap.",
     "Fighting: 14 weapon mounts (6 small, 4 medium, 1 large, 3 main-gun barbette). The player buys and fits the guns; each one trains and fires on its own pad.",
     "Handling: 32 m/s top speed, 3000 hull points."
-   ]
+   ],
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-04": {
-   "pictures": "wiki-renders/loaded-approved/S-04-ghost"
+   "pictures": "wiki-renders/fully-loaded/S-04-ghost",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-08": {
-   "pictures": "wiki-renders/loaded-approved/S-08-skipjack"
+   "pictures": "wiki-renders/fully-loaded/S-08-skipjack",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-09": {
-   "pictures": "wiki-renders/loaded-approved/S-09-armoured-runner"
+   "pictures": "wiki-renders/fully-loaded/S-09-armoured-runner",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-11": {
-   "pictures": "wiki-renders/loaded-approved/S-11-blockade-runner"
+   "pictures": "wiki-renders/fully-loaded/S-11-blockade-runner",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-14": {
-   "pictures": "wiki-renders/loaded-approved/S-14-destroyer",
+   "pictures": "wiki-renders/fully-loaded/S-14-destroyer",
    "facts": {
     "Containers on deck": "10 × 20 ft, one high"
    },
@@ -586,10 +652,12 @@
     "Fighting: 9 weapon mounts (4 small, 3 medium, 1 large, 1 main-gun barbette). The player buys and fits the guns; each one trains and fires on its own pad.",
     "Handling: 40 m/s top speed, 1700 hull points."
    ],
-   "decidedBy": "Kyle, 27 Nov 2026: warships carry more cargo, one high (World Atlas, Ships)"
+   "decidedBy": "Kyle, 27 Nov 2026: warships carry more cargo, one high (World Atlas, Ships)",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-15": {
-   "pictures": "wiki-renders/loaded-approved/S-15-frigate",
+   "pictures": "wiki-renders/fully-loaded/S-15-frigate",
    "facts": {
     "Containers on deck": "11 × 20 ft, one high"
    },
@@ -600,10 +668,12 @@
     "Fighting: 12 weapon mounts (4 small, 4 medium, 4 large). The player buys and fits the guns; each one trains and fires on its own pad.",
     "Handling: 38 m/s top speed, 1900 hull points."
    ],
-   "decidedBy": "Kyle, 27 Nov 2026: warships carry more cargo, one high (World Atlas, Ships)"
+   "decidedBy": "Kyle, 27 Nov 2026: warships carry more cargo, one high (World Atlas, Ships)",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-16": {
-   "pictures": "wiki-renders/loaded-approved/S-16-missile-cruiser",
+   "pictures": "wiki-renders/fully-loaded/S-16-missile-cruiser",
    "facts": {
     "Containers on deck": "11 × 20 ft, one high"
    },
@@ -614,16 +684,24 @@
     "Fighting: 14 weapon mounts (6 small, 4 medium, 3 large, 1 main-gun barbette). The player buys and fits the guns; each one trains and fires on its own pad.",
     "Handling: 38 m/s top speed, 2400 hull points."
    ],
-   "decidedBy": "Kyle, 27 Nov 2026: warships carry more cargo, one high (World Atlas, Ships)"
+   "decidedBy": "Kyle, 27 Nov 2026: warships carry more cargo, one high (World Atlas, Ships)",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-35": {
-   "pictures": "wiki-renders/loaded-approved/S-35-trawler"
+   "pictures": "wiki-renders/fully-loaded/S-35-trawler",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-37": {
-   "pictures": "wiki-renders/loaded-approved/S-37-crab-boat"
+   "pictures": "wiki-renders/fully-loaded/S-37-crab-boat",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-38": {
-   "pictures": "wiki-renders/loaded-approved/S-38-factory-trawler"
+   "pictures": "wiki-renders/fully-loaded/S-38-factory-trawler",
+   "loadedCaption": "fully loaded, with a gun on every mount",
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   }
  }
 }
