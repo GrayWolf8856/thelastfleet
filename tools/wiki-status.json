@@ -268,49 +268,49 @@
   "S-05": {
    "pictures": "wiki-renders/fully-loaded/S-05-scout-skiff",
    "facts": {
-    "Containers on deck": "1 × 20 ft",
+    "Containers on deck": "1 × 20 ft, flat on the deck",
     "Pallet places": "none: her container stands over the engine hatch"
    },
    "works": [
-    "Cargo: 1 × 20 ft container, standing on a stool over the engine hatch. She has no loose pallet places: she carries 8 pallets in the box instead of 1 on deck. A crane at the berth lifts cargo on and off from above; nothing rolls on.",
+    "Cargo: 1 × 20 ft container standing flat on the deck on twistlocks, over her flush engine hatch (the hatch opens with the box lifted off). She has no loose pallet places: she carries 8 pallets in the box instead of 1 on deck. A crane at the berth lifts cargo on and off from above; nothing rolls on.",
     "Loot: sunk pirates leave pallets floating, each with a random load. A net boom on each side swings out over the water and scoops a pallet up as she drives past. She has no magnet, so she cannot lift scrap.",
     "Fighting: 2 weapon mounts (2 small). The player buys and fits the guns; each one trains and fires on its own pad.",
     "Handling: 60 m/s top speed, 80 hull points."
    ],
-   "decided": "2026-11-26",
-   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"",
+   "decided": "2026-11-28",
+   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"; Kyle, 28 Nov 2026 (from the live fleet table): \"skipjack let have this one hold 2 cargo container stacked\", \"the other 3 ships cargo deck need to be flat\", \"Armored runner 2 container side by side as well. Black air runner ... 3 side by side, rocket barge ... 6 so stack them 2 high, fleet tanker ... 4 ... 2 high, Crude tanker 6 then 2 high, crab boat ... 4 containers, factory crawler stack 2 high ... 8\"; \"fix and update all model deploy to both games and update wiki please\". New container-deck-v3 models (asset-board/kits/container-deck-fixes-20261128); World Atlas, Runners 2055 - Ships, updated the same day.",
    "loadedCaption": "fully loaded, with a gun on every mount",
    "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-06": {
    "pictures": "wiki-renders/fully-loaded/S-06-dart",
    "facts": {
-    "Containers on deck": "1 × 20 ft"
+    "Containers on deck": "1 × 20 ft, flat on the deck"
    },
    "works": [
-    "Cargo: 1 × 20 ft container on marked deck spots and 1 pallet on deck. A crane at the berth lifts cargo on and off from above; nothing rolls on.",
+    "Cargo: 1 × 20 ft container standing flat on the deck on twistlocks, over her flush engine hatch, and 1 pallet on deck beside it. Her deck vents stand outboard of the box. A crane at the berth lifts cargo on and off from above; nothing rolls on.",
     "Loot: sunk pirates leave pallets floating, each with a random load. A net boom on each side swings out over the water and scoops a pallet up as she drives past. It lands on one of her one pallet place, so a full deck takes no more. She has no magnet, so she cannot lift scrap.",
     "Fighting: 2 weapon mounts (1 small, 1 medium). The player buys and fits the guns; each one trains and fires on its own pad.",
     "Handling: 54 m/s top speed, 110 hull points."
    ],
-   "decided": "2026-11-26",
-   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"",
+   "decided": "2026-11-28",
+   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"; Kyle, 28 Nov 2026 (from the live fleet table): \"skipjack let have this one hold 2 cargo container stacked\", \"the other 3 ships cargo deck need to be flat\", \"Armored runner 2 container side by side as well. Black air runner ... 3 side by side, rocket barge ... 6 so stack them 2 high, fleet tanker ... 4 ... 2 high, Crude tanker 6 then 2 high, crab boat ... 4 containers, factory crawler stack 2 high ... 8\"; \"fix and update all model deploy to both games and update wiki please\". New container-deck-v3 models (asset-board/kits/container-deck-fixes-20261128); World Atlas, Runners 2055 - Ships, updated the same day.",
    "loadedCaption": "fully loaded, with a gun on every mount",
    "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
   "S-07": {
    "pictures": "wiki-renders/fully-loaded/S-07-gunrunner",
    "facts": {
-    "Containers on deck": "1 × 20 ft"
+    "Containers on deck": "1 × 20 ft, flat on the deck"
    },
    "works": [
-    "Cargo: 1 × 20 ft container on marked deck spots and 2 pallets on deck. A crane at the berth lifts cargo on and off from above; nothing rolls on.",
+    "Cargo: 1 × 20 ft container standing flat on the deck on twistlocks, over a flush vent grille, and 2 pallets on deck either side of it. A crane at the berth lifts cargo on and off from above; nothing rolls on.",
     "Loot: sunk pirates leave pallets floating, each with a random load. A net boom on each side swings out over the water and scoops a pallet up as she drives past. It lands on one of her 2 pallet places, so a full deck takes no more. She has no magnet, so she cannot lift scrap.",
     "Fighting: 3 weapon mounts (2 small, 1 medium). The player buys and fits the guns; each one trains and fires on its own pad.",
     "Handling: 42 m/s top speed, 220 hull points."
    ],
-   "decided": "2026-11-26",
-   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"",
+   "decided": "2026-11-28",
+   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"; Kyle, 28 Nov 2026 (from the live fleet table): \"skipjack let have this one hold 2 cargo container stacked\", \"the other 3 ships cargo deck need to be flat\", \"Armored runner 2 container side by side as well. Black air runner ... 3 side by side, rocket barge ... 6 so stack them 2 high, fleet tanker ... 4 ... 2 high, Crude tanker 6 then 2 high, crab boat ... 4 containers, factory crawler stack 2 high ... 8\"; \"fix and update all model deploy to both games and update wiki please\". New container-deck-v3 models (asset-board/kits/container-deck-fixes-20261128); World Atlas, Runners 2055 - Ships, updated the same day.",
    "loadedCaption": "fully loaded, with a gun on every mount",
    "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
@@ -334,16 +334,16 @@
   "S-12": {
    "pictures": "wiki-renders/fully-loaded/S-12-rocket-barge",
    "facts": {
-    "Containers on deck": "3 × 20 ft"
+    "Containers on deck": "6 × 20 ft, two high"
    },
    "works": [
-    "Cargo: 3 × 20 ft containers on marked deck spots and 2 pallets on deck. A crane at the berth lifts cargo on and off from above; nothing rolls on.",
+    "Cargo: 6 × 20 ft containers, a row of three stacked two high, and 2 pallets on deck. A crane at the berth lifts cargo on and off from above; nothing rolls on.",
     "Loot: sunk pirates leave pallets floating, each with a random load. A net boom on each side swings out over the water and scoops a pallet up as she drives past. It lands on one of her 2 pallet places, so a full deck takes no more. She has no magnet, so she cannot lift scrap.",
     "Fighting: 6 weapon mounts (2 small, 2 medium, 2 large). The player buys and fits the guns; each one trains and fires on its own pad.",
     "Handling: 34 m/s top speed, 600 hull points."
    ],
-   "decided": "2026-11-26",
-   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"",
+   "decided": "2026-11-28",
+   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"; Kyle, 28 Nov 2026 (from the live fleet table): \"skipjack let have this one hold 2 cargo container stacked\", \"the other 3 ships cargo deck need to be flat\", \"Armored runner 2 container side by side as well. Black air runner ... 3 side by side, rocket barge ... 6 so stack them 2 high, fleet tanker ... 4 ... 2 high, Crude tanker 6 then 2 high, crab boat ... 4 containers, factory crawler stack 2 high ... 8\"; \"fix and update all model deploy to both games and update wiki please\". New container-deck-v3 models (asset-board/kits/container-deck-fixes-20261128); World Atlas, Runners 2055 - Ships, updated the same day.",
    "loadedCaption": "fully loaded, with a gun on every mount",
    "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
   },
@@ -524,17 +524,37 @@
   },
   "S-32": {
    "pictures": "wiki-renders/fully-loaded/S-32-fleet-tanker",
-   "decided": "2026-11-26",
-   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"",
+   "decided": "2026-11-28",
+   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"; Kyle, 28 Nov 2026 (from the live fleet table): \"skipjack let have this one hold 2 cargo container stacked\", \"the other 3 ships cargo deck need to be flat\", \"Armored runner 2 container side by side as well. Black air runner ... 3 side by side, rocket barge ... 6 so stack them 2 high, fleet tanker ... 4 ... 2 high, Crude tanker 6 then 2 high, crab boat ... 4 containers, factory crawler stack 2 high ... 8\"; \"fix and update all model deploy to both games and update wiki please\". New container-deck-v3 models (asset-board/kits/container-deck-fixes-20261128); World Atlas, Runners 2055 - Ships, updated the same day.",
    "loadedCaption": "fully loaded, with a gun on every mount",
-   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun.",
+   "facts": {
+    "Containers on deck": "4 × 20 ft, two high"
+   },
+   "works": [
+    "Cargo: 4 × 20 ft containers stacked two high behind the house, and 6 pallets on deck. A crane at the berth lifts cargo on and off from above; nothing rolls on.",
+    "Below deck: tank hold, 200 units. Filled and emptied by hose through a deck manifold.",
+    "Loot: sunk pirates leave pallets floating, each with a random load. A net boom on each side swings out over the water and scoops a pallet up as she drives past. It lands on one of her 6 pallet places, so a full deck takes no more. She has no magnet, so she cannot lift scrap.",
+    "Fighting: 6 weapon mounts (4 small, 2 medium). The player buys and fits the guns; each one trains and fires on its own pad.",
+    "Handling: 29 m/s top speed, 1400 hull points."
+   ]
   },
   "S-33": {
    "pictures": "wiki-renders/fully-loaded/S-33-crude-tanker",
-   "decided": "2026-11-26",
-   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"",
+   "decided": "2026-11-28",
+   "decidedBy": "Kyle, 26 Nov 2026: the container-deck model is approved (containers on deck with hatch covers and twistlocks, no cage frames; every ship carries at least 1 container, 8 pallets = 1 container). Numbers from the World Atlas, Runners 2055 - Ships (final numbers as built, 26 Nov 2026). Kyle, 26 Nov 2026, on the pictures: \"On the website make sure we show the models fully loaded instead of empty.\"; Kyle, 28 Nov 2026 (from the live fleet table): \"skipjack let have this one hold 2 cargo container stacked\", \"the other 3 ships cargo deck need to be flat\", \"Armored runner 2 container side by side as well. Black air runner ... 3 side by side, rocket barge ... 6 so stack them 2 high, fleet tanker ... 4 ... 2 high, Crude tanker 6 then 2 high, crab boat ... 4 containers, factory crawler stack 2 high ... 8\"; \"fix and update all model deploy to both games and update wiki please\". New container-deck-v3 models (asset-board/kits/container-deck-fixes-20261128); World Atlas, Runners 2055 - Ships, updated the same day.",
    "loadedCaption": "fully loaded, with a gun on every mount",
-   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun.",
+   "facts": {
+    "Containers on deck": "6 × 20 ft (aft pair two high)"
+   },
+   "works": [
+    "Cargo: 6 × 20 ft containers on her main deck, the aft pair stacked two high, and 8 pallets on deck. A crane at the berth lifts cargo on and off from above; nothing rolls on.",
+    "Below deck: tank hold, 320 units. Filled and emptied by hose through a deck manifold.",
+    "Loot: sunk pirates leave pallets floating, each with a random load. A net boom on each side swings out over the water and scoops a pallet up as she drives past. It lands on one of her 8 pallet places, so a full deck takes no more. She has no magnet, so she cannot lift scrap.",
+    "Fighting: 7 weapon mounts (4 small, 2 medium, 1 large). The player buys and fits the guns; each one trains and fires on its own pad.",
+    "Handling: 26 m/s top speed, 2000 hull points."
+   ]
   },
   "S-02": {
    "pictures": "wiki-renders/fully-loaded/S-02-wisp",
@@ -628,17 +648,51 @@
   "S-08": {
    "pictures": "wiki-renders/fully-loaded/S-08-skipjack",
    "loadedCaption": "fully loaded, with a gun on every mount",
-   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun.",
+   "facts": {
+    "Containers on deck": "2 × 20 ft, side by side"
+   },
+   "works": [
+    "Cargo: 2 × 20 ft containers side by side on her after deck, and 2 pallets on deck. A crane at the berth lifts cargo on and off from above; nothing rolls on.",
+    "Loot: sunk pirates leave pallets floating, each with a random load. A net boom on each side swings out over the water and scoops a pallet up as she drives past. It lands on one of her 2 pallet places, so a full deck takes no more. She has no magnet, so she cannot lift scrap.",
+    "Fighting: 4 weapon mounts (3 small, 1 medium). The player buys and fits the guns; each one trains and fires on its own pad.",
+    "Handling: 70 m/s top speed, 200 hull points."
+   ],
+   "decidedBy": "Kyle, 28 Nov 2026 (from the live fleet table): \"skipjack let have this one hold 2 cargo container stacked\", \"the other 3 ships cargo deck need to be flat\", \"Armored runner 2 container side by side as well. Black air runner ... 3 side by side, rocket barge ... 6 so stack them 2 high, fleet tanker ... 4 ... 2 high, Crude tanker 6 then 2 high, crab boat ... 4 containers, factory crawler stack 2 high ... 8\"; \"fix and update all model deploy to both games and update wiki please\". New container-deck-v3 models (asset-board/kits/container-deck-fixes-20261128); World Atlas, Runners 2055 - Ships, updated the same day.; then, on the render: \"I think we can acaully put these cargo container side by side\"",
+   "decided": "2026-11-28"
   },
   "S-09": {
    "pictures": "wiki-renders/fully-loaded/S-09-armoured-runner",
    "loadedCaption": "fully loaded, with a gun on every mount",
-   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun.",
+   "facts": {
+    "Containers on deck": "2 × 20 ft, side by side"
+   },
+   "works": [
+    "Cargo: 2 × 20 ft containers side by side on her after deck, and 2 pallets on deck. A crane at the berth lifts cargo on and off from above; nothing rolls on.",
+    "Loot: sunk pirates leave pallets floating, each with a random load. A net boom on each side swings out over the water and scoops a pallet up as she drives past. It lands on one of her 2 pallet places, so a full deck takes no more. She has no magnet, so she cannot lift scrap.",
+    "Fighting: 4 weapon mounts (2 small, 2 medium). The player buys and fits the guns; each one trains and fires on its own pad.",
+    "Handling: 50 m/s top speed, 320 hull points."
+   ],
+   "decidedBy": "Kyle, 28 Nov 2026 (from the live fleet table): \"skipjack let have this one hold 2 cargo container stacked\", \"the other 3 ships cargo deck need to be flat\", \"Armored runner 2 container side by side as well. Black air runner ... 3 side by side, rocket barge ... 6 so stack them 2 high, fleet tanker ... 4 ... 2 high, Crude tanker 6 then 2 high, crab boat ... 4 containers, factory crawler stack 2 high ... 8\"; \"fix and update all model deploy to both games and update wiki please\". New container-deck-v3 models (asset-board/kits/container-deck-fixes-20261128); World Atlas, Runners 2055 - Ships, updated the same day.",
+   "decided": "2026-11-28"
   },
   "S-11": {
    "pictures": "wiki-renders/fully-loaded/S-11-blockade-runner",
    "loadedCaption": "fully loaded, with a gun on every mount",
-   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun.",
+   "facts": {
+    "Containers on deck": "3 × 20 ft, side by side"
+   },
+   "works": [
+    "Cargo: 3 × 20 ft containers side by side across her wide after deck, and 2 pallets on deck just aft of them. A crane at the berth lifts cargo on and off from above; nothing rolls on.",
+    "Below deck: stores hold, 24 units. A deck hatch opens onto it and the crane works straight down through the hatch.",
+    "Loot: sunk pirates leave pallets floating, each with a random load. A net boom on each side swings out over the water and scoops a pallet up as she drives past. It lands on one of her 2 pallet places, so a full deck takes no more. She has no magnet, so she cannot lift scrap.",
+    "Fighting: 6 weapon mounts (3 small, 2 medium, 1 large). The player buys and fits the guns; each one trains and fires on its own pad.",
+    "Handling: 80 m/s top speed, 420 hull points."
+   ],
+   "decidedBy": "Kyle, 28 Nov 2026 (from the live fleet table): \"skipjack let have this one hold 2 cargo container stacked\", \"the other 3 ships cargo deck need to be flat\", \"Armored runner 2 container side by side as well. Black air runner ... 3 side by side, rocket barge ... 6 so stack them 2 high, fleet tanker ... 4 ... 2 high, Crude tanker 6 then 2 high, crab boat ... 4 containers, factory crawler stack 2 high ... 8\"; \"fix and update all model deploy to both games and update wiki please\". New container-deck-v3 models (asset-board/kits/container-deck-fixes-20261128); World Atlas, Runners 2055 - Ships, updated the same day.",
+   "decided": "2026-11-28"
   },
   "S-14": {
    "pictures": "wiki-renders/fully-loaded/S-14-destroyer",
@@ -696,12 +750,39 @@
   "S-37": {
    "pictures": "wiki-renders/fully-loaded/S-37-crab-boat",
    "loadedCaption": "fully loaded, with a gun on every mount",
-   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun.",
+   "facts": {
+    "Containers on deck": "4 × 20 ft, two high"
+   },
+   "works": [
+    "Cargo: 4 × 20 ft containers stacked two high on her after deck, and 4 pallets on deck. A crane at the berth lifts cargo on and off from above; nothing rolls on.",
+    "Loot: sunk pirates leave pallets floating, each with a random load. A net boom on each side swings out over the water and scoops a pallet up as she drives past. It lands on one of her 4 pallet places, so a full deck takes no more. She has no magnet, so she cannot lift scrap.",
+    "Fishing: Going slowly (under 4 m/s) she drops a pot over the rail and a flagged buoy marks it. The pot soaks for about 75 seconds. She comes back within 25 m of the buoy and the hauler lifts the pot at the rail, about 9 crab a pot. She works 4 pots at a time.",
+    "The catch: it goes down the fish-hold hatch (60 units) and shows as fish boxes and crab crates on her pallet places. At the berth a crane lifts it off.",
+    "Fighting: 4 weapon mounts (3 small, 1 medium). The player buys and fits the guns; each one trains and fires on its own pad.",
+    "Handling: 33 m/s top speed, 900 hull points."
+   ],
+   "decidedBy": "Kyle, 28 Nov 2026 (from the live fleet table): \"skipjack let have this one hold 2 cargo container stacked\", \"the other 3 ships cargo deck need to be flat\", \"Armored runner 2 container side by side as well. Black air runner ... 3 side by side, rocket barge ... 6 so stack them 2 high, fleet tanker ... 4 ... 2 high, Crude tanker 6 then 2 high, crab boat ... 4 containers, factory crawler stack 2 high ... 8\"; \"fix and update all model deploy to both games and update wiki please\". New container-deck-v3 models (asset-board/kits/container-deck-fixes-20261128); World Atlas, Runners 2055 - Ships, updated the same day.",
+   "decided": "2026-11-28",
+   "quote": "Sets and hauls pots. Four containers, two high."
   },
   "S-38": {
    "pictures": "wiki-renders/fully-loaded/S-38-factory-trawler",
    "loadedCaption": "fully loaded, with a gun on every mount",
-   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun."
+   "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun.",
+   "facts": {
+    "Containers on deck": "8 × 20 ft, two high"
+   },
+   "works": [
+    "Cargo: 8 × 20 ft containers on her foredeck, stacked two high, and 6 pallets on deck. A crane at the berth lifts cargo on and off from above; nothing rolls on.",
+    "Loot: sunk pirates leave pallets floating, each with a random load. A net boom on each side swings out over the water and scoops a pallet up as she drives past. It lands on one of her 6 pallet places, so a full deck takes no more. She has no magnet, so she cannot lift scrap.",
+    "Fishing: She does two jobs. She tows a long net (36 floats) at up to 8 m/s and hauls it about every 20 seconds, a large catch each haul, losing nearly half her speed while it is out. And she works 6 pots the same way as the Crab boat.",
+    "The catch: it goes down the fish-hold hatch (100 units) and shows as fish boxes and crab crates on her pallet places. At the berth a crane lifts it off.",
+    "Fighting: 5 weapon mounts (3 small, 2 medium). The player buys and fits the guns; each one trains and fires on its own pad.",
+    "Handling: 31 m/s top speed, 1400 hull points."
+   ],
+   "decidedBy": "Kyle, 28 Nov 2026 (from the live fleet table): \"skipjack let have this one hold 2 cargo container stacked\", \"the other 3 ships cargo deck need to be flat\", \"Armored runner 2 container side by side as well. Black air runner ... 3 side by side, rocket barge ... 6 so stack them 2 high, fleet tanker ... 4 ... 2 high, Crude tanker 6 then 2 high, crab boat ... 4 containers, factory crawler stack 2 high ... 8\"; \"fix and update all model deploy to both games and update wiki please\". New container-deck-v3 models (asset-board/kits/container-deck-fixes-20261128); World Atlas, Runners 2055 - Ships, updated the same day.",
+   "decided": "2026-11-28"
   }
  }
 }
