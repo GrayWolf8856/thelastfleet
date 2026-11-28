@@ -78,3 +78,6 @@ table.wt th{font-family:var(--spaced);font-size:.6rem;letter-spacing:.2em;text-t
 .wiki-nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin:40px 0 0;padding-top:16px;border-top:1px solid var(--line)}
 .wiki-nav a{font-family:var(--hud);font-weight:600;letter-spacing:.05em;text-transform:uppercase;font-size:.9rem;min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:600px){.lr-pics{grid-template-columns:1fr}.f-logo{width:88px;height:88px}.f-head{align-items:flex-start}}
+.storage-table { max-width: 100%; overflow-x: auto; }
+.storage-table th, .storage-table td { min-width: 6em; }
+.storage-table th:first-child { min-width: 9em; }
