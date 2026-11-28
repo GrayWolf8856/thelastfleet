@@ -1,6 +1,6 @@
 {
  "title": "The Last Fleet wiki: Runners status",
- "updated": "2026-11-28T09:23:55-06:00",
+ "updated": "2026-11-28T10:56:42-06:00",
  "statuses": {
   "final": "Final",
   "approved": "Approved",
@@ -66,7 +66,7 @@
    "cls": "Hunter",
    "level": 1,
    "status": "final",
-   "decided": "2026-11-26",
+   "decided": "2026-11-28",
    "sha256": "722c797a792a56177fddf54863c94a2178062a6fb65e329d4559072696409ee9",
    "statusLabel": "Final",
    "page": "runners/ships/s-05-scout-skiff.html"
@@ -78,7 +78,7 @@
    "cls": "Hunter",
    "level": 1,
    "status": "final",
-   "decided": "2026-11-26",
+   "decided": "2026-11-28",
    "sha256": "39d0decf8995db4f60add95e6d2872880519753ebed288ded8c00a771f3e5b6d",
    "statusLabel": "Final",
    "page": "runners/ships/s-06-dart.html"
@@ -90,7 +90,7 @@
    "cls": "Hunter",
    "level": 1,
    "status": "final",
-   "decided": "2026-11-26",
+   "decided": "2026-11-28",
    "sha256": "37773c01625e5d3781d23fe0a764bd5243a955e51635291d6bfce72e21581ec5",
    "statusLabel": "Final",
    "page": "runners/ships/s-07-gunrunner.html"
@@ -102,7 +102,7 @@
    "cls": "Hunter",
    "level": 2,
    "status": "final",
-   "decided": "2026-11-15",
+   "decided": "2026-11-28",
    "sha256": "74af5831088296fd3dfb39f3ecd0f9c3363f86548b780fdfd4572dc2070baa48",
    "statusLabel": "Final",
    "page": "runners/ships/s-08-skipjack.html"
@@ -114,7 +114,7 @@
    "cls": "Hunter",
    "level": 2,
    "status": "final",
-   "decided": "2026-11-15",
+   "decided": "2026-11-28",
    "sha256": "da481c93bd40d9829562e9c044051b4203aa5a60cf12b3aac3bdee5cd3ea0aee",
    "statusLabel": "Final",
    "page": "runners/ships/s-09-armoured-runner.html"
@@ -138,7 +138,7 @@
    "cls": "Hunter",
    "level": 3,
    "status": "final",
-   "decided": "2026-11-15",
+   "decided": "2026-11-28",
    "sha256": "e1a71fa5a8e1a2f172084d1c240dc2a2be41c9a301c6cad69b888bb07e738fcd",
    "statusLabel": "Final",
    "page": "runners/ships/s-11-blockade-runner.html"
@@ -150,7 +150,7 @@
    "cls": "Hunter",
    "level": 3,
    "status": "final",
-   "decided": "2026-11-26",
+   "decided": "2026-11-28",
    "sha256": "36c619bb2913357b92b35954aa9aefd7c9872f9c21c0e1e452ea07cc0f758d96",
    "statusLabel": "Final",
    "page": "runners/ships/s-12-rocket-barge.html"
@@ -390,7 +390,7 @@
    "cls": "Hauler",
    "level": 4,
    "status": "final",
-   "decided": "2026-11-26",
+   "decided": "2026-11-28",
    "sha256": "078387d43e386ffc52324c58b97f90d346e0503f721c3a8da671e0247196fa8b",
    "statusLabel": "Final",
    "page": "runners/ships/s-32-fleet-tanker.html"
@@ -402,7 +402,7 @@
    "cls": "Hauler",
    "level": 5,
    "status": "final",
-   "decided": "2026-11-26",
+   "decided": "2026-11-28",
    "sha256": "6e8b7421afa04e6e8d5232e0d0429660a07d503fde72d8162d6731ac3b4228b0",
    "statusLabel": "Final",
    "page": "runners/ships/s-33-crude-tanker.html"
@@ -450,7 +450,7 @@
    "cls": "Fishing",
    "level": 4,
    "status": "final",
-   "decided": "2026-11-15",
+   "decided": "2026-11-28",
    "sha256": "0945a990ac98e399f182cfd6f48a83480f190a11d0de37158b12bd04174ec150",
    "statusLabel": "Final",
    "page": "runners/ships/s-37-crab-boat.html"
@@ -462,7 +462,7 @@
    "cls": "Fishing",
    "level": 5,
    "status": "final",
-   "decided": "2026-11-15",
+   "decided": "2026-11-28",
    "sha256": "ec992ece8bf523ac3946fce0f7ca4ec3a899375339edd331402079c165d3c3ea",
    "statusLabel": "Final",
    "page": "runners/ships/s-38-factory-trawler.html"
