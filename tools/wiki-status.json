@@ -650,15 +650,15 @@
    "loadedCaption": "fully loaded, with a gun on every mount",
    "picturesBy": "Kyle, 28 Nov 2026: \"I want to show fully loaded ship fully loaded with cargo and with guns\". Renders of the approved file with a 20 ft box on every container spot (the warships' one-high layouts of 27 Nov), a loaded pallet on every pallet place clear of a box, and an equipment-board gun on every mount: small twin heavy MG, medium 40 mm, large 76 mm, and the ship's own main gun.",
    "facts": {
-    "Containers on deck": "2 × 20 ft, two high"
+    "Containers on deck": "2 × 20 ft, side by side"
    },
    "works": [
-    "Cargo: 2 × 20 ft containers stacked two high on her after deck, and 2 pallets on deck. A crane at the berth lifts cargo on and off from above; nothing rolls on.",
+    "Cargo: 2 × 20 ft containers side by side on her after deck, and 2 pallets on deck. A crane at the berth lifts cargo on and off from above; nothing rolls on.",
     "Loot: sunk pirates leave pallets floating, each with a random load. A net boom on each side swings out over the water and scoops a pallet up as she drives past. It lands on one of her 2 pallet places, so a full deck takes no more. She has no magnet, so she cannot lift scrap.",
     "Fighting: 4 weapon mounts (3 small, 1 medium). The player buys and fits the guns; each one trains and fires on its own pad.",
     "Handling: 70 m/s top speed, 200 hull points."
    ],
-   "decidedBy": "Kyle, 28 Nov 2026 (from the live fleet table): \"skipjack let have this one hold 2 cargo container stacked\", \"the other 3 ships cargo deck need to be flat\", \"Armored runner 2 container side by side as well. Black air runner ... 3 side by side, rocket barge ... 6 so stack them 2 high, fleet tanker ... 4 ... 2 high, Crude tanker 6 then 2 high, crab boat ... 4 containers, factory crawler stack 2 high ... 8\"; \"fix and update all model deploy to both games and update wiki please\". New container-deck-v3 models (asset-board/kits/container-deck-fixes-20261128); World Atlas, Runners 2055 - Ships, updated the same day.",
+   "decidedBy": "Kyle, 28 Nov 2026 (from the live fleet table): \"skipjack let have this one hold 2 cargo container stacked\", \"the other 3 ships cargo deck need to be flat\", \"Armored runner 2 container side by side as well. Black air runner ... 3 side by side, rocket barge ... 6 so stack them 2 high, fleet tanker ... 4 ... 2 high, Crude tanker 6 then 2 high, crab boat ... 4 containers, factory crawler stack 2 high ... 8\"; \"fix and update all model deploy to both games and update wiki please\". New container-deck-v3 models (asset-board/kits/container-deck-fixes-20261128); World Atlas, Runners 2055 - Ships, updated the same day.; then, on the render: \"I think we can acaully put these cargo container side by side\"",
    "decided": "2026-11-28"
   },
   "S-09": {
