@@ -111,3 +111,32 @@ blockquote.atlas cite{display:block;font-size:.85rem;color:#8ea1b3}
 .lore-link{margin:22px 0 0}
 @media(max-width:600px){.wiki-cards .st-card img,.wiki-cards .st-card .noimg{width:96px;height:60px}.st-legend{grid-template-columns:1fr}}
 .wiki section.cls{padding:0;margin:0 0 8px}
+
+/* ---- The fleet table (runners/ships/fleet.html): picture on the left, her whole sheet on the right. Added 28 Nov 2026. ---- */
+.wiki-wide .wrap{max-width:1240px}
+.ft-key{font-family:var(--hud);font-weight:600;letter-spacing:.03em;font-size:.95rem!important;color:#c5d3de!important;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.ft-count{font-size:.8rem;color:#8ea1b3;letter-spacing:.08em;margin-left:8px}
+.ft-row{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:18px 22px;align-items:start;padding:18px 0;border-bottom:1px solid var(--line)}
+.ft-row:target{background:rgba(217,201,163,.06);outline:1px solid rgba(217,201,163,.3);outline-offset:6px}
+.ft-pic{display:block}
+.ft-pic img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:4px;border:1px solid rgba(255,255,255,.1);background:#0a1622}
+.ft-pic .noimg{display:grid;place-items:center;aspect-ratio:16/10;border:1px dashed rgba(255,255,255,.15);border-radius:4px;color:#8ea1b3;font-family:var(--hud)}
+.ft-info{min-width:0}
+.ft-info h3{margin:0 0 4px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.ft-info h3 a{color:#fff}
+.ft-info h3 small{font-family:var(--hud);font-weight:600;font-size:.82rem;letter-spacing:.04em;text-transform:none;color:#9fb3c4}
+.ft-info h3 .st{font-size:.66rem;padding:0 7px}
+.ft-info h4{font-family:var(--spaced);font-weight:600;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:12px 0 4px}
+.ft-lead{font-size:.98rem!important;margin:0 0 8px;color:#dfe8ee!important}
+.ft-dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr));gap:6px 12px;margin:0}
+.ft-dl div{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:6px 9px;min-width:0}
+.ft-dl dt{font-family:var(--spaced);font-size:.54rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea1b3}
+.ft-dl dd{margin:2px 0 0;color:#e9f1f5;font-size:.93rem;line-height:1.35;overflow-wrap:anywhere}
+.ft-head{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ft-head dd{font-family:var(--hud);font-weight:700;font-size:1.1rem;color:#fff;font-variant-numeric:tabular-nums}
+.ft-guns{margin:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:#dfe8ee}
+.ft-big{font-family:var(--hud);font-size:1.35rem;color:#fff;margin-right:4px}
+.ft-note{font-size:.9rem;color:#9fb3c4}
+.mt{display:inline-flex;align-items:center;min-height:24px;padding:0 8px;border-radius:3px;font:700 .82rem/1 var(--hud);letter-spacing:.04em;font-style:normal;color:#0b1520}
+.mt-s{background:#8fa7b6}.mt-m{background:#7dd3fc}.mt-l{background:var(--gold)}.mt-mg{background:#f2994a}
+@media(max-width:860px){.ft-row{grid-template-columns:1fr}.ft-head{grid-template-columns:repeat(2,minmax(0,1fr))}}

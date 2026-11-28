@@ -60,7 +60,14 @@ of the script.
 
 The status keys are `final`, `approved`, `review`, `doing`, `todo` and `notused`. An entry can also hold `maker`,
 `version`, `note` (shown on the page), `facts` (replaces a row of a ship's sheet, for example `{"Price": "26,000 CR"}`) and
-`publishStory: true` (publishes the "Her story" text from the story card, once the lore is confirmed).
+`publishStory: true` (publishes the "Her story" text from the story card, once the lore is confirmed). A player ship can
+also have `pictures` (her own render folder under the asset board or the ship guide; loaded views come first) and
+`loadedCaption` (what those loaded views show, for example "fully loaded, with a gun on every mount").
+
+Since 28 Nov 2026 every player ship's `pictures` is `ship-guide-site/wiki-renders/fully-loaded/<card>/`: the approved
+file with a box on every container spot, a loaded pallet on every pallet place clear of a box, and a gun on every mount
+(small twin heavy MG, medium 40 mm, large 76 mm, the ship's own main gun). The jobs that made them are described in
+`wiki-renders/fully-loaded/README.md`.
 
 `wiki/runners/status.json` is the full list as the site shows it, for other tools to read.
 
@@ -69,6 +76,7 @@ The status keys are `final`, `approved`, `review`, `doing`, `todo` and `notused`
 | Section | Source | Pictures |
 |---|---|---|
 | Player ships (S-xx) | `2-ships/*/STORY_CARD.md` (only the part above "On the asset board"), atlas "Runners 2055 - Ships.md" | the approved model's renders; game stills from `ship-guide-site/game-photos.json` |
+| Fleet table (`ships/fleet.html`) | every player ship's sheet, grouped by class: picture on the left, hull, speed, price, size, cargo, weapon mounts and gear on the right | each ship's first loaded render, 800 px |
 | NPC ships (N-xx) | `3-npc-ships/npc_specs.json`, one role line from the NPC list | the approved model's renders |
 | Faction-dressed ships (R-xx) | `5-dressed-ships/dress_specs.json`, one line from the dress list | the approved model's renders |
 | Pirate ships | the ladder in `6-pirate-ships/HANDBACK.md` | `6-pirate-ships/<faction>_<ship>/from-claude/*.png` |
