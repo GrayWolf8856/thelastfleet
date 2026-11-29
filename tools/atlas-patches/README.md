@@ -71,3 +71,7 @@ Apply `make_site_wiki.oil-full.patch` after the mobile Furnace patch with `git a
 ## Mobile oil supply implemented (29 Nov2026)
 
 Apply `make_site_wiki.oil-mobile.patch` after the Full oil patch with `git apply --unidiff-zero`. Lite PR289 mergedc68f321e after4269 selected checks, copying completed Full core/data/tests and adapting phone controls/holds. Both games now implement oil orders and tanker supply; physical phone testing/distribution remain pending. Existing PR28 remains draft and PR30 open. Private story details unchanged; no publication.
+
+## Full Fish plant and manual cargo (29 November2026)
+
+Apply `make_site_wiki.fish-manual.patch` after the mobile oil patch. FullPR144 merged0929a4ee; both products, lot freshness/cold capacity and actual workshop implemented. Lite Fish255 remains next. Kyle confirmed manual pickup, hauling and counter sales at ports or other oil rigs; automatic cargo routes are deferred. The new picture is an actual Full native frame. No private story text, site publication or release.
