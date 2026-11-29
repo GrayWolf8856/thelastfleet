@@ -45,14 +45,14 @@
 
     <p class="wiki-lead">A storage rig can be more than a store. Fit machines to it and it keeps working while you sail:
     steel from scrap, tins from fish, repairs for the hulls you left in the berths, and drones of your own.</p>
-    <p class="ship-meta">Planned · 29 November 2026</p>
-    <p>Storage rigs are implemented. The machine refits, oil deliveries, weekly markets, repairs and player drones described below are planned and have not been implemented. The numbers are starting values and may change in testing.</p>
-    <h2>How the works run</h2>
+    <p class="ship-meta">Partly implemented · 29 November 2026</p>
+    <p>Storage rigs and weekly market prices are implemented. Machine refits, oil deliveries, the market board, bulk orders, repairs, rig supply routes and player drones remain planned. The numbers are starting values and may change in testing.</p>
+    <h2>Planned: how the works run</h2>
     <dl class="facts"><dt>Refits</dt><dd>Each machine is a refit you buy once at a rig you own. Every one of the six rigs can take every machine.</dd>
     <dt>While you are away</dt><dd>A machine keeps working until its inputs or its oil run out, then the rig calls you on the radio.</dd>
     <dt>Oil</dt><dd>The machines burn oil from the rig's tank, crude first, then fuel.</dd>
     <dt>Selling</dt><dd>Nothing sells from the hall. Load what you made and take it to a port that wants it.</dd></dl>
-    <div class="storage-table" role="region" aria-label="Rig works machines" tabindex="0"><table class="wt"><thead><tr><th>Machine</th><th>Refit</th><th>What it does</th></tr></thead><tbody><tr><th scope="row">Furnace</th><td>10,000 CR</td><td>Melts drift scrap and hull steel from the hall into ship steel.</td></tr><tr><th scope="row">Fish plant</th><td>12,000 CR</td><td>Turns fish from the cold store into boxed or tinned fish. Needs the cold store.</td></tr><tr><th scope="row">Repair berth</th><td>8,000 CR</td><td>Repairs the ships berthed at the rig with your own ship steel.</td></tr><tr><th scope="row">Market board</th><td>4,000 CR</td><td>Shows this week&#x27;s prices at the ports near the rig, and word of next week.</td></tr><tr><th scope="row">Drone core lab</th><td>20,000 CR</td><td>Wipes a salvaged drone core and builds a drone of your own around it.</td></tr><tr><th scope="row">Armoury (Full only)</th><td>6,000 CR</td><td>Holds ammunition bought in bulk and rearms your ships at the rig.</td></tr></tbody></table></div>
+    <div class="storage-table" role="region" aria-label="Rig works machines" tabindex="0"><table class="wt"><thead><tr><th>Machine</th><th>Refit</th><th>What it does</th></tr></thead><tbody><tr><th scope="row">Furnace</th><td>10,000 CR</td><td>Melts drift scrap and hull steel from the hall into ship steel.</td></tr><tr><th scope="row">Fish plant</th><td>12,000 CR</td><td>Turns fish from the rig&#x27;s existing cold store into boxed or tinned fish.</td></tr><tr><th scope="row">Repair berth</th><td>8,000 CR</td><td>Repairs the ships berthed at the rig with your own ship steel.</td></tr><tr><th scope="row">Market board</th><td>4,000 CR</td><td>Shows this week&#x27;s prices at the ports near the rig, and word of next week.</td></tr><tr><th scope="row">Drone core lab</th><td>20,000 CR</td><td>Wipes a salvaged drone core and builds a drone of your own around it.</td></tr><tr><th scope="row">Armoury (Full only)</th><td>6,000 CR</td><td>Holds ammunition bought in bulk and rearms your ships at the rig.</td></tr></tbody></table></div>
     <h2 id="furnace">The furnace: ship steel</h2>
     <p>Four loads of drift scrap, or three of hull steel, melt down into one load of ship steel, worth about one and a half times the scrap
     in a quarter of the space. The furnace makes one load an hour and burns a little oil for each.
@@ -71,16 +71,15 @@
     <p>Order ammunition by the stack, ten lots or more, at a quarter of what the nearest rig's counter charges for the same rounds, and it arrives the next day.
     Dock and press rearm: every gun, tube and rack on your ship, and on the ships berthed there, fills from the armoury.
     Bulk stock is for your own guns only. It can't be sold on or moved into the hall.</p>
-    <h2 id="market-weeks">Prices change every week</h2>
+    <h2 id="market-weeks">Implemented: prices change every week</h2>
     <p>Every port's prices move once a week, on the same week as the weather. A good can be cheap one week and dear the next, and prices
     drift back toward normal over the weeks after. Each port also pays extra for one kind of salvage each week. Some weeks bring news:</p>
     <div class="storage-table" role="region" aria-label="Market events" tabindex="0"><table class="wt"><thead><tr><th>News</th><th>What it does</th></tr></thead><tbody>
     <tr><th scope="row">Fever at a port</th><td>Medicine sells for two to three times the usual price there.</td></tr>
-    <tr><th scope="row">A stormy week</th><td>Fuel and food go up along the storm's path.</td></tr>
+    <tr><th scope="row">A stormy week</th><td>Fuel and food go up at affected ports during stormy weeks.</td></tr>
     <tr><th scope="row">A war scare</th><td>Ammunition goes up at a navy port.</td></tr>
     <tr><th scope="row">A big catch landed</th><td>Fish goes down at a fishing port.</td></tr></tbody></table></div>
-    <p>Boats talk about next week's news a few days early. Keep a full hall, listen to the boats, and be the first one there.
-    The market board on your rig shows this week's prices nearby and the word on next week.</p>
+    <p>Still planned: cargo boats will share next week's news a few days early, and a market board fitted to your rig will show nearby prices and rumours. Those refits and early tips are not implemented yet.</p>
     <h2 id="tenders">Bulk orders</h2>
     <p>Navies and ports post bulk orders: so many loads of one good, at one port, by a set day, at a good price.
     Fill one from your hall in as many trips as it takes and you are paid for each delivery. Miss the day and the buyer remembers.</p>
