@@ -52,9 +52,14 @@ implemented storage foundation from the planned expansion. Values remain provisi
 Validation: all 113 generated pages pass public-text and local-link checks with zero
 stale pages; generator Python syntax and whitespace checks pass. The earlier
 forbidden-word failures were corrected in the text without relaxing the scanner.
-PR #30 remains stacked on draft PR #28; neither change is a publication or a game
-implementation claim.
+PR #30 contains the storage-page work from draft PR #28. Live state rechecked29 November: both target main and remain open; neither change is a publication claim.
 
 ## Weekly markets implemented (29 Nov 2026)
 
 Apply `make_site_wiki.market-weeks-delivered.patch` after the clarification patch. Full RUN-544 PR139 has merged; the page now separates implemented weekly prices from planned machine refits, market-board forecasts and early tips. Public text contains no private dock or access details. Source QA is on RUN-544, with final acceptance separate.
+
+## Furnace and compact platform implemented (29 Nov 2026)
+
+Apply `make_site_wiki.furnace-compact.patch` and the matching `export_site_world.storage-catalog.patch` after the weekly-markets patch. Full source is PR140 merge09819bd4; the source catalog is pinned in the patch/receipt. Apply `make_site_wiki.furnace-mobile.patch` last with `git apply --unidiff-zero`. It records the completed Full copy merged as mobile PR288, while explicitly retaining pending device testing/distribution. The private Atlas remains the generator source; only safe incremental patches are retained here.
+
+113 pages pass public-text and internal-link checks with zero stale pages after regeneration. Private dock, access and story text are unchanged. This updates existing open PR30; PR28 is still draft, both target main. No site publication or mobile release.

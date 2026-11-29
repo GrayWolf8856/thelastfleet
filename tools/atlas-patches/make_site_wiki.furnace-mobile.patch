@@ -1,0 +1,23 @@
+--- a/build/make_site_wiki.py
++++ b/build/make_site_wiki.py
+@@ -176 +176 @@
+-      <li><a href="rig-works.html"><b>Rig works</b><span>Working Furnaces in Full, weekly market prices, and the planned fish plant, repairs and drones.</span></a></li>
++      <li><a href="rig-works.html"><b>Rig works</b><span>Working Furnaces, weekly market prices, and the planned fish plant, repairs and drones.</span></a></li>
+@@ -500 +500 @@
+-    <p>The smaller working platform and the 20 / 50 / 100-container tiers are implemented in Full. The same update is being adapted for the mobile edition.</p>
++    <p>The smaller working platform and the 20 / 50 / 100-container tiers are implemented in Full and the mobile edition. Mobile device testing and distribution are still pending.</p>
+@@ -527 +527 @@
+-    <p>The Furnace is implemented in Full: scrap and oil become steel pallets, then containers you can load and sell. Weekly prices are implemented in both games. A fish plant, repair berth and player drones are still planned. <a href="rig-works.html">Read about rig works</a>.</p>
++    <p>The Furnace is implemented in both games: scrap and oil become steel pallets, then containers you can load and sell. Mobile device testing and distribution are still pending. Weekly prices are implemented in both games. A fish plant, repair berth and player drones are still planned. <a href="rig-works.html">Read about rig works</a>.</p>
+@@ -539 +539 @@
+-    section is the source. Full Furnace and weekly markets implemented 29 Nov; other machines planned. Public text only."""
++    section is the source. Furnace and weekly markets implemented in both games29 Nov; mobile device acceptance/distribution pending; other machines planned. Public text only."""
+@@ -543 +543 @@
+-        ("Furnace — Full implemented", "10,000", "Melts drift scrap and hull steel from the hall into ship steel. Mobile adaptation in progress."),
++        ("Furnace — implemented", "10,000", "Melts drift scrap and hull steel from the hall into ship steel. Eight pallets fill a container."),
+@@ -555 +555 @@
+-    <p>Storage rigs and weekly market prices are implemented in both games. Full also has the Furnace, pallet packing, container loading and the smaller working platform. The mobile edition is receiving those additions. The fish plant, oil deliveries, market board, bulk orders, repairs, rig supply routes and player drones remain planned. Rates and prices are starting values for testing.</p>
++    <p>Storage rigs, weekly market prices, the Furnace, pallet packing, container loading and the smaller working platform are implemented in both games. Mobile device testing and distribution are still pending. The fish plant, oil deliveries, market board, bulk orders, repairs, rig supply routes and player drones remain planned. Rates and prices are starting values for testing.</p>
+@@ -562 +562 @@
+-    <h2 id="furnace">Implemented in Full: the Furnace</h2>
++    <h2 id="furnace">Implemented: the Furnace</h2>
