@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "slug": "remnant-of-ash",
+      "title": "The Remnant of Ash",
+      "subtitle": "A fleet rebuilt in scorched steel and ash",
+      "status": "Approved concept",
+      "date": "2026-11-29",
+      "model_status": "In development",
+      "image": "remnant-of-ash-ship-style.jpg",
+      "width": 1536,
+      "height": 1024,
+      "alt": "Ship concept sheet: a soot-black armoured runner with large pale dragged handprints, mismatched steel armour, chains, boarding gear and amber work lights, with runner and corvette profiles below.",
+      "summary": "The Remnant of Ash believe the Exchange was the Rapture and those left behind are already damned. Their ships carry that belief in scorched steel, ash-grey marks and rough repairs.",
+      "details": [
+        ["The dragged hand", "A palm smudge with five long grey streaks running down the hull toward the waterline. Smaller marks carry the same identity around the bridge."],
+        ["Salvaged armour", "Mismatched steel plates, exposed bolts and repair seams change the outline of the bridge and gun positions."],
+        ["A working pirate ship", "Stowed boarding ladders, tow chains, grappling lines and sheltered work lights make the deck feel used and repeatedly rebuilt."]
+      ],
+      "palette": [["Soot charcoal", "#252827"], ["Ash grey", "#A9A79C"], ["Oxidized steel", "#744936"], ["Work-light amber", "#D69B48"]]
+    }
+  ]
+}

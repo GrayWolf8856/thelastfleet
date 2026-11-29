@@ -408,7 +408,7 @@ def page(site_chrome_parts, depth, title, desc, crumbs, body, kick='The Last Fle
 </html>
 ''' % dict(title=esc(title), desc=esc(desc), pre=pre, header=rebase(header, depth), footer=rebase(footer, depth), crumbs=cr, body=body, kick=esc(kick),
            nav=''.join('<a href="%s">%s</a>' % (pre + h, t) for t, h in [('Wiki home', 'wiki/index.html'), ('Runners', 'wiki/runners/index.html')] +
-                       [(s[1], 'wiki/runners/%s/index.html' % s[0]) for s in SECTIONS]))
+                       [(s[1], 'wiki/runners/%s/index.html' % s[0]) for s in SECTIONS] + [('Concept Art', 'wiki/runners/concept-art/index.html')]))
 
 
 def pill(status):
@@ -945,6 +945,7 @@ def render_runners_home(items, a, chrome, built):
         fin = sum(1 for i in g if i['status'] == 'final')
         secs.append('<li><a href="%s/index.html"><b>%s</b><span>%s</span><span class="sec-c">%d %s%s</span></a></li>' % (
             k, esc(t), esc(b), len(g), 'entries' if k == 'equipment' else 'ships', (' · %d final' % fin) if fin else ''))
+    secs.append('<li><a href="concept-art/index.html"><b>Concept Art</b><span>Visual directions for ships, factions and places, with their design status.</span></a></li>')
     legend = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (pill(k), esc(t)) for k, t in STATUS_HELP)
     tally = ''.join('<div><dt>%s</dt><dd>%d</dd></div>' % (esc(STATUS[k][0]), counts.get(k, 0)) for k, _ in STATUS_HELP if counts.get(k))
     body = '''    <h1 class="h-st">Runners</h1>
@@ -972,6 +973,7 @@ def render_wiki_home(items, chrome):
       <li><a href="runners/index.html"><b>Runners</b><span>Every ship and piece of gear: %d entries, %d with a final model.</span></a></li>
       <li><a href="runners/ships/index.html"><b>Runners: player ships</b><span>The 38 ships a runner can buy, by class.</span></a></li>
       <li><a href="runners/ships/fleet.html"><b>Runners: the fleet table</b><span>Every player ship on one page, fully loaded, with her stats.</span></a></li>
+      <li><a href="runners/concept-art/index.html"><b>Runners: Concept Art</b><span>Explore the visual ideas behind the ships, factions and places.</span></a></li>
       <li><span class="soon"><b>Artemis Protocol</b><span>Coming later.</span></span></li>
       <li><span class="soon"><b>Runners Lite</b><span>Coming later.</span></span></li>
     </ul>
@@ -1015,6 +1017,8 @@ def main():
         pages['runners/%s/index.html' % k] = render_section(k, g, a, chrome, by_id)
         for i in g: pages['runners/%s/%s' % (k, item_url(i))] = render_item(i, a, chrome, by_id)
     pages['runners/ships/fleet.html'] = render_fleet_table(items, chrome)
+    from concept_art import render_pages as render_concept_pages
+    pages.update(render_concept_pages(a.site, page, chrome))
     status = dict(title='The Last Fleet wiki: Runners status', updated=datetime.datetime.now().astimezone().isoformat(timespec='seconds'),
                   statuses={k: v[0] for k, v in STATUS.items()},
                   items=[{k: i.get(k) for k in ('id', 'section', 'name', 'cls', 'level', 'faction', 'status', 'decided', 'sha256') + (('maker', 'version') if a.show_makers else ()) if i.get(k) is not None}
