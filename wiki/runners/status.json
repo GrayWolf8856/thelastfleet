@@ -1,6 +1,6 @@
 {
  "title": "The Last Fleet wiki: Runners status",
- "updated": "2026-11-28T11:10:21-06:00",
+ "updated": "2026-11-28T19:24:07-06:00",
  "statuses": {
   "final": "Final",
   "approved": "Approved",
@@ -162,8 +162,8 @@
    "cls": "Hunter",
    "level": 3,
    "status": "final",
-   "decided": "2026-11-15",
-   "sha256": "b7725686c97c21a8ddf65f2e38f8349e558f40d37b3a5ff46fbce4fd0447a901",
+   "decided": "2026-11-28",
+   "sha256": "3a5c4b9626301ab1794648e1d50d3c9e2d3eef1111eae346ba55c7f84498074b",
    "statusLabel": "Final",
    "page": "runners/ships/s-13-corvette.html"
   },
@@ -174,8 +174,8 @@
    "cls": "Hunter",
    "level": 4,
    "status": "final",
-   "decided": "2026-11-15",
-   "sha256": "3d6dce9742a8f3e57f49478e4c6aed58f49274452ae8a74a50d0a7d60f840f61",
+   "decided": "2026-11-28",
+   "sha256": "97ebd9504fd71d8773821ccb45f2b4f0d814ee380bc5deda353724bd0b228107",
    "statusLabel": "Final",
    "page": "runners/ships/s-14-destroyer.html"
   },
@@ -186,8 +186,8 @@
    "cls": "Hunter",
    "level": 4,
    "status": "final",
-   "decided": "2026-11-15",
-   "sha256": "59763b7c4b22b3feaa03fc56b888454cb4ef97052b8f0fe4ded626b880797304",
+   "decided": "2026-11-28",
+   "sha256": "3d651e17f5d1b8a01509e7e3604319a3885e4bbf48d7bfee158c7a03c79fec77",
    "statusLabel": "Final",
    "page": "runners/ships/s-15-frigate.html"
   },
@@ -198,8 +198,8 @@
    "cls": "Hunter",
    "level": 5,
    "status": "final",
-   "decided": "2026-11-15",
-   "sha256": "028172ea4005f4016c792661879784a29d0515f149ac2636eabffaeee46bc1e5",
+   "decided": "2026-11-28",
+   "sha256": "fbc52b178c67164f2ff2b98a379e56d165049659caf6d9c300a15966ffa58cb7",
    "statusLabel": "Final",
    "page": "runners/ships/s-16-missile-cruiser.html"
   },
@@ -222,8 +222,8 @@
    "cls": "Hunter",
    "level": 5,
    "status": "final",
-   "decided": "2026-11-15",
-   "sha256": "59cad30554c1ea12a18eaaf7ebcd1eaac52fe186bcf16a98ce967a6eb70cd6bd",
+   "decided": "2026-11-28",
+   "sha256": "e41e7873ff179ea7968fdcc333b1f44eb44e6c2e348f9f92be7f1c9d3d474ec6",
    "statusLabel": "Final",
    "page": "runners/ships/s-18-battleship.html"
   },
