@@ -36,3 +36,7 @@ link checks, with zero stale pages; JavaScript syntax and whitespace checks pass
 The tables scroll horizontally on narrow viewports without widening the page.
 Browser visual and interactive review remains pending because browser access is
 disabled in the work environment. The draft must remain unmerged for review.
+
+## Rig works (28 Nov 2026)
+
+`make_site_wiki.rig-works.patch` adds `build_rig_works()` to the vault's `build/make_site_wiki.py`. It makes the planned Rig works page (`runners/wiki/rig-works.html`), adds a link on the wiki home and the storage rigs page, and is applied after the storage rigs patch. The page source is the World Build note's "Rig works" section.
