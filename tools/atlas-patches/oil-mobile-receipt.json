@@ -1,0 +1,9 @@
+{
+  "at": "2026-11-29T16:25:50.528960-06:00",
+  "source_full_merge": "b92c7245436059e9a7856a75e8ea9df5ca3bbcbe",
+  "source_lite_merge": "c68f321eeb9c830d21e846319b2c19a9919703c5",
+  "generator_before": "990c00cdd353531e3960e33bcb82bd8883bda975d992dbafbba317f4a376b5e1",
+  "generator_after": "c5c4a47b304ed7cc24980e071bc3a23a4f6d2c575718633590b78892e63e144e",
+  "patch": "make_site_wiki.oil-mobile.patch",
+  "scope": "Public oil supply implemented in both games; phone testing/distribution pending. ExistingPR30 only; private story unchanged; no publication."
+}

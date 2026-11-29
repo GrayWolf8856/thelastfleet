@@ -67,3 +67,7 @@ Apply `make_site_wiki.furnace-compact.patch` and the matching `export_site_world
 ## Full oil supply implemented (29 Nov 2026)
 
 Apply `make_site_wiki.oil-full.patch` after the mobile Furnace patch with `git apply --unidiff-zero`. FullPR142 mergedb92c7245: oil orders, reserved tank space, next-day delivery and timed tanker cargo pumps. The mobile oil copy remains pending. ExistingPR28 is still draft andPR30 remains open; no private story, site publication or release is included.
+
+## Mobile oil supply implemented (29 Nov2026)
+
+Apply `make_site_wiki.oil-mobile.patch` after the Full oil patch with `git apply --unidiff-zero`. Lite PR289 mergedc68f321e after4269 selected checks, copying completed Full core/data/tests and adapting phone controls/holds. Both games now implement oil orders and tanker supply; physical phone testing/distribution remain pending. Existing PR28 remains draft and PR30 open. Private story details unchanged; no publication.

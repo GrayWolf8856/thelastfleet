@@ -1,0 +1,11 @@
+--- a/build/make_site_wiki.py
++++ b/build/make_site_wiki.py
+@@ -555 +555 @@
+-    <p>Storage rigs, weekly market prices, the Furnace, pallet packing, container loading and the smaller working platform are implemented in both games. Mobile device testing and distribution are still pending. Oil delivery orders and tanker supply are also implemented in Full; the mobile copy is in progress. The fish plant, market board, bulk orders, repairs, rig supply routes and player drones remain planned. Rates and prices are starting values for testing.</p>
++    <p>Storage rigs, weekly market prices, the Furnace, pallet packing, container loading and the smaller working platform are implemented in both games. Mobile device testing and distribution are still pending. Oil delivery orders and tanker supply are also implemented in both games. The fish plant, market board, bulk orders, repairs, rig supply routes and player drones remain planned. Rates and prices are starting values for testing.</p>
+@@ -575 +575 @@
+-    <h2 id="oil">Implemented in Full: oil supply</h2>
++    <h2 id="oil">Implemented: oil supply</h2>
+@@ -577 +577 @@
+-    <p>Pending deliveries reserve tank space. A tanker can pump cargo oil between its own hold and the rig tank, using the same transfer time as the crane. Production stops when supplies run out; press RUN after replenishing a stopped machine. The mobile copy of this oil system is in progress.</p>
++    <p>Pending deliveries reserve tank space. A tanker can pump cargo oil between its own hold and the rig tank, using the same transfer time as the crane. Production stops when supplies run out; press RUN after replenishing a stopped machine. Cargo oil stays separate from the ship’s propulsion fuel.</p>
