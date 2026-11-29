@@ -1,0 +1,8 @@
+{
+  "at": "2026-11-29T15:50:31.859324-06:00",
+  "source_full_merge": "b92c7245436059e9a7856a75e8ea9df5ca3bbcbe",
+  "generator_before": "9f14a199f028ce810cd1856fd10bd88abf12823bae1d990e9bfc70ba954cc023",
+  "generator_after": "990c00cdd353531e3960e33bcb82bd8883bda975d992dbafbba317f4a376b5e1",
+  "patch": "make_site_wiki.oil-full.patch",
+  "scope": "Public Full oil implementation status; mobile copy pending. Private Dex details untouched. ExistingPR30, no publication."
+}
