@@ -54,3 +54,7 @@ stale pages; generator Python syntax and whitespace checks pass. The earlier
 forbidden-word failures were corrected in the text without relaxing the scanner.
 PR #30 remains stacked on draft PR #28; neither change is a publication or a game
 implementation claim.
+
+## Weekly markets implemented (29 Nov 2026)
+
+Apply `make_site_wiki.market-weeks-delivered.patch` after the clarification patch. Full RUN-544 PR139 has merged; the page now separates implemented weekly prices from planned machine refits, market-board forecasts and early tips. Public text contains no private dock or access details. Source QA is on RUN-544, with final acceptance separate.
