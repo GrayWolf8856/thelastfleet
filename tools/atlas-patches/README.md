@@ -63,3 +63,7 @@ Apply `make_site_wiki.market-weeks-delivered.patch` after the clarification patc
 Apply `make_site_wiki.furnace-compact.patch` and the matching `export_site_world.storage-catalog.patch` after the weekly-markets patch. Full source is PR140 merge09819bd4; the source catalog is pinned in the patch/receipt. Apply `make_site_wiki.furnace-mobile.patch` last with `git apply --unidiff-zero`. It records the completed Full copy merged as mobile PR288, while explicitly retaining pending device testing/distribution. The private Atlas remains the generator source; only safe incremental patches are retained here.
 
 113 pages pass public-text and internal-link checks with zero stale pages after regeneration. Private dock, access and story text are unchanged. This updates existing open PR30; PR28 is still draft, both target main. No site publication or mobile release.
+
+## Full oil supply implemented (29 Nov 2026)
+
+Apply `make_site_wiki.oil-full.patch` after the mobile Furnace patch with `git apply --unidiff-zero`. FullPR142 mergedb92c7245: oil orders, reserved tank space, next-day delivery and timed tanker cargo pumps. The mobile oil copy remains pending. ExistingPR28 is still draft andPR30 remains open; no private story, site publication or release is included.
