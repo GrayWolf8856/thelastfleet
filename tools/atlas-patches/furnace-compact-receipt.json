@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-29",
+  "full_merge": "09819bd449512ed54bf03c4f5b89640bd1a10315",
+  "full_tested_source": "8809755e8e90518d04fc56fd65c34155f273fd8e",
+  "wiki_check": "113 pages passed privacy/link checks; 0 stale",
+  "existing_prs": {
+    "28": "OPEN DRAFT at c546e2c2; base main",
+    "30": "OPEN at 935611c0 before this update; base main; contains 28 storage content"
+  },
+  "public_image": {
+    "file": "runners/wiki/img/storage-compact-full.jpg",
+    "sha256": "eced45cb7f27c5094cf375e59058c20c5d30eb7cdac802fd469ea7c851d450a3",
+    "source": "Accepted Full compact-native/Full-rig-works-day.png",
+    "conversion": "sips JPEG quality 88, longest edge 1600; actual native game frame"
+  },
+  "scope": "Full Furnace, compact platform and 20/50/100 capacity implemented; mobile adaptation in progress; later features planned. Existing public Dex paragraph retained. No publication."
+}

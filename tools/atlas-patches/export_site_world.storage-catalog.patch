@@ -1,0 +1,7 @@
+--- a/export_site_world.py
++++ b/export_site_world.py
+@@ -67,3 +67,3 @@
+     raw = subprocess.check_output(["git", "-C", RUNNERS, "show",
+-        "1dac520c59f51a1d72b6065419abaaf64de9509d:game/data/storage_rigs_v1.json"])
++        "09819bd449512ed54bf03c4f5b89640bd1a10315:game/data/storage_rigs_v1.json"])
+     return json.loads(raw)
