@@ -40,3 +40,17 @@ disabled in the work environment. The draft must remain unmerged for review.
 ## Rig works (28 Nov 2026)
 
 `make_site_wiki.rig-works.patch` adds `build_rig_works()` to the vault's `build/make_site_wiki.py`. It makes the planned Rig works page (`runners/wiki/rig-works.html`), adds a link on the wiki home and the storage rigs page, and is applied after the storage rigs patch. The page source is the World Build note's "Rig works" section.
+
+## Rig works clarification (29 Nov 2026)
+
+`make_site_wiki.rig-works-clarification.patch` is applied after the Rig works patch.
+It records the owner's correction: recover cores from the established fleet wreckage
+in Dex's Wake; ordinary stray drones are not core sources. No private dock, access
+or story details are added. It labels the Armoury Full only and distinguishes the
+implemented storage foundation from the planned expansion. Values remain provisional.
+
+Validation: all 113 generated pages pass public-text and local-link checks with zero
+stale pages; generator Python syntax and whitespace checks pass. The earlier
+forbidden-word failures were corrected in the text without relaxing the scanner.
+PR #30 remains stacked on draft PR #28; neither change is a publication or a game
+implementation claim.

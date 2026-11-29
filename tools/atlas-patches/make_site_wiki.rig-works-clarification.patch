@@ -1,0 +1,20 @@
+--- a/build/make_site_wiki.py
++++ b/build/make_site_wiki.py
+@@ -546 +546 @@
+-        ("Armoury", "6,000", "Holds ammunition bought in bulk and rearms your ships at the rig."),
++        ("Armoury (Full only)", "6,000", "Holds ammunition bought in bulk and rearms your ships at the rig."),
+@@ -552,2 +552,2 @@
+-    <p class="ship-meta">Planned · 28 November 2026</p>
+-    <p>Everything on this page is planned. The numbers are starting values and may change in testing.</p>
++    <p class="ship-meta">Planned · 29 November 2026</p>
++    <p>Storage rigs are implemented. The machine refits, oil deliveries, weekly markets, repairs and player drones described below are planned and have not been implemented. The numbers are starting values and may change in testing.</p>
+@@ -573 +573,2 @@
+-    <h2 id="armoury">The armoury: buy ammunition in bulk</h2>
++    <h2 id="armoury">The armoury: buy ammunition in bulk (Full only)</h2>
++    <p>The planned armoury is for Runners Full, where ships consume ammunition.</p>
+@@ -599,3 +600,2 @@
+-    <p>The drones that still guard Dex's Wake are deadly, but a dead one has a brain worth having. Every navy wants a drone core and none will admit it.
+-    The best cores come from the dead drones in the picket around Dex's Wake. Burnt ones come from stray war drones sunk nearer home; they are
+-    cheaper and more often fail on the bench.</p>
++    <p>Drone cores are recovered from the fleet wreckage in Dex's Wake, at its established locations. Ordinary stray drones are not a core source.
++    Recovering these cores and using them at your rig is part of the planned expansion.</p>
