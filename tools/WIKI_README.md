@@ -91,3 +91,10 @@ drafts and other versions are skipped. To change a pick, change the `GOOD` and `
 
 The wiki home (`wiki/index.html`) already lists Artemis Protocol and Runners Lite as "coming later". Give a game its own
 folder (`wiki/artemis-protocol/`, `wiki/runners-lite/`) and its own sources in the generator. Never mix ships between games.
+
+
+## Concept Art
+
+The separate Concept Art gallery is generated from `tools/concept-art.json` by `tools/concept_art.py`; the full wiki build includes it and preserves its pages. Public entries show the concept status/date and the separate game-model status. Images are web JPEGs under `wiki/concept-art/img/`, outside the model-render pruning directory. No model downloads, private story links, maker names or prompt receipts belong in the public gallery.
+
+For a gallery-only update, run `python3 tools/build_concept_art.py`. It regenerates the gallery and its two wiki entry points using the existing model-status snapshot, without rebuilding or pruning model renders.
