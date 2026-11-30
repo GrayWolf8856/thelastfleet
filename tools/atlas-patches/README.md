@@ -90,3 +90,7 @@ Apply `make_site_wiki.minimal-dock-planned.patch` after the Lite tenders patch. 
 ## Minimal manual dock implemented in both editions (30 November2026)
 
 Apply `make_site_wiki.minimal-dock-implemented.patch` after the planned patch with `git apply --unidiff-zero`. FullPR152 merged70abd542 and LitePR296 mergedfb380c5c. The public page now describes the implemented sky view, direct manual crane, supported stacking, finite workshop queues and visited oil counter. Dedicated scrap-magnet intake, steel repair and remaining machines are explicitly planned. Physical device acceptance remains separate. Existing PR28 remains open/draft;PR30 open. No site publication or private dock/access/story disclosure. Generator SHA-256: `7413381dd639866179921650276bfac60828c2237e7bbad979543d40acd16ea3`.
+
+## Buried Medicine cargo scenario —30November2026
+
+Apply `make_site_wiki.medical-scenario.patch` after the implemented minimal-dock patch. Full RUN-572 PR153 is merged and deployed to the tested launcher. Lite’s completed-Full copy is in development/testing; the page does not claim a mobile release. Public text describes only the testing scenario and existing locations; no private dock/access/story details. Existing PR30 is reused; PR28 stays open/draft and neither is published.

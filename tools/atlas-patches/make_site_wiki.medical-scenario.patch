@@ -1,0 +1,5 @@
+--- a/build/make_site_wiki.py
++++ b/build/make_site_wiki.py
+@@ -561,0 +562,2 @@
++    <h2>Try the cargo scenario</h2>
++    <p><b>Buried Medicine</b> is implemented in Full under Scenarios. Bring a loaded Mule alongside your rig, already upgraded to hold 50 containers. Unload the equipment, rearrange the steel boxes to reach six medical containers, and load them for ARI’s double-price offer. The crane and market use the same rules as the main game. There is no countdown, and the scenario leaves your career save alone. The matching mobile scenario is in development.</p>
