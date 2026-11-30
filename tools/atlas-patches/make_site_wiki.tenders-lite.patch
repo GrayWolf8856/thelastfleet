@@ -1,0 +1,17 @@
+--- a/build/make_site_wiki.py
++++ b/build/make_site_wiki.py
+@@ -527 +527 @@
+-    <p>The Furnace is implemented in both games: scrap and oil become steel pallets, then containers you can load and sell. Mobile device testing and distribution are still pending. Weekly prices are implemented in both games. The Fish plant is also implemented in both games. Full has the nearby market board and early cargo-boat tips; its mobile copy is underway. Repairs and player drones remain planned. <a href="rig-works.html">Read about rig works</a>.</p>
++    <p>The Furnace is implemented in both games: scrap and oil become steel pallets, then containers you can load and sell. Weekly prices are implemented in both games. The Fish plant is also implemented in both games. Full has the nearby market board and early cargo-boat tips; its mobile copy is underway. Repairs and player drones remain planned. <a href="rig-works.html">Read about rig works</a>.</p>
+@@ -539 +539 @@
+-    section is the source. Furnace and weekly markets implemented in both games29 Nov; mobile device acceptance/distribution pending; other machines planned. Public text only."""
++    section is the source. Furnace, oil, Fish, weekly markets, Market board and bulk orders implemented in both games29 Nov; bulk-order mobile device acceptance/distribution pending. Repairs, network view and drones planned. Public text only."""
+@@ -555 +555 @@
+-    <p>Storage rigs, weekly market prices, the Furnace, pallet packing, container loading and the smaller working platform are implemented in both games. Mobile device testing and distribution are still pending. Oil delivery orders and tanker supply are also implemented in both games. The Fish plant is implemented in both games. The market board and early cargo-boat tips are implemented in both games. Bulk orders are implemented in Full; their mobile copy is underway. Repairs, rig planning and player drones remain planned. Cargo collection, hauling and selling are manual; automatic cargo routes are deferred. Rates and prices are starting values for testing.</p>
++    <p>Storage rigs, weekly market prices, the Furnace, pallet packing, container loading and the smaller working platform are implemented in both games. Oil delivery orders and tanker supply are also implemented in both games. The Fish plant is implemented in both games. The market board and early cargo-boat tips are implemented in both games. Bulk orders are implemented in both games; their mobile device testing and distribution are pending. Repairs, rig planning and player drones remain planned. Cargo collection, hauling and selling are manual; automatic cargo routes are deferred. Rates and prices are starting values for testing.</p>
+@@ -595 +595 @@
+-    <h2 id="tenders">Implemented in Full: bulk orders</h2>
++    <h2 id="tenders">Implemented: bulk orders</h2>
+@@ -597 +597 @@
+-    Orders keep their posting-week price, at 130–150%% of the guide before fees and fish condition. Complete an order for five standing; miss its deadline and lose five standing, with the unfilled remainder cancelled. The mobile copy is underway.</p>
++    Orders keep their posting-week price, at 130–150%% of the guide before fees and fish condition. Complete an order for five standing; miss its deadline and lose five standing, with the unfilled remainder cancelled. Full and mobile use the same order rules and prices.</p>

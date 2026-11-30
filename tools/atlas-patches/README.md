@@ -79,3 +79,5 @@ Apply `make_site_wiki.fish-manual.patch` after the mobile oil patch. FullPR144 m
 ## Full bulk orders implemented (29 November 2026)
 
 Apply `make_site_wiki.tenders-full.patch` after the mobile Market board patch. Full RUN-546 PR151 merged045e2d3d after10,734 scoped checks, including19 native delivery/save checks; Lite258 copy follows. This also corrects a stale mobile-board sentence. Public core wording covers the established surviving fleet and destroyed ships in Dex's Wake; private dock sales/access/story remain excluded. Initial generator percent-format and private-name scan failures were corrected without relaxing validation. All113 pages pass scans/links with zero stale pages. Existing PR30 updated; PR28 remains open/draft. No site publication or release.
+
+29 November: `make_site_wiki.tenders-lite.patch` updates the public generator after Lite PR295. Both editions now have bulk orders in source; mobile hardware/distribution and remaining machines stay distinct. Private generator backups remain outside the public repository.
