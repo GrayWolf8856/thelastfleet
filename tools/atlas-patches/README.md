@@ -85,3 +85,8 @@ Apply `make_site_wiki.tenders-full.patch` after the mobile Market board patch. F
 ## Minimal in-world dock controls in progress (29 November 2026)
 
 Apply `make_site_wiki.minimal-dock-planned.patch` after the Lite tenders patch. Kyle replaced the large dock GUI with a full-screen overhead world and a single direct Crane mode. The public page marks it in development, not merged, and retains Full-first/mobile-copy ordering. Private dock/access/story details remain excluded. Existing PR28 remains open/draft and PR30 open; no publication. Generator SHA-256: `ee102d2560792bc0af478cfce590020a56269c86125fc60e70ddffde68fb8fe5`.
+
+
+## Minimal manual dock implemented in both editions (30 November2026)
+
+Apply `make_site_wiki.minimal-dock-implemented.patch` after the planned patch with `git apply --unidiff-zero`. FullPR152 merged70abd542 and LitePR296 mergedfb380c5c. The public page now describes the implemented sky view, direct manual crane, supported stacking, finite workshop queues and visited oil counter. Dedicated scrap-magnet intake, steel repair and remaining machines are explicitly planned. Physical device acceptance remains separate. Existing PR28 remains open/draft;PR30 open. No site publication or private dock/access/story disclosure. Generator SHA-256: `7413381dd639866179921650276bfac60828c2237e7bbad979543d40acd16ea3`.
