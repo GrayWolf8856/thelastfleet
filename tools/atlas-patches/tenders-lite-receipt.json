@@ -1,0 +1,13 @@
+{
+  "source": "private Atlas public generator",
+  "full_merge": "045e2d3d53e513db65fcdc18662ae85b3cda12c4",
+  "lite_merge": "ab6031a5f59f831a64d4b555458e06abbc47c6ba",
+  "lite_pr": 295,
+  "generator": {
+    "before_sha256": "da42ac05d5e0aa974787f7ec6b7593e28a09e76306908c4a873276df2fb19a3a",
+    "after_sha256": "992ac1efdc3f62eb3ea06e33eab2b6d991d521d014d435c4d314da502bc904e9"
+  },
+  "private_dock_story_published": false,
+  "website_pr28": "OPEN DRAFT c546e2c2",
+  "website_pr30": "OPEN a42958bd; update existing"
+}
