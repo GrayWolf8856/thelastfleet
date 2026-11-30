@@ -1,0 +1,14 @@
+--- a/build/make_site_wiki.py
++++ b/build/make_site_wiki.py
+@@ -544 +544 @@
+-        ("Fish plant — Full implemented", "12,000", "Turns fish from the rig's existing cold store into boxed or tinned fish."),
++        ("Fish plant — implemented", "12,000", "Turns fish from the rig's existing cold store into boxed or tinned fish."),
+@@ -555 +555 @@
+-    <p>Storage rigs, weekly market prices, the Furnace, pallet packing, container loading and the smaller working platform are implemented in both games. Mobile device testing and distribution are still pending. Oil delivery orders and tanker supply are also implemented in both games. The Fish plant is implemented in Full, with its mobile copy next. Market boards, bulk orders, repairs, rig planning and player drones remain planned. Cargo collection, hauling and selling are manual; automatic cargo routes are deferred. Rates and prices are starting values for testing.</p>
++    <p>Storage rigs, weekly market prices, the Furnace, pallet packing, container loading and the smaller working platform are implemented in both games. Mobile device testing and distribution are still pending. Oil delivery orders and tanker supply are also implemented in both games. The Fish plant is implemented in both games. Market boards, bulk orders, repairs, rig planning and player drones remain planned. Cargo collection, hauling and selling are manual; automatic cargo routes are deferred. Rates and prices are starting values for testing.</p>
+@@ -559 +559 @@
+-    <dt>Oil</dt><dd>The Furnace burns oil from the rig's tank, crude first, then fuel. The Full Fish plant also consumes oil.</dd>
++    <dt>Oil</dt><dd>The Furnace burns oil from the rig's tank, crude first, then fuel. The Fish plant also consumes oil.</dd>
+@@ -569 +569 @@
+-    <h2 id="fish-plant">Implemented in Full: the Fish plant</h2>
++    <h2 id="fish-plant">Implemented: the Fish plant</h2>
