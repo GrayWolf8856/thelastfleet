@@ -1,0 +1,8 @@
+--- a/build/make_site_wiki.py
++++ b/build/make_site_wiki.py
+@@ -546 +546 @@
+-        ("Market board — Full implemented", "4,000", "Yesterday's posted guide within ten sectors and true next-week tips. Mobile copy underway."),
++        ("Market board — implemented", "4,000", "Yesterday's posted guide within ten sectors and true next-week tips. Same rules in both games."),
+@@ -555 +555 @@
+-    <p>Storage rigs, weekly market prices, the Furnace, pallet packing, container loading and the smaller working platform are implemented in both games. Mobile device testing and distribution are still pending. Oil delivery orders and tanker supply are also implemented in both games. The Fish plant is implemented in both games. The market board and early cargo-boat tips are implemented in Full; their mobile copy is underway. Bulk orders, repairs, rig planning and player drones remain planned. Cargo collection, hauling and selling are manual; automatic cargo routes are deferred. Rates and prices are starting values for testing.</p>
++    <p>Storage rigs, weekly market prices, the Furnace, pallet packing, container loading and the smaller working platform are implemented in both games. Mobile device testing and distribution are still pending. Oil delivery orders and tanker supply are also implemented in both games. The Fish plant is implemented in both games. The market board and early cargo-boat tips are implemented in both games. Bulk orders, repairs, rig planning and player drones remain planned. Cargo collection, hauling and selling are manual; automatic cargo routes are deferred. Rates and prices are starting values for testing.</p>
