@@ -75,3 +75,7 @@ Apply `make_site_wiki.oil-mobile.patch` after the Full oil patch with `git apply
 ## Full Fish plant and manual cargo (29 November2026)
 
 Apply `make_site_wiki.fish-manual.patch` after the mobile oil patch. FullPR144 merged0929a4ee; both products, lot freshness/cold capacity and actual workshop implemented. Lite Fish255 remains next. Kyle confirmed manual pickup, hauling and counter sales at ports or other oil rigs; automatic cargo routes are deferred. The new picture is an actual Full native frame. No private story text, site publication or release.
+
+## Full bulk orders implemented (29 November 2026)
+
+Apply `make_site_wiki.tenders-full.patch` after the mobile Market board patch. Full RUN-546 PR151 merged045e2d3d after10,734 scoped checks, including19 native delivery/save checks; Lite258 copy follows. This also corrects a stale mobile-board sentence. Public core wording covers the established surviving fleet and destroyed ships in Dex's Wake; private dock sales/access/story remain excluded. Initial generator percent-format and private-name scan failures were corrected without relaxing validation. All113 pages pass scans/links with zero stale pages. Existing PR30 updated; PR28 remains open/draft. No site publication or release.

@@ -1,0 +1,17 @@
+--- a/build/make_site_wiki.py
++++ b/build/make_site_wiki.py
+@@ -555 +555 @@
+-    <p>Storage rigs, weekly market prices, the Furnace, pallet packing, container loading and the smaller working platform are implemented in both games. Mobile device testing and distribution are still pending. Oil delivery orders and tanker supply are also implemented in both games. The Fish plant is implemented in both games. The market board and early cargo-boat tips are implemented in both games. Bulk orders, repairs, rig planning and player drones remain planned. Cargo collection, hauling and selling are manual; automatic cargo routes are deferred. Rates and prices are starting values for testing.</p>
++    <p>Storage rigs, weekly market prices, the Furnace, pallet packing, container loading and the smaller working platform are implemented in both games. Mobile device testing and distribution are still pending. Oil delivery orders and tanker supply are also implemented in both games. The Fish plant is implemented in both games. The market board and early cargo-boat tips are implemented in both games. Bulk orders are implemented in Full; their mobile copy is underway. Repairs, rig planning and player drones remain planned. Cargo collection, hauling and selling are manual; automatic cargo routes are deferred. Rates and prices are starting values for testing.</p>
+@@ -594,4 +594,4 @@
+-    <p>Implemented in Full: fit a market board to see nearby ports within ten sectors, yesterday's posted prices, cheap and dear goods, and wanted salvage. The guide assumes normal stock and neutral standing, before fees; current stock, standing and fish condition determine your actual counter quote. During the last three days of the week, cargo boats can share true tips about the next week. Tips name their start and expiry day. Mobile copy underway. Collect your containers and sail to the buyer yourself.</p>
+-    <h2 id="tenders">Planned: bulk orders</h2>
+-    <p>Navies and ports post bulk orders: so many loads of one good, at one port, by a set day, at a good price.
+-    Fill one from your hall in as many trips as it takes and you are paid for each delivery. Miss the day and the buyer remembers.</p>
++    <p>Implemented in both games: fit a market board to see nearby ports within ten sectors, yesterday's posted prices, cheap and dear goods, and wanted salvage. The guide assumes normal stock and neutral standing, before fees; current stock, standing and fish condition determine your actual counter quote. During the last three days of the week, cargo boats can share true tips about the next week. Tips name their start and expiry day. Collect your containers and sail to the buyer yourself.</p>
++    <h2 id="tenders">Implemented in Full: bulk orders</h2>
++    <p>Navies and major ports post one or two orders each week. Take up to two at a buyer or your Market board. Carry cargo to that buyer yourself; each partial delivery pays immediately. Steel and fish move in whole containers of eight pallets.
++    Orders keep their posting-week price, at 130–150%% of the guide before fees and fish condition. Complete an order for five standing; miss its deadline and lose five standing, with the unfilled remainder cancelled. The mobile copy is underway.</p>
+@@ -606 +606 @@
+-    <p>Drone cores are recovered from the fleet wreckage in Dex's Wake, at its established locations. Ordinary stray drones are not a core source.
++    <p>Planned core recovery uses the surviving fleet and destroyed ships within Dex's Wake. Ordinary stray drones are not a core source.
