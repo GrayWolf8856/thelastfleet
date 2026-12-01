@@ -94,3 +94,11 @@ Apply `make_site_wiki.minimal-dock-implemented.patch` after the planned patch wi
 ## Buried Medicine cargo scenario —30November2026
 
 Apply `make_site_wiki.medical-scenario.patch` after the implemented minimal-dock patch. Full RUN-572 PR153 is merged and deployed to the tested launcher. Lite’s completed-Full copy is in development/testing; the page does not claim a mobile release. Public text describes only the testing scenario and existing locations; no private dock/access/story details. Existing PR30 is reused; PR28 stays open/draft and neither is published.
+
+## Starter platform, crane guidance and scenario parity — 30 November 2026
+
+Apply the starter-crane patches after the medical-scenario patch. Full PR157 supplies the pinned catalog7f938780: six complete platforms plus Bitter End converted from its existing ruined site. The public chart replaces its existing rig record with the storage place while retaining the same physical total669 and every other chart field. Northern remains a lantern settlement. Basic supports/deck/crane cost1,000CR each;20/50/100 containers.
+
+The pages describe implemented stack inspection, valid/blocked landing ghosts and the Buried Medicine scenario in both editions. Repairs, dedicated scrap magnet, manual network planning, player drones and Full Armoury remain planned. Native before/after pictures are actual Full frames, with hashes in starter-native-images.json. Private dock/access/story details stay excluded.
+
+PR28 remains open/draft and PR30 open, rechecked30 November. ReusePR30; no publication. Generator scans and links:113pages,0stale. Public map conversion initially failed forbidden internal-ID/currency checks; corrected the public slug and kept chart prose free of prices without relaxing the scanner. Exact field comparison is in starter-crane-validation.json.

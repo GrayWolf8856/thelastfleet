@@ -1,0 +1,24 @@
+[
+  {
+    "source_name": "Full-Bitter-End-supports.png",
+    "source_sha256": "60292e75b6869152c04b4d24c056638e16bd82b877b91480955870abf7137ddf",
+    "web_path": "runners/wiki/img/bitter-end-supports.jpg",
+    "web_sha256": "37a4712fbd3cec150649090f8c9cd217cfb9edcfec35de6dccb7bdf90f5e6806",
+    "size": [
+      1600,
+      900
+    ],
+    "source": "Actual Full47ce18bf native frozen game capture; JPEG conversion only."
+  },
+  {
+    "source_name": "Full-Bitter-End-working-crane.png",
+    "source_sha256": "2f2a0e94b1adf255df7519aa6c059b990d66add7ae7af113d4d2fd916d7a8658",
+    "web_path": "runners/wiki/img/bitter-end-working.jpg",
+    "web_sha256": "3b8926386d6465ccd5f97e10368d73afcc3b8940e3c6efb6eade823953dfc6ba",
+    "size": [
+      1600,
+      900
+    ],
+    "source": "Actual Full47ce18bf native frozen game capture; JPEG conversion only."
+  }
+]

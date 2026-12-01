@@ -1,0 +1,25 @@
+--- a/build/export_site_world.py
++++ b/build/export_site_world.py
+@@ -68 +68 @@
+-        "09819bd449512ed54bf03c4f5b89640bd1a10315:game/data/storage_rigs_v1.json"])
++        "7f93878030b188491c3fa8336630a7ee376e98b7:game/data/storage_rigs_v1.json"])
+@@ -551 +551 @@
+-    ap.add_argument("--storage-only", action="store_true", help="update only the six storage places in the existing public chart")
++    ap.add_argument("--storage-only", action="store_true", help="update storage places and remove their converted source sites from the existing chart")
+@@ -956 +956 @@
+-    # Storage platforms are additional places; the oil-rig catalog stays intact.
++    # Six original storage platforms plus approved conversions of existing rig sites.
+@@ -963 +963 @@
+-        add(rig["id"], "storage", rig["name"], 2, x + rig["local_m"][0], y + rig["local_m"][1],
++        add(rig["id"].replace("_", "-").lower() if rig.get("source_rig") else rig["id"], "storage", rig["name"], 2, x + rig["local_m"][0], y + rig["local_m"][1],
+@@ -965 +965 @@
+-            what="An old storage platform you can buy: three ship berths, a cargo hall, a cold store and a fuel or crude tank.")
++            what=("Ruined concrete supports you can buy and rebuild. Restore the platform, then fit a basic crane to open cargo handling. Starts with 20 container spaces; refits open 50 and 100." if rig.get("starter") else "An old storage platform you can buy: three ship berths, a cargo hall, a cold store and a fuel or crude tank."))
+@@ -1289,0 +1290,2 @@
++    converted = {r["source_rig"].replace("_", "-").lower() for r in storage_rigs()["rigs"] if r.get("source_rig")}
++    rig_out = [r for r in rig_out if r["id"] not in converted]
+@@ -1304 +1306 @@
+-        assert len(storage) == 6 and len({p["id"] for p in storage}) == 6
++        assert len(storage) == 7 and len({p["id"] for p in storage}) == 7
+@@ -1305,0 +1308 @@
++        prior["rigs"] = [r for r in prior["rigs"] if r["id"] not in converted]
