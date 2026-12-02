@@ -1,0 +1,25 @@
+--- a/build/make_site_wiki.py
++++ b/build/make_site_wiki.py
+@@ -537 +537 @@
+-    section is the source. Public text only: nothing about the automated port in Dex's Wake."""
++    section is the source. Weekly markets implemented 29 Nov; other refits planned. Public text only."""
+@@ -542 +542 @@
+-        ("Fish plant", "12,000", "Turns fish from the cold store into boxed or tinned fish. Needs the cold store."),
++        ("Fish plant", "12,000", "Turns fish from the rig's existing cold store into boxed or tinned fish."),
+@@ -552,3 +552,3 @@
+-    <p class="ship-meta">Planned · 29 November 2026</p>
+-    <p>Storage rigs are implemented. The machine refits, oil deliveries, weekly markets, repairs and player drones described below are planned and have not been implemented. The numbers are starting values and may change in testing.</p>
+-    <h2>How the works run</h2>
++    <p class="ship-meta">Partly implemented · 29 November 2026</p>
++    <p>Storage rigs and weekly market prices are implemented. Machine refits, oil deliveries, the market board, bulk orders, repairs, rig supply routes and player drones remain planned. The numbers are starting values and may change in testing.</p>
++    <h2>Planned: how the works run</h2>
+@@ -578 +578 @@
+-    <h2 id="market-weeks">Prices change every week</h2>
++    <h2 id="market-weeks">Implemented: prices change every week</h2>
+@@ -583 +583 @@
+-    <tr><th scope="row">A stormy week</th><td>Fuel and food go up along the storm's path.</td></tr>
++    <tr><th scope="row">A stormy week</th><td>Fuel and food go up at affected ports during stormy weeks.</td></tr>
+@@ -586,2 +586 @@
+-    <p>Boats talk about next week's news a few days early. Keep a full hall, listen to the boats, and be the first one there.
+-    The market board on your rig shows this week's prices nearby and the word on next week.</p>
++    <p>Still planned: cargo boats will share next week's news a few days early, and a market board fitted to your rig will show nearby prices and rumours. Those refits and early tips are not implemented yet.</p>

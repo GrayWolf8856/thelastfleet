@@ -1,0 +1,116 @@
+--- a/build/make_site_wiki.py
++++ b/build/make_site_wiki.py
+@@ -173,6 +173,7 @@
+       <li><a href="ships/index.html"><b>Ships</b><span>All 38 ships a runner can buy, what each class does, and where each ship is sold.</span></a></li>
+       <li><a href="lantern-rigs.html"><b>Lantern rigs</b><span>Old oil rigs where people live, by day and at night.</span></a></li>
+       <li><a href="storage-rigs.html"><b>Storage rigs</b><span>Six places to keep your cargo, fuel and spare hulls. Buy a deed and make a base.</span></a></li>
++      <li><a href="rig-works.html"><b>Rig works</b><span>Planned: machines, weekly prices, bulk orders, repairs and drones of your own at your storage rigs.</span></a></li>
+       <li><a href="seas.html"><b>The seas</b><span>Thirteen named seas, each with its own kind of danger.</span></a></li>
+       <li><a href="ports.html"><b>Ports</b><span>Where you can dock, and which ships each yard sells.</span></a></li>
+       <li><a href="world-2055.html"><b>The world in 2055</b><span>Who holds the water: navies, neutral harbours, the free port and nobody at all.</span></a></li>
+@@ -519,6 +520,9 @@
+     <h2>Refits</h2>
+     <p>Pay once for each refit at a rig you own.</p>
+     <div class="storage-table" role="region" aria-label="Storage rig refits" tabindex="0"><table class="wt"><thead><tr><th>Refit</th><th>Price</th><th>What it does</th></tr></thead><tbody>%(refrows)s</tbody></table></div>
++    <h2>Rig works</h2>
++    <p>Planned: machines that turn your rig into a business. A furnace for ship steel, a fish plant, a repair berth, weekly prices to trade on,
++    and drones of your own. <a href="rig-works.html">Read about rig works</a>.</p>
+     <p><a class="btn ghost" href="../world/#place-storage-halfway">Find Halfway on the chart</a></p>
+ """ % {"rows": "".join(rows), "berths": data["berths"], "hall": n(data["hall_units"]), "cold": data["cold_store_kg"] // 1000,
+        "tank": n(data["tank_units"]), "tow": data["delivery"]["fee_per_sector"], "days": data["delivery"]["arrive_after_days"], "refrows": refrows}
+@@ -526,6 +530,86 @@
+     page("runners/wiki/storage-rigs.html", "Storage rigs", "Places", body,
+          "Six storage rigs in Runners: buy a deed, berth spare hulls, store the haul and defend your base. Sites, prices, capacities and refits.",
+          [("index.html", "Wiki"), (None, "Storage rigs")])
++
++
++def build_rig_works():
++    """Rig works (28 Nov 2026): machines, trading, repairs and drones at a storage rig. Planned; the World Build's "Rig works"
++    section is the source. Public text only: nothing about the automated port in Dex's Wake."""
++    drone_img = "../../wiki/runners/img/drones/"
++    drone_page = "../../wiki/runners/drones/"
++    machines = [
++        ("Furnace", "10,000", "Melts drift scrap and hull steel from the hall into ship steel."),
++        ("Fish plant", "12,000", "Turns fish from the cold store into boxed or tinned fish. Needs the cold store."),
++        ("Repair berth", "8,000", "Repairs the ships berthed at the rig with your own ship steel."),
++        ("Market board", "4,000", "Shows this week's prices at the ports near the rig, and word of next week."),
++        ("Drone core lab", "20,000", "Wipes a salvaged drone core and builds a drone of your own around it."),
++        ("Armoury", "6,000", "Holds ammunition bought in bulk and rearms your ships at the rig."),
++    ]
++    mrows = "".join('<tr><th scope="row">%s</th><td>%s CR</td><td>%s</td></tr>' % (e(n), p_, e(d)) for n, p_, d in machines)
++    body = """
++    <p class="wiki-lead">A storage rig can be more than a store. Fit machines to it and it keeps working while you sail:
++    steel from scrap, tins from fish, repairs for the hulls you left in the berths, and drones of your own.</p>
++    <p class="ship-meta">Planned · 28 November 2026</p>
++    <p>Everything on this page is planned. The numbers are starting values and may change in testing.</p>
++    <h2>How the works run</h2>
++    <dl class="facts"><dt>Refits</dt><dd>Each machine is a refit you buy once at a rig you own. Every one of the six rigs can take every machine.</dd>
++    <dt>While you are away</dt><dd>A machine keeps working until its inputs or its oil run out, then the rig calls you on the radio.</dd>
++    <dt>Oil</dt><dd>The machines burn oil from the rig's tank, crude first, then fuel.</dd>
++    <dt>Selling</dt><dd>Nothing sells from the hall. Load what you made and take it to a port that wants it.</dd></dl>
++    <div class="storage-table" role="region" aria-label="Rig works machines" tabindex="0"><table class="wt"><thead><tr><th>Machine</th><th>Refit</th><th>What it does</th></tr></thead><tbody>%(mrows)s</tbody></table></div>
++    <h2 id="furnace">The furnace: ship steel</h2>
++    <p>Four loads of drift scrap, or three of hull steel, melt down into one load of ship steel, worth about one and a half times the scrap
++    in a quarter of the space. The furnace makes one load an hour and burns a little oil for each.
++    Sanya makes its own steel and pays least for it. ARI, Breakwater and Iran need it and pay most.</p>
++    <h2 id="fish-plant">The fish plant: boxed and tinned fish</h2>
++    <div class="storage-table" role="region" aria-label="Fish plant products" tabindex="0"><table class="wt"><thead><tr><th>Product</th><th>Worth</th><th>Keeps</th><th>Who pays most</th></tr></thead><tbody>
++    <tr><th scope="row">Boxed fish</th><td>1.3 × the fish</td><td>Three days out of a cold store, then half price</td><td>Breakwater and the near ports</td></tr>
++    <tr><th scope="row">Tinned fish</th><td>1.6 × the fish</td><td>Never spoils</td><td>The navies, Russia and Midway</td></tr></tbody></table></div>
++    <p>Tins are pressed from scrap metal and the plant runs on oil. Both go in ordinary containers, so any ship can haul a fisherman's catch.
++    The better the fish, the better the tin.</p>
++    <h2 id="oil">Oil for the machines</h2>
++    <p>Bring it in yourself from an oil rig, or order it at your rig: the nearest oil rig that sells it sends a barge the next day,
++    at its own price plus 150 CR for each sector. Once you own a tanker, fill her at the oil rigs and pump straight into the rig's tank.</p>
++    <h2 id="armoury">The armoury: buy ammunition in bulk</h2>
++    <p>Order ammunition by the stack, ten lots or more, at a quarter of what the nearest rig's counter charges for the same rounds, and it arrives the next day.
++    Dock and press rearm: every gun, tube and rack on your ship, and on the ships berthed there, fills from the armoury.
++    Bulk stock is for your own guns only. It can't be sold on or moved into the hall.</p>
++    <h2 id="market-weeks">Prices change every week</h2>
++    <p>Every port's prices move once a week, on the same week as the weather. A good can be cheap one week and dear the next, and prices
++    drift back toward normal over the weeks after. Each port also pays extra for one kind of salvage each week. Some weeks bring news:</p>
++    <div class="storage-table" role="region" aria-label="Market events" tabindex="0"><table class="wt"><thead><tr><th>News</th><th>What it does</th></tr></thead><tbody>
++    <tr><th scope="row">Fever at a port</th><td>Medicine sells for two to three times the usual price there.</td></tr>
++    <tr><th scope="row">A stormy week</th><td>Fuel and food go up along the storm's path.</td></tr>
++    <tr><th scope="row">A war scare</th><td>Ammunition goes up at a navy port.</td></tr>
++    <tr><th scope="row">A big catch landed</th><td>Fish goes down at a fishing port.</td></tr></tbody></table></div>
++    <p>Boats talk about next week's news a few days early. Keep a full hall, listen to the boats, and be the first one there.
++    The market board on your rig shows this week's prices nearby and the word on next week.</p>
++    <h2 id="tenders">Bulk orders</h2>
++    <p>Navies and ports post bulk orders: so many loads of one good, at one port, by a set day, at a good price.
++    Fill one from your hall in as many trips as it takes and you are paid for each delivery. Miss the day and the buyer remembers.</p>
++    <h2 id="repair-berth">The repair berth</h2>
++    <p>Repair drones crawl over the hulls in your berths and weld them back together with ship steel from the hall.
++    Slower than a shipyard, and much cheaper, because the steel is yours.</p>
++    <figure class="cap"><a href="%(di)sd-13-repair-drone-1.jpg"><img src="%(di)sd-13-repair-drone-1.jpg" alt="A small repair drone" loading="lazy"></a><figcaption>A repair drone. <a href="%(dp)sd-13-repair-drone.html">More pictures</a>.</figcaption></figure>
++    <h2 id="network">Your rigs together</h2>
++    <p>Own more than one rig and they feed each other: steel made at one fixes ships at another, and oil hauled to one runs another's fish plant.
++    From any rig you own you can see what every other one holds and what its machines are short of. Later, drone haulers run a set route
++    between two of your rigs on their own.</p>
++    <h2 id="drones">Drones of your own</h2>
++    <p>The drones that still guard Dex's Wake are deadly, but a dead one has a brain worth having. Every navy wants a drone core and none will admit it.
++    The best cores come from the dead drones in the picket around Dex's Wake. Burnt ones come from stray war drones sunk nearer home; they are
++    cheaper and more often fail on the bench.</p>
++    <p>A drone core lab wipes a core and builds a drone of your own around it, from ship steel and machinery. First come drone escorts: they sail with you,
++    guns up, and take on pirates. Up to three can sail with you. Work drones follow: a collector that gathers loose scrap, a repair drone for the sea,
++    a tug for towing wrecks and a sensor buoy that watches one spot.</p>
++    <figure class="cap"><a href="%(di)sd-10-escort-drone-boat-1.jpg"><img src="%(di)sd-10-escort-drone-boat-1.jpg" alt="A small armed drone hull" loading="lazy"></a><figcaption>A drone escort. <a href="%(dp)sd-10-escort-drone-boat.html">More pictures</a>.</figcaption></figure>
++    <p>Drones run on batteries. They charge at a mooring on your rig and work only so far from the rigs you own, so every rig you add takes them further.</p>
++    <figure class="cap"><a href="%(di)sd-15-charging-mooring-1.jpg"><img src="%(di)sd-15-charging-mooring-1.jpg" alt="A floating charging mooring" loading="lazy"></a><figcaption>A charging mooring. <a href="%(dp)sd-15-charging-mooring.html">More pictures</a>.</figcaption></figure>
++    <p><a class="btn ghost" href="storage-rigs.html">Back to storage rigs</a></p>
++""" % {"mrows": mrows, "di": drone_img, "dp": drone_page}
++    page("runners/wiki/rig-works.html", "Rig works", "Storage rigs", body,
++         "Rig works in Runners: fit machines to your storage rig. Furnace, fish plant, repair berth, market board, weekly prices, bulk orders and drones of your own.",
++         [("index.html", "Wiki"), ("storage-rigs.html", "Storage rigs"), (None, "Rig works")])
+ 
+ 
+ # ------------------------------------------------------------------ checks
+@@ -578,7 +662,7 @@
+ 
+ 
+ def main():
+-    build_home(); build_factions(); build_bounties(); build_ships(); build_places(); build_storage_rigs()
++    build_home(); build_factions(); build_bounties(); build_ships(); build_places(); build_storage_rigs(); build_rig_works()
+     wiki_css = os.path.join(WIKI, "wiki.css")
+     problems = check_pages()
+     if problems:

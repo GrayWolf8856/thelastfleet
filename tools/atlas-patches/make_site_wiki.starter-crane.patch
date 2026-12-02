@@ -1,0 +1,45 @@
+--- a/build/make_site_wiki.py
++++ b/build/make_site_wiki.py
+@@ -175 +175 @@
+-      <li><a href="storage-rigs.html"><b>Storage rigs</b><span>Six places to keep your cargo, fuel and spare hulls. Buy a deed and make a base.</span></a></li>
++      <li><a href="storage-rigs.html"><b>Storage rigs</b><span>Buy a working platform or rebuild a ruined one. Keep cargo, fuel and spare hulls.</span></a></li>
+@@ -486 +486 @@
+-            rig["id"].removeprefix("storage_"), rig["id"].replace("_", "-"), e(short), e(rig["sector"]), e(seller), n(rig["price"]), e(danger)))
++            rig["id"].removeprefix("storage_"), rig["id"].replace("_", "-").lower(), e(short), e(rig["sector"]), e(seller), n(rig["price"]), e(danger)))
+@@ -498,3 +498,3 @@
+-    Six old storage platforms can become a runner's own base.</p>
+-    <p class="ship-meta">Implemented · 29 November 2026</p>
+-    <p>The smaller working platform and the 20 / 50 / 100-container tiers are implemented in Full and the mobile edition. Mobile device testing and distribution are still pending.</p>
++    Six working storage platforms and a ruined site you can rebuild can become a runner's own base.</p>
++    <p class="ship-meta">Implemented · 30 November 2026</p>
++    <p>The smaller working platform and the 20 / 50 / 100-container tiers are implemented in Full and the mobile edition. Physical mobile device acceptance remains separate.</p>
+@@ -503,2 +503,7 @@
+-    <h2>The six deeds</h2>
+-    <p>Before the war, these platforms held crude and kit beside the oilfields. They never pumped oil. They sit apart from the oil rigs,
++    <h2>A first base at Bitter End</h2>
++    <p>Bitter End, in sector 26D, is an existing ruined rig about 18.5 km from ARI. Buy its concrete supports for <b>1,000 CR</b>, restore the platform for <b>1,000 CR</b>, then install a basic crane for <b>1,000 CR</b>. Cargo handling and rig services open when the crane is fitted. Start with 20 container spaces and refit later for 50, then 100.</p>
++    <figure class="cap"><a href="img/bitter-end-supports.jpg"><img src="img/bitter-end-supports.jpg" alt="Eight ruined concrete supports at Bitter End before rebuilding" loading="lazy" width="1600" height="900"></a><figcaption>Bitter End before rebuilding. An actual Full game frame.</figcaption></figure>
++    <figure class="cap"><a href="img/bitter-end-working.jpg"><img src="img/bitter-end-working.jpg" alt="Restored Bitter End platform with basic crane and minimal corner controls" loading="lazy" width="1600" height="900"></a><figcaption>The rebuilt platform after fitting its basic crane. An actual Full game frame.</figcaption></figure>
++    <p>Northern, near ARI, remains a lantern settlement with a delivery crane. It is not the starter site for sale.</p>
++    <h2>The deeds</h2>
++    <p>The six complete storage platforms held crude and kit beside the oilfields before the war. They never pumped oil. They sit apart from the oil rigs,
+@@ -506 +511 @@
+-    <div class="storage-table" role="region" aria-label="Six storage rigs" tabindex="0"><table class="wt"><thead><tr><th>Rig</th><th>Sector</th><th>Waters / seller</th><th>Deed</th><th>Danger</th></tr></thead><tbody>%(rows)s</tbody></table></div>
++    <div class="storage-table" role="region" aria-label="Seven storage sites" tabindex="0"><table class="wt"><thead><tr><th>Rig</th><th>Sector</th><th>Waters / seller</th><th>Deed</th><th>Danger</th></tr></thead><tbody>%(rows)s</tbody></table></div>
+@@ -522 +527 @@
+-    Tanner Bank has neither raids nor inspections.</p>
++    Tanner Bank and Bitter End have neither raids nor inspections.</p>
+@@ -527 +532 @@
+-    <p>The Furnace is implemented in both games: scrap and oil become steel pallets, then containers you can load and sell. Weekly prices are implemented in both games. The Fish plant is also implemented in both games. The nearby market board, early cargo-boat tips and manual bulk orders are implemented in both games. Bulk orders await mobile device testing and distribution. Repairs and player drones remain planned. <a href="rig-works.html">Read about rig works</a>.</p>
++    <p>The Furnace is implemented in both games: scrap and oil become steel pallets, then containers you can load and sell. Weekly prices are implemented in both games. The Fish plant is also implemented in both games. The nearby market board, early cargo-boat tips and manual bulk orders are implemented in both games. Physical mobile device acceptance remains separate. Repairs and player drones remain planned. <a href="rig-works.html">Read about rig works</a>.</p>
+@@ -533 +538 @@
+-         "Six storage rigs in Runners: buy a deed, berth spare hulls, store the haul and defend your base. Sites, prices, capacities and refits.",
++         "Storage rigs in Runners: rebuild Bitter End or buy a complete platform, berth spare hulls and store the haul. Sites, prices, capacities and refits.",
+@@ -559,0 +565 @@
++    Point at a stack to inspect its contents from top to bottom. A transparent container marks the landing position: green when ready, amber when alignment is needed, red when blocked. These hints leave the cargo where it is until you complete the move.
+@@ -563 +569 @@
+-    <p><b>Buried Medicine</b> is implemented in Full under Scenarios. Bring a loaded Mule alongside your rig, already upgraded to hold 50 containers. Unload the equipment, rearrange the steel boxes to reach six medical containers, and load them for ARI’s double-price offer. The crane and market use the same rules as the main game. There is no countdown, and the scenario leaves your career save alone. The matching mobile scenario is in development.</p>
++    <p><b>Buried Medicine</b> is implemented in both games under Scenarios. Bring a loaded Mule alongside your rig, already upgraded to hold 50 containers. Unload the equipment, rearrange the steel boxes to reach six medical containers, and load them for ARI’s double-price offer. The crane and market use the same rules as the main game. There is no countdown, and the scenario leaves your career save alone. Physical phone testing remains separate from the completed mobile source.</p>
+@@ -566 +572 @@
+-    <dl class="facts"><dt>Refits</dt><dd>Each machine is a refit you buy once at a rig you own. Every one of the six rigs can take every machine.</dd>
++    <dl class="facts"><dt>Refits</dt><dd>Each machine is a refit you buy once at a rig you own. Every completed storage rig can take every machine. At Bitter End, restore the deck and basic crane first.</dd>

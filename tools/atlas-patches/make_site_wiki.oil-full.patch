@@ -1,0 +1,11 @@
+--- a/build/make_site_wiki.py
++++ b/build/make_site_wiki.py
+@@ -555 +555 @@
+-    <p>Storage rigs, weekly market prices, the Furnace, pallet packing, container loading and the smaller working platform are implemented in both games. Mobile device testing and distribution are still pending. The fish plant, oil deliveries, market board, bulk orders, repairs, rig supply routes and player drones remain planned. Rates and prices are starting values for testing.</p>
++    <p>Storage rigs, weekly market prices, the Furnace, pallet packing, container loading and the smaller working platform are implemented in both games. Mobile device testing and distribution are still pending. Oil delivery orders and tanker supply are also implemented in Full; the mobile copy is in progress. The fish plant, market board, bulk orders, repairs, rig supply routes and player drones remain planned. Rates and prices are starting values for testing.</p>
+@@ -575,2 +575,3 @@
+-    <h2 id="oil">Oil for the machines</h2>
+-    <p>You can carry oil aboard and transfer it into the rig's tank. Planned delivery orders will send a barge from the nearest oil rig that sells it, arriving the next day at its counter price plus 150 CR per sector. Tankers will supply larger loads.</p>
++    <h2 id="oil">Implemented in Full: oil supply</h2>
++    <p>Order crude oil or fuel at your storage rig from the nearest accessible oil rig with stock. The OIL panel shows the seller, quantity, price and arrival day. Orders arrive the next day at the seller's counter price plus 150 CR per sector.</p>
++    <p>Pending deliveries reserve tank space. A tanker can pump cargo oil between its own hold and the rig tank, using the same transfer time as the crane. Production stops when supplies run out; press RUN after replenishing a stopped machine. The mobile copy of this oil system is in progress.</p>

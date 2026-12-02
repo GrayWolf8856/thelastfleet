@@ -63,7 +63,7 @@
 .ship-list li{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)}
 .ship-list a{font-family:var(--hud);font-weight:700;font-size:1.08rem;letter-spacing:.03em;min-height:32px;display:inline-flex;align-items:center}
 .ship-list span{color:#9fb3c4;font-size:.92rem}
-table.wt{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:.98rem}
+table.wt{display:table;width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:.98rem}
 table.wt th,table.wt td{text-align:left;padding:8px;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top;color:#dfe8ee}
 table.wt th{font-family:var(--spaced);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
 .lr{margin:0 0 26px}
@@ -78,3 +78,6 @@ table.wt th{font-family:var(--spaced);font-size:.6rem;letter-spacing:.2em;text-t
 .wiki-nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin:40px 0 0;padding-top:16px;border-top:1px solid var(--line)}
 .wiki-nav a{font-family:var(--hud);font-weight:600;letter-spacing:.05em;text-transform:uppercase;font-size:.9rem;min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:600px){.lr-pics{grid-template-columns:1fr}.f-logo{width:88px;height:88px}.f-head{align-items:flex-start}}
+.storage-table { max-width: 100%; overflow-x: auto; }
+.storage-table th, .storage-table td { min-width: 6em; }
+.storage-table th:first-child { min-width: 9em; }

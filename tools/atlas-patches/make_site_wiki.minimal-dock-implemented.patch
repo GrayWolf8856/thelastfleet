@@ -1,0 +1,15 @@
+--- a/build/make_site_wiki.py
++++ b/build/make_site_wiki.py
+@@ -554,4 +554,4 @@
+-    <p class="ship-meta">Partly implemented · 29 November 2026</p>
+-    <p>Storage rigs, weekly market prices, the Furnace, pallet packing, container loading and the smaller working platform are implemented in both games. Oil delivery orders and tanker supply are also implemented in both games. The Fish plant is implemented in both games. The market board and early cargo-boat tips are implemented in both games. Bulk orders are implemented in both games; their mobile device testing and distribution are pending. Repairs, rig planning and player drones remain planned. Cargo collection, hauling and selling are manual; automatic cargo routes are deferred. Rates and prices are starting values for testing.</p>
+-    <h2>In development: working at your rig</h2>
+-    <p>The next dock interaction opens a full-screen overhead view of your rig, with small controls in the corner.
++    <p class="ship-meta">Partly implemented · 30 November 2026</p>
++    <p>Storage rigs, weekly market prices, the Furnace, pallet packing, container loading and the smaller working platform are implemented in both games. Oil delivery orders and tanker supply are also implemented in both games. The Fish plant is implemented in both games. The market board and early cargo-boat tips are implemented in both games. Bulk orders are implemented in both games; mobile device acceptance remains pending. Repairs, rig planning and player drones remain planned. Cargo collection, hauling and selling are manual; automatic cargo routes are deferred. Rates and prices are starting values for testing.</p>
++    <h2>Implemented: working at your rig</h2>
++    <p>Docking at an owned rig opens a full-screen overhead view of your rig, with small controls in the corner.
+@@ -561 +561,2 @@
+-    These controls are being built and tested in Full before the completed work is copied to mobile. They are not yet merged gameplay.</p>
++    These controls are implemented in both games, with the completed Full rules copied to mobile. Mobile touch controls and the shared cargo economy are checked; physical device acceptance remains separate. The dedicated scrap-magnet intake and steel repair berth are still planned.</p>
++    <p>Sail to an existing oil rig to order enough oil for the remaining space in your owned rig’s tank. Later, carry and pump your own supply with a tanker.</p>
