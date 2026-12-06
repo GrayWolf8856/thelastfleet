@@ -10,7 +10,7 @@ says so. Lore lines are from the World Atlas, "Weapons in 2055" (Kyle, 6 Dec 202
 
 Used by build_wiki.py (full build) and build_weapons.py (weapons pages only, nothing else touched).
 """
-import json, os, subprocess
+import json, os, shutil, subprocess
 
 FITTINGS = 'game/data/shared/fittings.json'
 HULL_PADS = 'game/data/shared/hull_pads.json'
@@ -227,7 +227,11 @@ def render_pages(site, page, chrome, game, ref, esc, slug, item_url=None):
             '    <p class="wiki-lead">Every weapon in Runners and Runners Lite: what it does, how hard it hits, how far it reaches, what it costs and where to get it. The numbers are read from the game.</p>',
             '    <p class="ship-meta">%d weapons · the same list in both games · ammo is bought in Runners and unlimited in Runners Lite</p>' % len(ws),
             '<blockquote class="atlas">%s<cite>World Atlas, Weapons in 2055</cite></blockquote>' % ''.join('<p>%s</p>' % esc(x) for x in LORE),
-            '<nav class="cls-jump">%s</nav>' % ''.join('<a href="#%s">%s</a>' % (gk, esc(gt)) for gk, gt, _, ids in GROUPS if any(w['group'] == gk for w in ws))]
+            '<nav class="cls-jump"><a href="#coming">Coming</a>%s</nav>' % ''.join('<a href="#%s">%s</a>' % (gk, esc(gt)) for gk, gt, _, ids in GROUPS if any(w['group'] == gk for w in ws))]
+    cpages, cintro = coming_pages(site, page, chrome, esc)
+    pages.update(cpages)
+    if cintro: body.append(cintro)
+    body.append('<h2 class="h-st" style="margin-top:28px">In the game now</h2>')
     for gk, gt, gb, _ in GROUPS:
         g = [w for w in ws if w['group'] == gk]
         if not g: continue
@@ -243,3 +247,68 @@ def render_pages(site, page, chrome, game, ref, esc, slug, item_url=None):
     pages['runners/weapons/index.html'] = page(chrome, 3, 'Weapons — Runners', 'Every weapon in Runners, The Last Fleet: damage, range, price and where to get it.',
                                                crumbs, '\n    '.join(body), kick='Runners')
     return pages, ws, gone
+
+
+# ---------------------------------------------------------------- the 2045 weapons that are coming (in development)
+COMING_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'weapons-coming.json')
+COMING_SRC = os.environ.get('LASTFLEET_WEAPONS_2045', os.path.expanduser('~/dev/weapons-2045'))
+PIC_PICK = ['three-quarter.png', 'gunrunner_bow-quarter.png', 'front.png']
+
+
+def _jpg(src, dst, px):
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    subprocess.run(['sips', '-s', 'format', 'jpeg', '-s', 'formatOptions', '78', '-Z', str(px), src, '--out', dst], capture_output=True, check=True)
+
+
+def coming_media(site, src_dir=COMING_SRC):
+    """Copy each coming weapon's video, picture strip and one picture into wiki/runners/weapons/media/<slug>/ (pictures and
+    video only; never a model file). Items without a build folder keep whatever media is already on the site."""
+    data = json.load(open(COMING_JSON))
+    for it in data['items']:
+        src = os.path.join(src_dir, it['slug']); out = os.path.join(site, 'wiki', 'runners', 'weapons', 'media', it['slug'])
+        if not os.path.isdir(src): continue
+        os.makedirs(out, exist_ok=True)
+        if os.path.isfile(os.path.join(src, 'recording.mp4')): shutil.copy2(os.path.join(src, 'recording.mp4'), os.path.join(out, 'video.mp4'))
+        if os.path.isfile(os.path.join(src, 'contact.jpg')): _jpg(os.path.join(src, 'contact.jpg'), os.path.join(out, 'strip.jpg'), 1600)
+        pick = next((f for f in PIC_PICK if os.path.isfile(os.path.join(src, f))), None)
+        if pick: _jpg(os.path.join(src, pick), os.path.join(out, 'picture.jpg'), 1400)
+
+
+def coming_pages(site, page, chrome, esc):
+    """{path: html} for one page per coming weapon, plus the index section (html) that lists them."""
+    data = json.load(open(COMING_JSON)); pages = {}; sections = []
+    def has(slug, f): return os.path.isfile(os.path.join(site, 'wiki', 'runners', 'weapons', 'media', slug, f))
+    def dl(rows): return '<dl class="stats">%s</dl>' % ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (esc(k), esc(v)) for k, v in rows)
+    for gk, gt, gb in data['groups']:
+        cards = []
+        for it in [i for i in data['items'] if i['group'] == gk]:
+            s = it['slug']; m = 'media/%s/' % s
+            body = ['    <h1 class="h-st">%s</h1>' % esc(it['name']),
+                    '    <p class="wiki-note">Coming to Runners and Runners Lite. In development: the numbers are planned and may change.</p>',
+                    '<div class="st-row"><span class="st st-review">In development</span> <span class="st-when">Since 2026-12-06</span></div>',
+                    '<p class="ship-meta">%s · %s · Runners and Runners Lite</p>' % (esc(gt), esc(it['mount'])),
+                    '<p class="wiki-lead">%s</p>' % esc(it['line'])]
+            if has(s, 'video.mp4'):
+                body.append('<video class="wiki-video" controls playsinline preload="metadata"%s src="%svideo.mp4" style="width:100%%;border-radius:4px;background:#000"></video>'
+                            '<p class="f-draft">A look preview of the model and its effect, slowed down to read on a phone, with plain stand-in boats.</p>' % (
+                                (' poster="%spicture.jpg"' % m) if has(s, 'picture.jpg') else '', m))
+            pics = [(m + f, c) for f, c in (('picture.jpg', 'The model'), ('strip.jpg', 'From the preview, start to finish')) if has(s, f)]
+            if pics:
+                body.append('<div class="gal caps wiki-gal">%s</div>' % ''.join('<figure><a href="%s"><img src="%s" alt="%s: %s" loading="lazy"></a><figcaption>%s</figcaption></figure>' % (
+                    esc(p), esc(p), esc(it['name']), esc(c.lower()), esc(c)) for p, c in pics))
+            else:
+                body.append('<div class="nocap"><p>Pictures to come</p></div>')
+            body.append('<h2>What it does</h2><p>%s</p>' % esc(it['body']))
+            body.append('<h2>Planned numbers</h2>' + dl([('Fits', it['mount'])] + [tuple(r) for r in it['planned']]))
+            body.append('<p class="lore-link"><a class="btn ghost" href="index.html">All weapons</a></p>')
+            crumbs = [('Wiki', '../../index.html'), ('Runners', '../index.html'), ('Weapons', 'index.html'), (it['name'], None)]
+            pages['runners/weapons/coming-%s.html' % s] = page(chrome, 3, it['name'], '%s: coming to Runners, The Last Fleet. %s' % (it['name'], it['line']),
+                                                                 crumbs, '\n    '.join(body), kick='Runners · Weapons · Coming')
+            img = ('<img src="%spicture.jpg" alt="" width="120" height="75" loading="lazy">' % m) if has(s, 'picture.jpg') else '<span class="noimg"></span>'
+            cards.append('<li><a class="wcard st-card" href="coming-%s.html">%s<span class="wt"><b>%s</b><small>%s</small><span class="st st-review">In development</span></span></a></li>' % (
+                esc(s), img, esc(it['name']), esc(it['mount'] + ' · ' + it['line'])))
+        if cards:
+            sections.append('<section class="cls" id="coming-%s"><h3>%s</h3><p>%s</p><ul class="wiki-cards">%s</ul></section>' % (gk, esc(gt), esc(gb), ''.join(cards)))
+    intro = ('<section class="cls" id="coming"><h2>Coming: the 2045 weapons</h2>%s%s</section>' % (
+        ''.join('<p>%s</p>' % esc(x) for x in data['lore']), ''.join(sections))) if sections else ''
+    return pages, intro

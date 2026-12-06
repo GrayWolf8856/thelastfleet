@@ -8,7 +8,7 @@ import argparse, json
 from pathlib import Path
 from types import SimpleNamespace
 import build_wiki as wiki
-from weapons import render_pages
+from weapons import render_pages, coming_media
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--game', default=wiki.DEFAULTS['game']); ap.add_argument('--game-ref', default='origin/main')
@@ -16,6 +16,7 @@ a = ap.parse_args()
 site = Path(__file__).resolve().parent.parent
 status = json.loads((site / 'wiki/runners/status.json').read_text())
 chrome = wiki.site_chrome(str(site))
+coming_media(str(site))
 pages, ws, gone = render_pages(str(site), wiki.page, chrome, a.game, a.game_ref, wiki.esc, wiki.slug)
 pages['index.html'] = wiki.render_wiki_home(status['items'], chrome)
 pages['runners/index.html'] = wiki.render_runners_home(status['items'], SimpleNamespace(site=str(site), lore_from=''), chrome, status['updated'])

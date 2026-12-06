@@ -98,3 +98,9 @@ folder (`wiki/artemis-protocol/`, `wiki/runners-lite/`) and its own sources in t
 The separate Concept Art gallery is generated from `tools/concept-art.json` by `tools/concept_art.py`; the full wiki build includes it and preserves its pages. Public entries show the concept status/date and the separate game-model status. Images are web JPEGs under `wiki/concept-art/img/`, outside the model-render pruning directory. No model downloads, private story links, maker names or prompt receipts belong in the public gallery.
 
 For a gallery-only update, run `python3 tools/build_concept_art.py`. It regenerates the gallery and its two wiki entry points using the existing model-status snapshot, without rebuilding or pruning model renders.
+
+## Weapons (wiki/runners/weapons/)
+
+`tools/weapons.py` builds one page per weapon in the game from the Runners repo's `game/data/shared/fittings.json` and `hull_pads.json`. It also builds a **Coming** section for the 2045 weapons in development, from `tools/weapons-coming.json`. Kyle, 6 Dec 2026: "get these pictures and videos onto our wiki". That overrides the old "no pictures until it is in the game" rule for these items only. Their media (a look-preview video, a picture strip and one picture, never a model file) is copied from `~/dev/weapons-2045/<slug>/` into `wiki/runners/weapons/media/<slug>/`.
+
+Rebuild only these pages with `python3 tools/build_weapons.py`. When a coming weapon lands in the game, delete its entry from `weapons-coming.json` and place its fitting id in `GROUPS` in `weapons.py`.
