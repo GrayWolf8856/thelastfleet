@@ -101,6 +101,6 @@ For a gallery-only update, run `python3 tools/build_concept_art.py`. It regenera
 
 ## Weapons (wiki/runners/weapons/)
 
-`tools/weapons.py` builds one page per weapon in the game from the Runners repo's `game/data/shared/fittings.json` and `hull_pads.json`. It also builds a **Coming** section for the 2045 weapons in development, from `tools/weapons-coming.json`. Kyle, 6 Dec 2026: "get these pictures and videos onto our wiki". That overrides the old "no pictures until it is in the game" rule for these items only. Their media (a look-preview video, a picture strip and one picture, never a model file) is copied from `~/dev/weapons-2045/<slug>/` into `wiki/runners/weapons/media/<slug>/`.
+`tools/weapons.py` builds the Runners weapons index and fitting pages from `game/data/shared/fittings.json` and `hull_pads.json` in the Runners repository. The 17 released 2045 fittings appear in their own groups. Public descriptions and photo captions live in `tools/weapons-2045.json`. Prices, mounts, finite supplies and combat values come from the shared data.
 
-Rebuild only these pages with `python3 tools/build_weapons.py`. When a coming weapon lands in the game, delete its entry from `weapons-coming.json` and place its fitting id in `GROUPS` in `weapons.py`.
+Each 2045 fitting has an approved model render and at least one real in-game JPEG under `wiki/runners/weapons/media/<slug>/`. Keep the source game's look and identify the edition in captions where it helps. Rebuild just the weapons pages and their two entry points with `python3 tools/build_weapons.py`.

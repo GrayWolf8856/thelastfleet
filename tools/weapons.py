@@ -10,14 +10,24 @@ says so. Lore lines are from the World Atlas, "Weapons in 2055" (Kyle, 6 Dec 202
 
 Used by build_wiki.py (full build) and build_weapons.py (weapons pages only, nothing else touched).
 """
-import json, os, shutil, subprocess
+import json, os, subprocess
+from pathlib import Path
 
 FITTINGS = 'game/data/shared/fittings.json'
 HULL_PADS = 'game/data/shared/hull_pads.json'
+GEAR_2045 = json.loads(Path(__file__).with_name('weapons-2045.json').read_text())
 
 # Groups in the order the table shows them: key, title, blurb, ids. Every in-game weapon must be in one group
 # (the build stops if the game adds a weapon that is not placed here, so the wiki never misses one).
 GROUPS = [
+    ('2045-guns', '2045 guns', 'Pre-exchange heavy weapons, precision rifles and emitters.',
+     ['railgun', 'microwave_gun', 'emp_cannon', 'cluster_gun', 'tank_turret', 'anti_materiel_rifle', 'recoilless_rifle']),
+    ('2045-launchers', '2045 launchers', 'Indirect fire, guided rockets, airburst grenades and propeller nets.',
+     ['mortar', 'rocket_pod', 'grenade_launcher', 'net_launcher']),
+    ('2045-deck', '2045 deck gear', 'Flares, decoys and drones fit into an open deck spot.',
+     ['star_shells', 'decoy_launcher', 'strike_drones', 'explosive_drones', 'tether_drone']),
+    ('2045-refits', '2045 refits', 'Shipyard work on the hull.',
+     ['ram_bow']),
     ('mg', 'Machine guns', 'Fast, light fire for small boats. The single MG is the gun every runner starts with.',
      ['single_mg', 'heavy_mg', 'twin_mg']),
     ('deck', 'Deck gun refits', 'The starter deck gun after its Weapons refits at a port.',
@@ -132,6 +142,8 @@ def load(game, ref):
             if i in gone: continue
             v = dict(items[i]); v['group'] = gk; v['group_title'] = gt
             v['name'] = NAMES.get(i, v['name'])
+            ammo = v.get('ammo') or {}
+            v['finite_in_lite'] = ammo.get('finite_in_lite', False) or ammo.get('round') in fit['ammo_policy']['always_finite']
             v['sellers'] = [ports.get(s, s) for s in v.get('sellers', [])]
             v['built_in'] = sorted({n[0].upper() + n[1:] for n in built_in.get(i, set())})
             v['fits'] = sorted({n[0].upper() + n[1:] for n in fits.get(i, set())})
@@ -145,12 +157,42 @@ def _num(x):
     return format(int(x), ',') if x == int(x) else ('%.2f' % x).rstrip('0').rstrip('.')
 
 
-def slug_for(w, slug): return slug(w['name']) + '.html'
+def media_slug(w):
+    return w['id'].replace('_', '-')
 
 
-def sheet(w):
-    """The weapon's sheet rows (label, plain text), read from the game data."""
-    s = w.get('stats') or {}; ammo = w.get('ammo') or {}
+def slug_for(w, slug):
+    return (media_slug(w) if w['id'] in GEAR_2045 else slug(w['name'])) + '.html'
+
+
+def mount(w):
+    return SIZE.get(w.get('size')) or {'deck': 'Deck spot', 'bow': 'Bow Refit'}.get(w.get('slot'), 'Stern')
+
+
+def released_sheet(w):
+    details = GEAR_2045[w['id']]
+    s = w['stats']
+    rows = [('Mount', mount(w))]
+    if s.get('damage'):
+        label = details.get('damage_label', 'Damage')
+        value = _num(s['damage'])
+        rows.append((label, value + (' a hit' if label == 'Damage' else '')))
+    if s.get('range') and w['id'] != 'tether_drone':
+        reach = _num(s['range'])
+        if s.get('min_range'):
+            reach = _num(s['min_range']) + '–' + reach
+        rows.append(('Range', reach + ' m'))
+    for label, key, template in details['stats']:
+        rows.append((label, template.format(_num(s[key]))))
+    if w['id'] == 'ram_bow':
+        rows.extend([
+            ('Damage to your ship', _num(100 * s['self_damage_mult']) + '% of a normal impact'),
+            ('Top speed', _num(100 * (1 - s['speed_mult'])) + '% lower'),
+        ])
+    return rows
+
+
+def stock_sheet(w, s):
     rows = [('Mount', SIZE.get(w.get('size'), 'Stern' if w['id'] == 'mine_rack' else None))]
     if w['kind'] == 'weapon':
         per = int(s.get('rounds_per_shot') or 1)
@@ -171,10 +213,30 @@ def sheet(w):
                  ('Ready to fire', '%s %s' % (_num(s.get('cells')), kind)), ('Reload', '%s s' % _num(s.get('reload')) if s.get('reload') else None),
                  ('Speed', '%s m/s' % _num(s.get('speed')) if s.get('speed') else None),
                  ('Fires', 'Within %s° of where the tubes face' % _num(s['fixed_arc']) if s.get('fixed_arc') else None)]
+    return rows
+
+
+def sheet(w):
+    """Read the fitting sheet from the current game data."""
+    s = w.get('stats') or {}
+    ammo = w.get('ammo') or {}
+    released = w['id'] in GEAR_2045
+    rows = released_sheet(w) if released else stock_sheet(w, s)
     if ammo.get('capacity'):
-        rows.append(('Magazine', '%s %s' % (_num(ammo['capacity']), 'rounds' if w['kind'] == 'weapon' else ROUND.get(ammo.get('round'), 'rounds').lower())))
-    if ammo.get('price_per_round'):
-        rows.append(('Ammo', '%s CR each in Runners · unlimited in Runners Lite' % _num(ammo['price_per_round'])))
+        units = ('drones' if s.get('drone_kind') else
+                 'shells' if w['id'] == 'star_shells' else
+                 'nets' if w['id'] == 'net_launcher' else
+                 'rockets' if w['id'] == 'rocket_pod' else
+                 'rounds' if w['kind'] == 'weapon' else ROUND.get(ammo.get('round'), 'rounds').lower())
+        rows.append(('Capacity' if released else 'Magazine', '%s %s' % (_num(ammo['capacity']), units)))
+    if s.get('ammoless'):
+        rows.append(('Supply', 'Ship power'))
+    elif s.get('consumable_pack'):
+        rows.append(('Supply', 'Replace the spent pack at a port in either edition'))
+    elif ammo.get('price_per_round'):
+        each = _num(ammo['price_per_round'])
+        supply = each + ' CR each in Runners and Runners Lite' if w['finite_in_lite'] else each + ' CR each in Runners · unlimited in Runners Lite'
+        rows.append(('Ammo', supply))
     rows += [('Power', '%s kW' % _num(w['power_kw']) if w.get('power_kw') else None),
              ('Weight', '%s kg' % _num(w['mass_kg']) if w.get('mass_kg') else None)]
     if w['group'] == 'native' or (w.get('built_in') and not w.get('price')):
@@ -191,7 +253,18 @@ def render_pages(site, page, chrome, game, ref, esc, slug, item_url=None):
     ws, gone = load(game, ref)
     pic_dir = os.path.join(site, 'wiki', 'runners', 'img', 'equipment')
     pics = os.listdir(pic_dir) if os.path.isdir(pic_dir) else []
+    def photo_paths(w):
+        path = 'media/' + media_slug(w) + '/'
+        details = GEAR_2045.get(w['id'], {})
+        shots = [(path + name, caption) for name, caption in details.get('pictures', {}).items()]
+        for src, _ in shots:
+            if not (Path(site) / 'wiki/runners/weapons' / src).is_file():
+                raise SystemExit('Missing weapon photo: ' + src)
+        return shots
+
     def picture(w):
+        if w['id'] in GEAR_2045:
+            return 'runners/weapons/' + photo_paths(w)[0][0], None
         hit = sorted(p for p in pics if p.endswith('-%s-1.jpg' % slug(w['name'])) and p.startswith('e-'))
         return ('runners/img/equipment/' + hit[0], hit[0][:-6]) if hit else (None, None)
     def dl(rows): return '<dl class="stats">%s</dl>' % ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (esc(k), esc(v)) for k, v in rows)
@@ -199,11 +272,27 @@ def render_pages(site, page, chrome, game, ref, esc, slug, item_url=None):
     pages = {}
     for w in ws:
         src, eq = picture(w)
+        details = GEAR_2045.get(w['id'], {})
+        description = details.get('description', ROLE.get(w['id'], w.get('description', '')))
         body = ['    <h1 class="h-st">%s</h1>' % esc(w['name']),
-                '    <p class="wiki-note">Runners is in development. Details will change.</p>',
-                '<p class="ship-meta">%s · %s · In Runners and Runners Lite</p>' % (esc(w['group_title']), esc(SIZE.get(w.get('size'), 'Stern gear'))),
-                '<p class="wiki-lead">%s</p>' % esc(ROLE.get(w['id'], w.get('description', '')))]
-        if src:
+                '<p class="ship-meta">%s · %s · In Runners and Runners Lite</p>' % (esc(w['group_title']), esc(mount(w))),
+                '<p class="wiki-lead">%s</p>' % esc(description)]
+        if details:
+            photos = photo_paths(w)
+            media = 'media/' + media_slug(w) + '/'
+            render = media + 'picture.jpg'
+            if not (Path(site) / 'wiki/runners/weapons' / render).is_file():
+                raise SystemExit('Missing weapon render: ' + render)
+            body.append('<h2>In-game pictures</h2><div class="gal caps wiki-gal weapon-gallery">%s</div>' % ''.join(
+                '<figure><a href="%s"><img src="%s" alt="%s" loading="lazy"></a><figcaption>%s</figcaption></figure>'
+                % (esc(p), esc(p), esc(caption), esc(caption)) for p, caption in photos))
+            preview = media + 'video.mp4'
+            body.append('<details><summary>Model preview</summary><div class="gal caps wiki-gal"><figure>'
+                        '<a href="%s"><img src="%s" alt="%s" loading="lazy"></a><figcaption>Weapon render</figcaption></figure></div>'
+                        '<video class="wiki-video" controls playsinline preload="none" poster="%s" src="%s" aria-label="%s model preview" '
+                        'style="width:100%%;border-radius:4px;background:#000"></video></details>'
+                        % (esc(render), esc(render), esc(w['name']), esc(render), esc(preview), esc(w['name'])))
+        elif src:
             body.append('<div class="gal caps wiki-gal"><figure><a href="../../%s"><img src="../../%s" alt="The %s" loading="lazy"></a><figcaption>The current model</figcaption></figure></div>' % (
                 esc(src), esc(src), esc(w['name'])))
         else:
@@ -213,25 +302,23 @@ def render_pages(site, page, chrome, game, ref, esc, slug, item_url=None):
         if w['sellers']: where.append(('Sold at', ', '.join(w['sellers'])))
         if w['built_in']: where.append(('Built into', ', '.join(w['built_in'])))
         if w['fits'] and w['group'] == 'torpedo': where.append(('Fits', ', '.join(w['fits'])))
+        if details.get('source'):
+            where.append(('Other sources', details['source']))
         if w['group'] == 'deck': where.append(('How to get it', 'A Weapons refit for the starter deck gun, at a port'))
         if not where: where.append(('How to get it', 'Not sold at any port yet'))
         body.append('<h2>Where to get it</h2>' + dl(where))
         if eq: body.append('<p class="lore-link"><a class="btn ghost" href="../equipment/%s.html">The model: its size and how it moves</a></p>' % esc(eq))
         body.append(nav_tail)
         crumbs = [('Wiki', '../../index.html'), ('Runners', '../index.html'), ('Weapons', 'index.html'), (w['name'], None)]
-        desc = '%s: a weapon in Runners, The Last Fleet. %s' % (w['name'], ROLE.get(w['id'], ''))
+        desc = '%s in Runners, The Last Fleet. %s' % (w['name'], description)
         pages['runners/weapons/' + slug_for(w, slug)] = page(chrome, 3, w['name'], desc, crumbs, '\n    '.join(body), kick='Runners · Weapons')
     # the index: lore, then one table per group
     body = ['    <h1 class="h-st">Weapons</h1>',
             '    <p class="wiki-note">Runners is in development. Details will change.</p>',
-            '    <p class="wiki-lead">Every weapon in Runners and Runners Lite: what it does, how hard it hits, how far it reaches, what it costs and where to get it. The numbers are read from the game.</p>',
-            '    <p class="ship-meta">%d weapons · the same list in both games · ammo is bought in Runners and unlimited in Runners Lite</p>' % len(ws),
+            '    <p class="wiki-lead">Find weapons and combat gear in Runners and Runners Lite. Each page shows where to fit it, how it works and where to buy or recover it.</p>',
+            '    <p class="ship-meta">%d fittings · 2045 weapons in both editions</p>' % len(ws),
             '<blockquote class="atlas">%s<cite>World Atlas, Weapons in 2055</cite></blockquote>' % ''.join('<p>%s</p>' % esc(x) for x in LORE),
-            '<nav class="cls-jump"><a href="#coming">Coming</a>%s</nav>' % ''.join('<a href="#%s">%s</a>' % (gk, esc(gt)) for gk, gt, _, ids in GROUPS if any(w['group'] == gk for w in ws))]
-    cpages, cintro = coming_pages(site, page, chrome, esc)
-    pages.update(cpages)
-    if cintro: body.append(cintro)
-    body.append('<h2 class="h-st" style="margin-top:28px">In the game now</h2>')
+            '<nav class="cls-jump">%s</nav>' % ''.join('<a href="#%s">%s</a>' % (gk, esc(gt)) for gk, gt, _, ids in GROUPS if any(w['group'] == gk for w in ws))]
     for gk, gt, gb, _ in GROUPS:
         g = [w for w in ws if w['group'] == gk]
         if not g: continue
@@ -239,7 +326,7 @@ def render_pages(site, page, chrome, game, ref, esc, slug, item_url=None):
         for w in g:
             src, _ = picture(w)
             st = dict(sheet(w))
-            sub = ' · '.join(x for x in [SIZE.get(w.get('size'), 'Stern'), st.get('Damage'), st.get('Targets'), st.get('Range'), st.get('Price')] if x)
+            sub = ' · '.join(x for x in [mount(w), st.get('Damage'), st.get('Targets'), st.get('Range'), st.get('Price')] if x)
             img = '<img src="../../%s" alt="" width="120" height="75" loading="lazy">' % esc(src) if src else '<span class="noimg"></span>'
             cards.append('<li><a class="wcard st-card" href="%s">%s<span class="wt"><b>%s</b><small>%s</small></span></a></li>' % (esc(slug_for(w, slug)), img, esc(w['name']), esc(sub)))
         body.append('<section class="cls" id="%s"><h2>%s</h2><p>%s</p><ul class="wiki-cards">%s</ul></section>' % (gk, esc(gt), esc(gb), ''.join(cards)))
@@ -247,68 +334,3 @@ def render_pages(site, page, chrome, game, ref, esc, slug, item_url=None):
     pages['runners/weapons/index.html'] = page(chrome, 3, 'Weapons — Runners', 'Every weapon in Runners, The Last Fleet: damage, range, price and where to get it.',
                                                crumbs, '\n    '.join(body), kick='Runners')
     return pages, ws, gone
-
-
-# ---------------------------------------------------------------- the 2045 weapons that are coming (in development)
-COMING_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'weapons-coming.json')
-COMING_SRC = os.environ.get('LASTFLEET_WEAPONS_2045', os.path.expanduser('~/dev/weapons-2045'))
-PIC_PICK = ['three-quarter.png', 'gunrunner_bow-quarter.png', 'front.png']
-
-
-def _jpg(src, dst, px):
-    os.makedirs(os.path.dirname(dst), exist_ok=True)
-    subprocess.run(['sips', '-s', 'format', 'jpeg', '-s', 'formatOptions', '78', '-Z', str(px), src, '--out', dst], capture_output=True, check=True)
-
-
-def coming_media(site, src_dir=COMING_SRC):
-    """Copy each coming weapon's video, picture strip and one picture into wiki/runners/weapons/media/<slug>/ (pictures and
-    video only; never a model file). Items without a build folder keep whatever media is already on the site."""
-    data = json.load(open(COMING_JSON))
-    for it in data['items']:
-        src = os.path.join(src_dir, it['slug']); out = os.path.join(site, 'wiki', 'runners', 'weapons', 'media', it['slug'])
-        if not os.path.isdir(src): continue
-        os.makedirs(out, exist_ok=True)
-        if os.path.isfile(os.path.join(src, 'recording.mp4')): shutil.copy2(os.path.join(src, 'recording.mp4'), os.path.join(out, 'video.mp4'))
-        if os.path.isfile(os.path.join(src, 'contact.jpg')): _jpg(os.path.join(src, 'contact.jpg'), os.path.join(out, 'strip.jpg'), 1600)
-        pick = next((f for f in PIC_PICK if os.path.isfile(os.path.join(src, f))), None)
-        if pick: _jpg(os.path.join(src, pick), os.path.join(out, 'picture.jpg'), 1400)
-
-
-def coming_pages(site, page, chrome, esc):
-    """{path: html} for one page per coming weapon, plus the index section (html) that lists them."""
-    data = json.load(open(COMING_JSON)); pages = {}; sections = []
-    def has(slug, f): return os.path.isfile(os.path.join(site, 'wiki', 'runners', 'weapons', 'media', slug, f))
-    def dl(rows): return '<dl class="stats">%s</dl>' % ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (esc(k), esc(v)) for k, v in rows)
-    for gk, gt, gb in data['groups']:
-        cards = []
-        for it in [i for i in data['items'] if i['group'] == gk]:
-            s = it['slug']; m = 'media/%s/' % s
-            body = ['    <h1 class="h-st">%s</h1>' % esc(it['name']),
-                    '    <p class="wiki-note">Coming to Runners and Runners Lite. In development: the numbers are planned and may change.</p>',
-                    '<div class="st-row"><span class="st st-review">In development</span> <span class="st-when">Since 2026-12-06</span></div>',
-                    '<p class="ship-meta">%s · %s · Runners and Runners Lite</p>' % (esc(gt), esc(it['mount'])),
-                    '<p class="wiki-lead">%s</p>' % esc(it['line'])]
-            if has(s, 'video.mp4'):
-                body.append('<video class="wiki-video" controls playsinline preload="metadata"%s src="%svideo.mp4" style="width:100%%;border-radius:4px;background:#000"></video>'
-                            '<p class="f-draft">A look preview of the model and its effect, slowed down to read on a phone, with plain stand-in boats.</p>' % (
-                                (' poster="%spicture.jpg"' % m) if has(s, 'picture.jpg') else '', m))
-            pics = [(m + f, c) for f, c in (('picture.jpg', 'The model'), ('strip.jpg', 'From the preview, start to finish')) if has(s, f)]
-            if pics:
-                body.append('<div class="gal caps wiki-gal">%s</div>' % ''.join('<figure><a href="%s"><img src="%s" alt="%s: %s" loading="lazy"></a><figcaption>%s</figcaption></figure>' % (
-                    esc(p), esc(p), esc(it['name']), esc(c.lower()), esc(c)) for p, c in pics))
-            else:
-                body.append('<div class="nocap"><p>Pictures to come</p></div>')
-            body.append('<h2>What it does</h2><p>%s</p>' % esc(it['body']))
-            body.append('<h2>Planned numbers</h2>' + dl([('Fits', it['mount'])] + [tuple(r) for r in it['planned']]))
-            body.append('<p class="lore-link"><a class="btn ghost" href="index.html">All weapons</a></p>')
-            crumbs = [('Wiki', '../../index.html'), ('Runners', '../index.html'), ('Weapons', 'index.html'), (it['name'], None)]
-            pages['runners/weapons/coming-%s.html' % s] = page(chrome, 3, it['name'], '%s: coming to Runners, The Last Fleet. %s' % (it['name'], it['line']),
-                                                                 crumbs, '\n    '.join(body), kick='Runners · Weapons · Coming')
-            img = ('<img src="%spicture.jpg" alt="" width="120" height="75" loading="lazy">' % m) if has(s, 'picture.jpg') else '<span class="noimg"></span>'
-            cards.append('<li><a class="wcard st-card" href="coming-%s.html">%s<span class="wt"><b>%s</b><small>%s</small><span class="st st-review">In development</span></span></a></li>' % (
-                esc(s), img, esc(it['name']), esc(it['mount'] + ' · ' + it['line'])))
-        if cards:
-            sections.append('<section class="cls" id="coming-%s"><h3>%s</h3><p>%s</p><ul class="wiki-cards">%s</ul></section>' % (gk, esc(gt), esc(gb), ''.join(cards)))
-    intro = ('<section class="cls" id="coming"><h2>Coming: the 2045 weapons</h2>%s%s</section>' % (
-        ''.join('<p>%s</p>' % esc(x) for x in data['lore']), ''.join(sections))) if sections else ''
-    return pages, intro

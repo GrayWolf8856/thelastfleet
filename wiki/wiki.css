@@ -105,6 +105,7 @@ table.wt th{font-family:var(--spaced);font-size:.6rem;letter-spacing:.2em;text-t
 .wiki-gal.gal.caps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:10px;margin:12px 0 18px}
 .wiki-gal figure{margin:0}
 .wiki-gal img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:4px;border:1px solid rgba(255,255,255,.1)}
+.wiki-gal.weapon-gallery img{aspect-ratio:16/9;object-fit:contain;background:var(--bg-soft)}
 .fswatch{display:inline-block;width:22px;height:14px;margin-right:8px;vertical-align:-1px;border-radius:2px;background:linear-gradient(90deg,var(--h) 0 65%,var(--a) 65%);border:1px solid rgba(255,255,255,.3)}
 blockquote.atlas{margin:10px 0 16px;padding:10px 16px;border-left:3px solid var(--gold);background:rgba(255,255,255,.03)}
 blockquote.atlas cite{display:block;font-size:.85rem;color:#8ea1b3}
