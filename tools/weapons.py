@@ -260,7 +260,12 @@ def render_pages(site, page, chrome, game, ref, esc, slug, item_url=None):
                 raise SystemExit('Missing weapon render: ' + render)
             return render, None
         hit = sorted(p for p in pics if p.endswith('-%s-1.jpg' % slug(w['name'])) and p.startswith('e-'))
-        return ('runners/img/equipment/' + hit[0], hit[0][:-6]) if hit else (None, None)
+        if not hit:
+            return None, None
+        render = 'runners/weapons/media/' + media_slug(w) + '/picture-grey.jpg'
+        if (Path(site) / 'wiki' / render).is_file():
+            return render, hit[0][:-6]
+        return 'runners/img/equipment/' + hit[0], hit[0][:-6]
     def dl(rows): return '<dl class="stats">%s</dl>' % ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (esc(k), esc(v)) for k, v in rows)
     nav_tail = ('<p class="lore-link"><a class="btn ghost" href="index.html">All weapons</a></p>')
     pages = {}
