@@ -5,8 +5,8 @@ Everything comes from the Runners game repo, read with git at a branch (origin/m
 is in the game: game/data/shared/fittings.json (the one fitting list Full and Lite share) and game/data/shared/hull_pads.json
 (which ships carry a weapon built in, and which hulls take which torpedo tubes). Nothing in the game repo is changed.
 
-Pictures are the approved renders the Equipment pages already show (wiki/runners/img/equipment/); a weapon without one
-says so. Lore lines are from the World Atlas, "Weapons in 2055" (Kyle, 6 Dec 2026).
+Pictures are approved renders from the 2045 fitting media and the Equipment pages. A weapon without one says so.
+Lore lines are from the World Atlas, "Weapons in 2055" (Kyle, 6 Dec 2026).
 
 Used by build_wiki.py (full build) and build_weapons.py (weapons pages only, nothing else touched).
 """
@@ -253,18 +253,12 @@ def render_pages(site, page, chrome, game, ref, esc, slug, item_url=None):
     ws, gone = load(game, ref)
     pic_dir = os.path.join(site, 'wiki', 'runners', 'img', 'equipment')
     pics = os.listdir(pic_dir) if os.path.isdir(pic_dir) else []
-    def photo_paths(w):
-        path = 'media/' + media_slug(w) + '/'
-        details = GEAR_2045.get(w['id'], {})
-        shots = [(path + name, caption) for name, caption in details.get('pictures', {}).items()]
-        for src, _ in shots:
-            if not (Path(site) / 'wiki/runners/weapons' / src).is_file():
-                raise SystemExit('Missing weapon photo: ' + src)
-        return shots
-
     def picture(w):
         if w['id'] in GEAR_2045:
-            return 'runners/weapons/' + photo_paths(w)[0][0], None
+            render = 'runners/weapons/media/' + media_slug(w) + '/picture.jpg'
+            if not (Path(site) / 'wiki' / render).is_file():
+                raise SystemExit('Missing weapon render: ' + render)
+            return render, None
         hit = sorted(p for p in pics if p.endswith('-%s-1.jpg' % slug(w['name'])) and p.startswith('e-'))
         return ('runners/img/equipment/' + hit[0], hit[0][:-6]) if hit else (None, None)
     def dl(rows): return '<dl class="stats">%s</dl>' % ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (esc(k), esc(v)) for k, v in rows)
@@ -278,20 +272,10 @@ def render_pages(site, page, chrome, game, ref, esc, slug, item_url=None):
                 '<p class="ship-meta">%s · %s · In Runners and Runners Lite</p>' % (esc(w['group_title']), esc(mount(w))),
                 '<p class="wiki-lead">%s</p>' % esc(description)]
         if details:
-            photos = photo_paths(w)
-            media = 'media/' + media_slug(w) + '/'
-            render = media + 'picture.jpg'
-            if not (Path(site) / 'wiki/runners/weapons' / render).is_file():
-                raise SystemExit('Missing weapon render: ' + render)
-            body.append('<h2>In-game pictures</h2><div class="gal caps wiki-gal weapon-gallery">%s</div>' % ''.join(
-                '<figure><a href="%s"><img src="%s" alt="%s" loading="lazy"></a><figcaption>%s</figcaption></figure>'
-                % (esc(p), esc(p), esc(caption), esc(caption)) for p, caption in photos))
-            preview = media + 'video.mp4'
-            body.append('<details><summary>Model preview</summary><div class="gal caps wiki-gal"><figure>'
-                        '<a href="%s"><img src="%s" alt="%s" loading="lazy"></a><figcaption>Weapon render</figcaption></figure></div>'
-                        '<video class="wiki-video" controls playsinline preload="none" poster="%s" src="%s" aria-label="%s model preview" '
-                        'style="width:100%%;border-radius:4px;background:#000"></video></details>'
-                        % (esc(render), esc(render), esc(w['name']), esc(render), esc(preview), esc(w['name'])))
+            render = esc(src)
+            alt = esc(details.get('picture_alt', w['name']))
+            body.append(f'<figure class="weapon-picture"><a href="../../{render}">'
+                        f'<img src="../../{render}" alt="{alt}" width="1400" height="1050"></a></figure>')
         elif src:
             body.append('<div class="gal caps wiki-gal"><figure><a href="../../%s"><img src="../../%s" alt="The %s" loading="lazy"></a><figcaption>The current model</figcaption></figure></div>' % (
                 esc(src), esc(src), esc(w['name'])))
