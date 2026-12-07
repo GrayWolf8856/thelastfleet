@@ -1,0 +1,93 @@
+{
+  "railgun": {
+    "description": "A pre-exchange navy railgun. Hold to charge the shot, then put the bolt where you are aiming. Releasing early cancels the charge.",
+    "stats": [["Charge", "charge_s", "{} s"], ["Firing interval", "interval", "{} s"]],
+    "pictures": {"in-game.jpg": "Railgun fitted to the Corvette in Runners", "firing.jpg": "A railgun bolt crossing the water"}
+  },
+  "microwave_gun": {
+    "description": "An anti-drone emitter that pulses through a cone in front of the gun. On boats it briefly stalls engines and guns.",
+    "stats": [["Charge", "charge_s", "{} s"], ["Pulse width", "cone_deg", "{}°"], ["Boat systems stalled", "disable_s", "{} s"]],
+    "pictures": {"in-game.jpg": "Microwave emitter with its armoured covers open", "pulse.jpg": "A microwave pulse spreading over drones"}
+  },
+  "emp_cannon": {
+    "description": "An EMP cannon fires a burst of shells that can disable a ship. Bounty ships and flagships recover faster.",
+    "stats": [["Burst", "burst", "{} shells"], ["Reload", "reload", "{} s"], ["Disable", "disable_s", "{} s"], ["Disable on tough targets", "disable_s_tough", "{} s"]],
+    "pictures": {"in-game.jpg": "EMP cannon on the Gunrunner", "impact.jpg": "EMP hit on a pirate skiff"}
+  },
+  "cluster_gun": {
+    "description": "An indirect gun that opens a shell above the aim point and scatters bomblets over the water.",
+    "stats": [["Bomblets per shell", "submunitions", "{}"], ["Spread", "pattern_m", "{} m"], ["Firing interval", "interval", "{} s"]],
+    "damage_label": "Damage per bomblet",
+    "pictures": {"in-game.jpg": "Cluster gun on the Patrol escort in Runners Lite", "burst.jpg": "Cluster bomblets falling toward the water"}
+  },
+  "tank_turret": {
+    "description": "A 120 mm tank turret salvaged from a drowned city. It hits hard and turns slowly. Some pirates fit one too.",
+    "stats": [["Firing interval", "interval", "{} s"]],
+    "source": "Rare Drowned City salvage can yield a spare turret.",
+    "pictures": {"in-game.jpg": "Salvaged tank turret on the Corvette in Runners", "lite.jpg": "The same turret on the Patrol escort in Runners Lite", "pirate.jpg": "A pirate fires its salvaged tank turret"}
+  },
+  "anti_materiel_rifle": {
+    "description": "A precision rifle for knocking out a pirate’s gun or engine. A sight lets you aim at individual parts.",
+    "stats": [["Part disabled", "part_disable_s", "{} s"], ["Firing interval", "interval", "{} s"], ["Sight magnification", "zoom", "{}×"]],
+    "pictures": {"in-game.jpg": "Anti-materiel rifle on the Gunrunner"}
+  },
+  "recoilless_rifle": {
+    "description": "A light tube and drum loader for a small mount. Leave room astern for the backblast.",
+    "stats": [["Drum", "drum", "{} rounds"], ["Reload", "reload", "{} s"], ["Backblast", "backblast_m", "{} m"]],
+    "pictures": {"in-game.jpg": "Recoilless rifle mounted on a Scout skiff", "firing.jpg": "Recoilless rifle muzzle flash and backblast"}
+  },
+  "mortar": {
+    "description": "Mark a landing point and the shell arcs over cover. The flight time gives moving boats a chance to get clear.",
+    "stats": [["Blast radius", "splash_m", "{} m"], ["Firing interval", "interval", "{} s"]],
+    "pictures": {"in-game.jpg": "Mortar raised on deck", "firing.jpg": "Mortar shell leaving the tube"}
+  },
+  "rocket_pod": {
+    "description": "Tag a point and guide the rockets onto it with your aim. Keep the aim point on the target while the rockets are in flight.",
+    "stats": [["Salvo", "cells", "{} rockets"], ["Reload", "reload", "{} s"]],
+    "damage_label": "Damage per rocket",
+    "pictures": {"in-game.jpg": "Guided rocket pod on the Patrol escort", "firing.jpg": "Rockets leaving the pod"}
+  },
+  "grenade_launcher": {
+    "description": "Rapid arcing fire that bursts near small boats. A direct hit strikes the hull before the blast spreads.",
+    "stats": [["Blast radius", "splash_m", "{} m"], ["Firing interval", "interval", "{} s"]],
+    "pictures": {"in-game.jpg": "Automatic grenade launcher on the Patrol escort in Runners Lite", "firing.jpg": "Grenades bursting over skiffs"}
+  },
+  "net_launcher": {
+    "description": "Throw a net across a boat’s path. A propeller that crosses it can foul and slow the boat. Pirates and patrols can use nets too.",
+    "stats": [["Propeller fouled", "foul_s", "{} s"], ["Half speed after cutting", "slow_after_s", "{} s"], ["Net radius", "net_radius_m", "{} m"]],
+    "pictures": {"in-game.jpg": "Net launcher fitted to the Gunrunner", "deployed.jpg": "A deployed net floats in the boat’s path"}
+  },
+  "star_shells": {
+    "description": "White star shells hang under a parachute and reveal boats in their light. Pirates fire them when they lose sight of you at night. Patrols signal red to stop and green to pass.",
+    "stats": [["Climb", "climb_s", "{} s"], ["Burn", "burn_s", "{} s"], ["Illumination radius", "illuminate_m", "{} m"]],
+    "pictures": {"in-game.jpg": "Star-shell rack aboard the Gunrunner at night", "lit-water.jpg": "A star shell reveals two skiffs at night", "red-signal.jpg": "Red stop flare during a patrol inspection", "green-signal.jpg": "Green pass flare after inspection"}
+  },
+  "decoy_launcher": {
+    "description": "A sealed pack that drops chaff and a hot flare astern. Incoming missiles can follow the decoy. Replace the pack after both rounds are gone.",
+    "stats": [["Decoy bloom", "bloom_s", "{} s"]],
+    "pictures": {"in-game.jpg": "Decoy launcher on the Gunrunner’s deck", "bloom.jpg": "Chaff and a hot flare behind the Gunrunner"}
+  },
+  "strike_drones": {
+    "description": "Launch a reusable swarm to strafe a target, then recall it. Survivors return to recharge. A port can replace drones lost in combat. Gales ground the crate.",
+    "stats": [["Sortie maximum", "loiter_s", "{} s"], ["Range", "range", "{} m"]],
+    "damage_label": "Damage per hit",
+    "pictures": {"in-game.jpg": "Strike drones lifting out of their crate", "approach.jpg": "The strike swarm flies toward a skiff"}
+  },
+  "explosive_drones": {
+    "description": "Each press sends one drone on a dive. Its hit spends the drone, and an empty crate is replaced at a port.",
+    "stats": [["Blast radius", "splash_m", "{} m"], ["Range", "range", "{} m"]],
+    "damage_label": "Damage per dive",
+    "pictures": {"in-game.jpg": "An explosive drone emerging from the crate", "dive-hit.jpg": "An explosive drone hits a pirate skiff"}
+  },
+  "tether_drone": {
+    "description": "A scout on a power cable. It relays boats hidden by fog or distance to your HUD. Draws ship power while aloft and reels in at speed or in a gale.",
+    "stats": [["Height", "height_m", "{} m"], ["Reels in above", "max_ship_speed_mps", "{} m/s"]],
+    "source": "Replace a lost drone at a port for 600 CR.",
+    "pictures": {"in-game.jpg": "Tethered spotter and its cable above the sea fog", "contact-markers.jpg": "The spotter marks three boats hidden in fog", "winch.jpg": "The spotter winch on the Gunrunner"}
+  },
+  "ram_bow": {
+    "description": "A shipyard refit for the Rust bucket and Gunrunner. Strike bow-first at speed to deal extra damage and take a smaller hit yourself.",
+    "stats": [["Minimum impact speed", "min_speed_mps", "{} m/s"], ["Ram damage multiplier", "ram_mult", "{}×"]],
+    "pictures": {"in-game.jpg": "Ram bow fitted to the Gunrunner", "rust-bucket.jpg": "Ram bow fitted to the Rust bucket", "impact.jpg": "The Gunrunner rams a skiff bow-first"}
+  }
+}
