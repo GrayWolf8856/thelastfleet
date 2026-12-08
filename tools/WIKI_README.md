@@ -104,3 +104,7 @@ For a gallery-only update, run `python3 tools/build_concept_art.py`. It regenera
 `tools/weapons.py` builds the Runners weapons index and fitting pages from `game/data/shared/fittings.json` and `hull_pads.json` in the Runners repository. The 17 released 2045 fittings appear in their own groups. Fitting descriptions and image alt text live in `tools/weapons-2045.json`. Prices, mounts, finite supplies and combat values come from the shared data.
 
 Each 2045 fitting uses its approved model render, `wiki/runners/weapons/media/<slug>/picture.jpg`, for both the index thumbnail and the full picture on the fitting page. The earlier in-game captures remain at their existing media URLs. Rebuild just the weapons pages and their two entry points with `python3 tools/build_weapons.py`.
+
+Legacy weapon portraits with a gray studio background use `wiki/runners/weapons/media/<slug>/picture-grey.jpg` on the weapons index and page. The equipment gallery keeps its original pictures and model links.
+
+On-deck screenshots use `fitted-full.jpg` and `fitted-lite.jpg` in the same weapon media folders. Add their captions in `FITTED_PHOTOS` in `weapons.py` and rebuild the weapons pages.
