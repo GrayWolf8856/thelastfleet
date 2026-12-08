@@ -5,7 +5,7 @@ Everything comes from the Runners game repo, read with git at a branch (origin/m
 is in the game: game/data/shared/fittings.json (the one fitting list Full and Lite share) and game/data/shared/hull_pads.json
 (which ships carry a weapon built in, and which hulls take which torpedo tubes). Nothing in the game repo is changed.
 
-Pictures are approved renders from the 2045 fitting media and the Equipment pages. A weapon without one says so.
+Pictures are approved studio renders and in-game screenshots. A weapon without one says so.
 Lore lines are from the World Atlas, "Weapons in 2055" (Kyle, 6 Dec 2026).
 
 Used by build_wiki.py (full build) and build_weapons.py (weapons pages only, nothing else touched).
@@ -16,6 +16,22 @@ from pathlib import Path
 FITTINGS = 'game/data/shared/fittings.json'
 HULL_PADS = 'game/data/shared/hull_pads.json'
 GEAR_2045 = json.loads(Path(__file__).with_name('weapons-2045.json').read_text())
+
+FITTED_PHOTOS = {
+    'emp_cannon': [('emp-cannon', 'full', 'The EMP cannon on the Patrol Escort in Runners')],
+    'microwave_gun': [('microwave-gun', 'full', 'The microwave gun on the Blockade Runner in Runners')],
+    'railgun': [('railgun', 'full', 'The railgun on the Corvette in Runners')],
+    'tank_turret': [('tank-turret', 'full', 'The salvaged tank turret on the Patrol Escort in Runners'),
+                    ('tank-turret', 'lite', 'The salvaged tank turret on the Patrol Escort in Runners Lite')],
+    'twin_cannon': [('twin-cannon', 'full', 'The heavy twin cannon on the Destroyer in Runners'),
+                     ('twin-cannon', 'lite', 'The heavy twin cannon on the Destroyer in Runners Lite')],
+    'native_naval_triple': [('main-gun', 'full', 'The triple turret on the Battleship in Runners')],
+    'main_gun': [('main-gun', 'lite', 'The triple turret on the Battleship in Runners Lite')],
+    'strike_drones': [('strike-drones', 'full', 'The strike drone crate on a marked equipment spot'),
+                      ('strike-drones', 'empty', 'The same spot with the crate stowed')],
+    'explosive_drones': [('explosive-drones', 'full', 'The explosive drone crate on the Patrol Escort')],
+    'tether_drone': [('tether-drone', 'full', 'The tethered spotter on the Patrol Escort')],
+}
 
 # Groups in the order the table shows them: key, title, blurb, ids. Every in-game weapon must be in one group
 # (the build stops if the game adds a weapon that is not placed here, so the wiki never misses one).
@@ -255,16 +271,19 @@ def render_pages(site, page, chrome, game, ref, esc, slug, item_url=None):
     pics = os.listdir(pic_dir) if os.path.isdir(pic_dir) else []
     def picture(w):
         if w['id'] in GEAR_2045:
-            render = 'runners/weapons/media/' + media_slug(w) + '/picture.jpg'
+            root = 'runners/weapons/media/' + media_slug(w)
+            updated = root + '/picture-grey.jpg'
+            render = updated if (Path(site) / 'wiki' / updated).is_file() else root + '/picture.jpg'
             if not (Path(site) / 'wiki' / render).is_file():
                 raise SystemExit('Missing weapon render: ' + render)
             return render, None
         hit = sorted(p for p in pics if p.endswith('-%s-1.jpg' % slug(w['name'])) and p.startswith('e-'))
+        model_slug = 'main-gun' if w['id'] == 'native_naval_triple' else media_slug(w)
+        render = 'runners/weapons/media/' + model_slug + '/picture-grey.jpg'
+        if (Path(site) / 'wiki' / render).is_file():
+            return render, hit[0][:-6] if hit else None
         if not hit:
             return None, None
-        render = 'runners/weapons/media/' + media_slug(w) + '/picture-grey.jpg'
-        if (Path(site) / 'wiki' / render).is_file():
-            return render, hit[0][:-6]
         return 'runners/img/equipment/' + hit[0], hit[0][:-6]
     def dl(rows): return '<dl class="stats">%s</dl>' % ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (esc(k), esc(v)) for k, v in rows)
     nav_tail = ('<p class="lore-link"><a class="btn ghost" href="index.html">All weapons</a></p>')
@@ -286,6 +305,16 @@ def render_pages(site, page, chrome, game, ref, esc, slug, item_url=None):
                 esc(src), esc(src), esc(w['name'])))
         else:
             body.append('<div class="nocap"><p>Picture to come</p></div>')
+        if w['id'] in FITTED_PHOTOS:
+            figures = []
+            for item, edition, caption in FITTED_PHOTOS[w['id']]:
+                src = f'runners/weapons/media/{item}/fitted-{edition}.jpg'
+                if not (Path(site) / 'wiki' / src).is_file():
+                    raise SystemExit('Missing in-game weapon photo: ' + src)
+                figures.append(f'<figure><a href="../../{esc(src)}"><img src="../../{esc(src)}" '
+                               f'alt="{esc(caption)}" width="1440" height="810" loading="lazy"></a>'
+                               f'<figcaption>{esc(caption)}</figcaption></figure>')
+            body.append('<h2>Fitted on deck</h2><div class="gal caps wiki-gal">' + ''.join(figures) + '</div>')
         body.append('<h2>Its sheet</h2>' + dl(sheet(w)))
         where = []
         if w['sellers']: where.append(('Sold at', ', '.join(w['sellers'])))
