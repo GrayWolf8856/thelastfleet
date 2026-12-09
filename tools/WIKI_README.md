@@ -84,6 +84,8 @@ file with a box on every container spot, a loaded pallet on every pallet place c
 | Drone ships (D-xx) | `board.json`, one role line from the drone list | the approved model's renders |
 | Equipment (E-xx) | `board.json` cards; **approved when it is in the game** (its kit part is in the Runners game repo, main, or `wiki-status.json` says it is in the game under another model) | one render when approved; none while in review |
 
+The ship cards and fleet table read container capacity and separate pallet spaces from the selected game's shared storage table. Fitted weapon mount counts and deck gear slots come from the same revision's shared fitting list. The published game photos live in `wiki/runners/img/deck-layouts/`. Run `python3 tools/build_wiki.py --ships-only --game /path/to/runners` to refresh the fleet and its entry points. Use `tools/ship_specs.py --game /path/to/runners --world runners/world/world-data.js` to sync the world map's ship stats before regenerating the World Atlas lore ship pages.
+
 Pictures are picked by name: whole-ship views (bow quarter, side, stern quarter) first. Close-ups, damage, check sheets,
 drafts and other versions are skipped. To change a pick, change the `GOOD` and `BAD` lists in the script, not the page.
 
