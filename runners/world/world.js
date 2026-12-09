@@ -1125,9 +1125,11 @@
   // the ship card's numbers (approved for the site, 13 Nov 2026): a compact grid that wraps on a phone
   function statsHTML(t) {
     var n = function (v) { return Number(v).toLocaleString('en-GB'); };
-    var cargo = (t.containers ? t.containers + ' × 20 ft' : 'No boxes') + ' · ' + t.pallets + ' pallet' + (t.pallets === 1 ? '' : 's');
+    var cargo = (t.containers ? t.containers + ' × 20 ft' : 'No boxes') + ' · ' + t.pallets + ' separate pallet space' + (t.pallets === 1 ? '' : 's');
     var rows = [['Level', t.level], ['Price', t.free ? 'Free' : n(t.price) + ' CR'], ['Speed', t.speed + ' m/s'], ['Hull', n(t.hull) + ' HP'],
-      ['Cargo', cargo], ['Guns', t.mounts + ' mount' + (t.mounts === 1 ? '' : 's')], ['Size', t.length + ' × ' + t.beam + ' m']];
+      ['Cargo', cargo], ['Guns', t.mounts + ' mount' + (t.mounts === 1 ? '' : 's')]];
+    if (Number.isInteger(t.deckGearSlots)) rows.push(['Deck gear', t.deckGearSlots + ' slot' + (t.deckGearSlots === 1 ? '' : 's')]);
+    rows.push(['Size', t.length + ' × ' + t.beam + ' m']);
     return '<dl class="ship-stats">' + rows.map(function (r) { return '<div' + (r[0] === 'Cargo' || r[0] === 'Size' ? ' class="wide"' : '') + '><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>';
   }
   function seaHTML(id) {

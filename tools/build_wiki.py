@@ -16,6 +16,7 @@ Rules (Kyle, 17 Nov 2026): the wiki is pictures only. No model files (GLB, glTF,
 no 3D viewer and no download links to models, textures or source files. Assets stay inside the games.
 """
 import argparse, datetime, hashlib, html, json, os, re, shutil, subprocess, sys
+from ship_specs import player_specs
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RUNNERS = '/Volumes/SANDISK SSD/Games/The Last Fleet Runners'
@@ -65,7 +66,7 @@ FACTIONS = [  # key, name, hull colour, accent (World Atlas, "Faction colours an
     ('flotilla', 'The Flotilla', '#A79E8B', '#1A1A1A'), ('deadweight', 'Deadweight', '#121212', '#B71C1C')]
 FACTION = {k: (n, h, a) for k, n, h, a in FACTIONS}
 SECTIONS = [  # key, title, blurb
-    ('ships', 'Player ships', 'The 38 ships a runner can buy, in five classes.'),
+    ('ships', 'Player ships', 'The Runners fleet in five classes, including the starter Rust Bucket.'),
     ('npc', 'NPC ships', 'The boats that make the sea feel alive: traders, raiders, cutters, ferries and hulks.'),
     ('dressed', 'Faction-dressed ships', 'Player hulls dressed by the people who sail them: pirates, navies, ARI, the Federation and others.'),
     ('pirates', 'Pirate ships', 'Four refits for each of the six pirate factions: plate, spikes and welded-on guns.'),
@@ -430,6 +431,7 @@ def build_items(a, images):
     dress = parse_dress_lines(board)
     titles = {c['title'].lower().replace('-', ' '): cid for cid, c in cards.items() if cid.startswith('S-')}
     in_game = game_files(a.game, a.game_ref)
+    fleet_specs = player_specs(a.game, a.game_ref)
     items = []
 
     def hull_card(name):
@@ -546,7 +548,7 @@ def build_items(a, images):
         base = ships.get(o.get('versionOf'))
         if not base: continue
         it = dict(base, id=cid, name=o['name'], parent=base['id'], status='review', maker=None, version=None, decided=None, decidedBy=None,
-                  sha256=None, note=None, story=None, atlas=None, lore=None, _photos=[], _thumb=None)
+                  sha256=None, note=None, story=None, atlas=None, _photos=[], _thumb=None)
         decided(cid, it)
         fo = it.pop('_fact_override', {}) or {}
         it['table'] = [(k, fo.get(k, v)) for k, v in base['table']]
@@ -556,6 +558,29 @@ def build_items(a, images):
         it.pop('_captions', None)
         it['_pictures'] = own_pictures(cid, it, it['status']) or []
         items.append(it)
+
+    for it in (item for item in items if item['section'] == 'ships'):
+        spec = fleet_specs[it['id']]
+        facts = dict(it['table'])
+        facts['Containers on deck'] = '%d × 20 ft (%d pallet units)' % (
+            spec['containers'], spec['containers'] * spec['pallets_per_container'])
+        facts['Pallet places'] = '%d separate deck spaces' % spec['pallet_places']
+        facts['Weapon mounts'] = '%d: %s' % (spec['mounts'], spec['mounts_detail'])
+        facts['Deck gear slots'] = str(spec['gear_slots'])
+        facts['Price'] = 'Free' if spec['price'] == 0 else f'{spec["price"]:,} CR'
+        it['table'] = list(facts.items())
+        if spec['mounts'] != sum(spec['gun_mounts'].values()):
+            for key in ('works', 'features'):
+                it[key] = [sentence for sentence in it.get(key, []) if not re.search(
+                    r'\b(?:weapon mounts?|gun pads?|guns?)\b', sentence, re.I)]
+        if not spec['deck_revised']:
+            continue
+        if it.get('atlas'):
+            it['quote'] = it['atlas'][0]
+        # The old cargo counts in the frozen story cards predate the shared deck bays.
+        for key in ('works', 'features'):
+            it[key] = [sentence for sentence in it.get(key, []) if not re.search(
+                r'\b(?:containers?|boxes?|pallets?|weapon mounts?)\b', sentence, re.I)]
 
     # --- NPC ships
     npc = {s['id']: s for s in (load_json(os.path.join(board, '3-npc-ships', 'npc_specs.json'), {}) or {}).get('ships', [])}
@@ -704,6 +729,24 @@ def make_pictures(items, images):
                 it['row_img'] = images.make(os.path.join(images.out, first), 'runners/img/fleet/%s.jpg' % base, maxpx=800, quality=74) if not images.dry else first
         elif th and os.path.isfile(th) and it['status'] != 'notused':
             it['thumb'] = images.make(th, 'runners/img/thumb/%s.jpg' % base, maxpx=480, quality=80)
+        if sec == 'ships':
+            deck_views = []
+            for mode, caption in (
+                ('loaded', 'Fully loaded deck with the weapon and equipment positions filled'),
+                ('empty', 'Unloaded cargo bays with weapons and equipment in place'),
+            ):
+                rel = f'runners/img/deck-layouts/{base}-{mode}.jpg'
+                if os.path.isfile(os.path.join(images.out, rel)):
+                    if it['id'] == 'S-04' and mode == 'empty':
+                        caption = 'Unloaded cargo bays. Two container-shaped hatch covers conceal the hidden hold.'
+                    images.used.add(rel)
+                    deck_views.append(dict(src=rel, caption=caption, alt=f'{it["name"]}, {mode} deck'))
+            if deck_views:
+                it['pictures'] = deck_views
+                it['row_img'] = images.make(os.path.join(images.out, deck_views[0]['src']),
+                                            'runners/img/fleet/%s.jpg' % base, maxpx=800, quality=78)
+                it['thumb'] = images.make(os.path.join(images.out, deck_views[0]['src']),
+                                          'runners/img/thumb/%s.jpg' % base, maxpx=480, quality=74)
 
 
 # ---------------------------------------------------------------- rendering pages
@@ -896,7 +939,8 @@ def render_fleet_table(items, chrome):
              '    <p class="ship-meta">%d ships · 5 classes · <a href="index.html">Back to the ship cards</a></p>' % len(ships),
              '<nav class="cls-jump">%s</nav>' % ''.join('<a href="#%s">%s</a>' % (ck, cn) for ck, cn, _ in CLASSES),
              '<p class="ft-key"><i class="mt mt-s">S</i> small mount <i class="mt mt-m">M</i> medium <i class="mt mt-l">L</i> large <i class="mt mt-mg">MG</i> main-gun barbette'
-             ' · 8 pallets fill one 20 ft container · the guns in the pictures are examples: a runner buys and fits her own.</p>']
+             ' · 8 pallets fill one 20 ft container · yellow-and-black deck gear slots take compatible equipment such as drone boxes.'
+             ' Guns and cargo use their own spaces.</p>']
     for ck, cn, cb in CLASSES:
         g = sorted([i for i in ships if i['cls'].lower() == ck], key=lambda i: (i['level'] or 0, i['id']))
         if not g: continue
@@ -972,7 +1016,7 @@ def render_wiki_home(items, chrome):
     <p class="wiki-lead">The ships, gear and places of the games of The Last Fleet, in one place. Pictures only: the models themselves stay inside the games.</p>
     <ul class="wiki-sections">
       <li><a href="runners/index.html"><b>Runners</b><span>Every ship and piece of gear: %d entries, %d with a final model.</span></a></li>
-      <li><a href="runners/ships/index.html"><b>Runners: player ships</b><span>The 38 ships a runner can buy, by class.</span></a></li>
+      <li><a href="runners/ships/index.html"><b>Runners: player ships</b><span>The fleet by class, including the starter Rust Bucket.</span></a></li>
       <li><a href="runners/ships/fleet.html"><b>Runners: the fleet table</b><span>Every player ship on one page, fully loaded, with her stats.</span></a></li>
       <li><a href="runners/weapons/index.html"><b>Runners: weapons</b><span>Every weapon in the game, with its damage, range, price and where to get it.</span></a></li>
       <li><a href="runners/concept-art/index.html"><b>Runners: Concept Art</b><span>Explore the visual ideas behind the ships, factions and places.</span></a></li>
@@ -990,6 +1034,7 @@ def main():
     ap.add_argument('--guide', default=DEFAULTS['guide']); ap.add_argument('--atlas', default=DEFAULTS['atlas'])
     ap.add_argument('--lore-from', default=DEFAULTS['lore_from'], help='another checkout of this site with runners/wiki/ (lore pages); "" for none')
     ap.add_argument('--site', default=REPO); ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--ships-only', action='store_true', help='Refresh the fleet, its ship pages and the wiki entry points')
     ap.add_argument('--no-verify', dest='verify', action='store_false', help="skip checking each final model's SHA-256 against its approval")
     ap.add_argument('--game', default=DEFAULTS['game'], help='the Runners game repo (equipment in the game is approved)')
     ap.add_argument('--game-ref', default='origin/main', help='which branch of the game repo counts as "in the game"')
@@ -1008,28 +1053,33 @@ def main():
     print('Decisions:   %s' % a.decisions)
     images = Images(out, a.dry_run); images.guide_photos = os.path.join(a.guide, 'game-photos.json')
     items, bj = build_items(a, images)
-    make_pictures(items, images)
+    make_pictures((i for i in items if i['section'] == 'ships') if a.ships_only else items, images)
     by_id = {i['id']: i for i in items}
     chrome = site_chrome(a.site)
     built = datetime.datetime.now().astimezone().strftime('%d %b %Y %H:%M %Z')
     pages = {'index.html': render_wiki_home(items, chrome), 'runners/index.html': render_runners_home(items, a, chrome, built)}
     for k, _, _ in SECTIONS:
+        if a.ships_only and k != 'ships':
+            continue
         g = [i for i in items if i['section'] == k]
         if not g: continue
         pages['runners/%s/index.html' % k] = render_section(k, g, a, chrome, by_id)
         for i in g: pages['runners/%s/%s' % (k, item_url(i))] = render_item(i, a, chrome, by_id)
     pages['runners/ships/fleet.html'] = render_fleet_table(items, chrome)
-    from concept_art import render_pages as render_concept_pages
-    pages.update(render_concept_pages(a.site, page, chrome))
-    from weapons import render_pages as render_weapon_pages
-    wpages, _, _ = render_weapon_pages(a.site, page, chrome, a.game, a.game_ref, esc, slug)
-    pages.update(wpages)
+    if not a.ships_only:
+        from concept_art import render_pages as render_concept_pages
+        pages.update(render_concept_pages(a.site, page, chrome))
+        from weapons import render_pages as render_weapon_pages
+        wpages, _, _ = render_weapon_pages(a.site, page, chrome, a.game, a.game_ref, esc, slug)
+        pages.update(wpages)
     status = dict(title='The Last Fleet wiki: Runners status', updated=datetime.datetime.now().astimezone().isoformat(timespec='seconds'),
                   statuses={k: v[0] for k, v in STATUS.items()},
                   items=[{k: i.get(k) for k in ('id', 'section', 'name', 'cls', 'level', 'faction', 'status', 'decided', 'sha256') + (('maker', 'version') if a.show_makers else ()) if i.get(k) is not None}
                          | {'statusLabel': STATUS[i['status']][0],
                             'page': 'runners/%s/%s' % (i['section'], item_url(i))} for i in items])
-    files = {p: t for p, t in pages.items()}; files['runners/status.json'] = json.dumps(status, indent=1, ensure_ascii=False) + '\n'
+    files = dict(pages)
+    if not a.ships_only:
+        files['runners/status.json'] = json.dumps(status, indent=1, ensure_ascii=False) + '\n'
     # last guard: nothing private or internal in what is written
     bad = []
     for p, t in files.items():
@@ -1048,12 +1098,14 @@ def main():
         for p, t in files.items():
             dst = os.path.join(out, p); os.makedirs(os.path.dirname(dst), exist_ok=True)
             if not (os.path.exists(dst) and open(dst, encoding='utf-8').read() == t): open(dst, 'w', encoding='utf-8').write(t)
-        keep = set(files) | {'wiki.css'}
-        for b, _, fs in os.walk(out):
-            for f in fs:
-                rel = os.path.relpath(os.path.join(b, f), out)
-                if rel.endswith('.html') and rel not in keep: os.remove(os.path.join(b, f)); print('  removed old page %s' % rel)
-    gone = images.prune('runners/img'); images.save()
+        if not a.ships_only:
+            keep = set(files) | {'wiki.css'}
+            for b, _, fs in os.walk(out):
+                for f in fs:
+                    rel = os.path.relpath(os.path.join(b, f), out)
+                    if rel.endswith('.html') and rel not in keep: os.remove(os.path.join(b, f)); print('  removed old page %s' % rel)
+    gone = [] if a.ships_only else images.prune('runners/img')
+    images.save()
     for g in gone: print('  %s old picture %s' % ('would remove' if a.dry_run else 'removed', g))
     for root, _, fs in os.walk(out):
         for f in fs:
