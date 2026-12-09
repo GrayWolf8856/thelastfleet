@@ -737,6 +737,8 @@ def make_pictures(items, images):
             ):
                 rel = f'runners/img/deck-layouts/{base}-{mode}.jpg'
                 if os.path.isfile(os.path.join(images.out, rel)):
+                    if it['id'] == 'S-04' and mode == 'empty':
+                        caption = 'Unloaded cargo bays. Two container-shaped hatch covers conceal the hidden hold.'
                     images.used.add(rel)
                     deck_views.append(dict(src=rel, caption=caption, alt=f'{it["name"]}, {mode} deck'))
             if deck_views:
