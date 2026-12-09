@@ -200,6 +200,24 @@
     for (var i = 0; i + 1 < pts.length; i++) { var seg = []; for (var t = 0; t <= 4; t++) { var f = t / 4; seg.push(lamOf(pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f), phiOf(pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f)); } ll.push(seg); }
     return { it: p, path: path, ll: ll, pts: pts };
   });
+  var CURRENT_COLOR = '#75f3e7';
+  var CURRENT_LANES = (window.RUNNERS_CURRENT_LANES || []).map(function (lane) {
+    var path = new Path2D(), ll = [], distances = [0];
+    var xs = [], ys = [];
+    lane.points.forEach(function (p, i) {
+      xs.push(p[0]); ys.push(p[1]);
+      if (i) {
+        path.lineTo(p[0], p[1]);
+        var previous = lane.points[i - 1];
+        distances.push(distances[i - 1] + Math.hypot(p[0] - previous[0], p[1] - previous[1]));
+      } else path.moveTo(p[0], p[1]);
+      ll.push(lamOf(p[0]), phiOf(p[1]));
+    });
+    return Object.assign({}, lane, {
+      path: path, ll: [ll], distances: distances, length: distances[distances.length - 1],
+      bounds: [Math.min.apply(null, xs), Math.min.apply(null, ys), Math.max.apply(null, xs), Math.max.apply(null, ys)]
+    });
+  });
   // separate stretches of a scattered place (the Hot Coast rings twelve closed zones): one label each when it is chosen
   function stretches(codes, skipAt) {
     var set = {}, seen = {}, out = [];
@@ -278,6 +296,9 @@
   var G = { lam: 170 * DEG, phi: 12 * DEG, R: 300, cx: 0, cy: 0 };
   var testQuiet = false;
   var view = 'flat', mode = 'holders', filter = 'all', rigSt = 'all', sel = null, hits = [], started = false, OFF = [0];
+  var currentQuery = new URLSearchParams(location.search).get('currents');
+  var selectedCurrent = CURRENT_LANES.find(function (lane) { return lane.id === currentQuery; }) || null;
+  var currentsVisible = currentQuery === '1' || !!selectedCurrent;
   function minScale() { return Math.min(CW / W, CH / (BOTTOM - TOP)) * 0.98; }
   function maxScale() { return 900 / SW; }
   function gMinR() { return Math.min(CW, CH) * 0.42; }
@@ -435,6 +456,7 @@
     screenT();
     ctx.fillStyle = '#081624'; ctx.fillRect(0, 0, CW, CH);
     if (view === 'globe') drawGlobe(); else drawFlat();
+    if (currentsVisible) drawCurrents();
     screenT();
     hits = []; boxes = [];
     reserveUI();
@@ -446,6 +468,7 @@
     });
     if (testQuiet) return;
     drawMarkers(px);
+    if (currentsVisible) drawCurrentLabels();
     if (mode === 'seas' || filter === 'seas') drawSeaNames(px);
   }
   function drawFlat() {
@@ -599,6 +622,81 @@
     ctx.fillStyle = sh; ctx.fillRect(G.cx - R, G.cy - R, 2 * R, 2 * R);
     ctx.restore();
     ctx.beginPath(); ctx.arc(G.cx, G.cy, R, 0, 7); ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(217,201,163,0.4)'; ctx.stroke();
+  }
+
+  // Draft currents use atlas world metres. A seam-crossing lane keeps continuous x values
+  // so the flat chart draws a coherent path on every copy of the world.
+  function pointOnCurrent(lane, distance) {
+    var ds = lane.distances, points = lane.points;
+    var i = 1;
+    while (i < ds.length - 1 && distance > ds[i]) i++;
+    var a = points[i - 1], b = points[i];
+    var t = Math.max(0, Math.min(1, (distance - ds[i - 1]) / (ds[i] - ds[i - 1])));
+    return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  }
+  function drawCurrentStroke(path, scale, active) {
+    ctx.lineWidth = (active ? 8 : 6) / scale;
+    ctx.strokeStyle = 'rgba(6,16,26,0.86)';
+    if (path) ctx.stroke(path); else ctx.stroke();
+    ctx.lineWidth = (active ? 2.8 : 2) / scale;
+    ctx.strokeStyle = CURRENT_COLOR;
+    if (path) ctx.stroke(path); else ctx.stroke();
+  }
+  function drawCurrentArrows(lane, project, count) {
+    for (var i = 0; i < count; i++) {
+      var d = lane.length * (i + 1) / (count + 1);
+      var p = project(pointOnCurrent(lane, d));
+      var next = project(pointOnCurrent(lane, d + 420));
+      if (!p || !next || p[0] < -10 || p[0] > CW + 10 || p[1] < -10 || p[1] > CH + 10) continue;
+      var dx = next[0] - p[0], dy = next[1] - p[1], len = Math.hypot(dx, dy);
+      if (len < 0.05) continue;
+      dx /= len; dy /= len;
+      ctx.beginPath();
+      ctx.moveTo(p[0] - 6 * dx - 4 * dy, p[1] - 6 * dy + 4 * dx);
+      ctx.lineTo(p[0] + 2 * dx, p[1] + 2 * dy);
+      ctx.lineTo(p[0] - 6 * dx + 4 * dy, p[1] - 6 * dy - 4 * dx);
+      ctx.lineWidth = 4; ctx.strokeStyle = '#06101a'; ctx.stroke();
+      ctx.lineWidth = 1.8; ctx.strokeStyle = CURRENT_COLOR; ctx.stroke();
+    }
+  }
+  function drawCurrents() {
+    var globe = view === 'globe', scale = secPx() / SW;
+    ctx.save();
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    screenT();
+    if (globe) {
+      ctx.beginPath(); ctx.arc(G.cx, G.cy, G.R, 0, Math.PI * 2); ctx.clip();
+    }
+    CURRENT_LANES.forEach(function (lane) {
+      var active = lane === selectedCurrent;
+      ctx.globalAlpha = selectedCurrent && !active ? 0.45 : 1;
+      var count = Math.max(1, Math.min(28, Math.floor(lane.length * scale / 54)));
+      if (globe) {
+        ctx.beginPath(); gLines(lane.ll);
+        drawCurrentStroke(null, 1, active);
+        drawCurrentArrows(lane, function (p) {
+          var q = gProj(lamOf(p[0]), phiOf(p[1]), [0, 0, 0]);
+          return q[2] > 0.06 ? q : null;
+        }, count);
+      } else {
+        OFF.forEach(function (off) {
+          worldT(off);
+          drawCurrentStroke(lane.path, V.s, active);
+          screenT();
+          drawCurrentArrows(lane, function (p) { return [sx(p[0], off), sy(p[1])]; }, count);
+        });
+      }
+    });
+    ctx.restore();
+  }
+  function drawCurrentLabels() {
+    CURRENT_LANES.forEach(function (lane) {
+      if (selectedCurrent && lane !== selectedCurrent) return;
+      var p = pointOnCurrent(lane, lane.length * 0.5);
+      posOf(p[0], p[1]).forEach(function (q) {
+        label(lane.name, q[0], q[1], { size: 13, gap: 11, color: CURRENT_COLOR, weight: 700 });
+      });
+    });
   }
   // lines of longitude every 30 degrees and latitude every 30 degrees, for the globe
   var GRATICULE = (function () {
@@ -945,7 +1043,13 @@
   }
   document.getElementById('zoom-in').addEventListener('click', function () { zoomAt(CW / 2, CH / 2, 1.6); });
   document.getElementById('zoom-out').addEventListener('click', function () { zoomAt(CW / 2, CH / 2, 1 / 1.6); });
-  document.getElementById('zoom-reset').addEventListener('click', function () { stopFly(); homeView(); requestDraw(); });
+  document.getElementById('zoom-reset').addEventListener('click', function () {
+    stopFly(); homeView();
+    if (currentsVisible) {
+      selectedCurrent = null; updateCurrentControls(); fitCurrentWorld();
+    }
+    requestDraw();
+  });
   document.querySelectorAll('.seg button[data-mode]').forEach(function (b) {
     b.addEventListener('click', function () {
       mode = b.dataset.mode;
@@ -998,13 +1102,14 @@
     return [(x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0];
   }
   function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
-  function flyTo(x, y, scale) {
+  function flyTo(x, y, scale, fit) {
     stopFly();
     var dur = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 560, t0 = performance.now();
     if (view === 'globe') {
       var tl = lamOf(x), tp = phiOf(y), fl = G.lam, fp = G.phi, fr = G.R;
       var dl = ((tl - fl + 3 * Math.PI) % (2 * Math.PI)) - Math.PI;
-      var tr = Math.max(gMinR(), Math.min(gMaxR(), scale ? Math.max(G.R, scale * SW / (HEXW * DEG)) : G.R));
+      var targetR = scale ? scale * SW / (HEXW * DEG) : G.R;
+      var tr = Math.max(gMinR(), Math.min(gMaxR(), fit ? targetR : Math.max(G.R, targetR)));
       var gstep = function (now) {
         var t = dur ? Math.min(1, (now - t0) / dur) : 1, e = ease(t);
         G.lam = fl + dl * e; G.phi = fp + (tp - fp) * e; G.R = fr * Math.pow(tr / fr, e);
@@ -1015,7 +1120,8 @@
       return;
     }
     var vc = visibleCentre(), s1 = Math.max(minScale(), Math.min(maxScale(), scale || V.s));
-    var tx = x - (vc[0] - CW / 2) / s1, ty = y - (vc[1] - CH / 2) / s1;
+    var viewY = vc[1] + (fit ? fit.topInset / 2 : 0);
+    var tx = x - (vc[0] - CW / 2) / s1, ty = y - (viewY - CH / 2) / s1;
     var dx = ((tx - V.cx + W / 2) % W + W) % W - W / 2;
     var from = { cx: V.cx, cy: V.cy, s: V.s };
     function step(now) {
@@ -1040,6 +1146,56 @@
     }
     var cur = view === 'globe' ? G.R * HEXW * DEG / SW : V.s;
     return Math.max(cur, (it.isRig ? (vc[2] < 500 ? 110 : 140) : (vc[2] < 500 ? 72 : 90)) / SW);
+  }
+
+  // The toggle leaves the camera in place so the two layers can be compared directly.
+  var currentToggle = document.getElementById('currents-toggle');
+  var currentPicker = document.getElementById('currents-picker');
+  var currentNote = document.getElementById('currents-note');
+  var currentDetail = document.getElementById('currents-detail');
+  function updateCurrentControls() {
+    currentToggle.setAttribute('aria-pressed', String(currentsVisible));
+    currentPicker.hidden = !currentsVisible;
+    currentNote.hidden = !currentsVisible;
+    currentPicker.value = selectedCurrent ? selectedCurrent.id : '';
+    currentDetail.textContent = selectedCurrent ? selectedCurrent.name + ' · ' + selectedCurrent.direction + ' · ' + selectedCurrent.description : '';
+    setVars();
+  }
+  function fitCurrentWorld() {
+    if (view !== 'flat') return;
+    V.cx = W / 2; V.cy = (TOP + BOTTOM) / 2; V.s = minScale();
+    clampView();
+  }
+  function focusCurrent(lane) {
+    selectedCurrent = lane;
+    updateCurrentControls();
+    if (!lane) {
+      stopFly(); homeView(); fitCurrentWorld(); requestDraw();
+      return;
+    }
+    var b = lane.bounds, vc = visibleCentre();
+    var toolbar = mapEl.querySelector('.map-ui.top-left').getBoundingClientRect();
+    var toolbarBottom = toolbar.bottom - mapEl.getBoundingClientRect().top;
+    var topInset = Math.max(0, Math.min(vc[3] / 2, toolbarBottom + 12 - (vc[1] - vc[3] / 2)));
+    var scale = Math.min(vc[2] / (b[2] - b[0] + SW * 1.5), (vc[3] - topInset) / (b[3] - b[1] + SH * 2));
+    flyTo((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, scale, { topInset: topInset });
+  }
+  CURRENT_LANES.forEach(function (lane) {
+    var option = document.createElement('option');
+    option.value = lane.id; option.textContent = lane.name;
+    currentPicker.appendChild(option);
+  });
+  if (CURRENT_LANES.length) {
+    currentToggle.hidden = false;
+    currentToggle.addEventListener('click', function () {
+      currentsVisible = !currentsVisible;
+      updateCurrentControls();
+      buildLegend();
+    });
+    currentPicker.addEventListener('change', function () {
+      focusCurrent(CURRENT_LANES.find(function (lane) { return lane.id === currentPicker.value; }) || null);
+    });
+    updateCurrentControls();
   }
 
   // ------------------------------------------------------------------ sector readout
@@ -1459,7 +1615,9 @@
         '<div class="ramp-ends"><span>' + esc(riskWord[1]) + '</span><span>' + esc(riskWord[10]) + '</span></div>';
     }
     h += '<h3>On the chart</h3><ul id="legend-marks"></ul>';
-    h += '<h3>Water</h3><ul><li><span class="sw" style="background:#0c2338;background-image:repeating-linear-gradient(0deg,rgba(160,215,235,.4) 0 1px,transparent 1px 5px);border-style:dotted"></span>Flooded land: open water now</li>' +
+    h += '<h3>Water</h3><ul>' +
+      (currentsVisible ? '<li><span class="sw-current" aria-hidden="true">→</span>Draft current and flow direction</li>' : '') +
+      '<li><span class="sw" style="background:#0c2338;background-image:repeating-linear-gradient(0deg,rgba(160,215,235,.4) 0 1px,transparent 1px 5px);border-style:dotted"></span>Flooded land: open water now</li>' +
       '<li><span class="sw sw-route"></span>Seaway through flooded land</li>' +
       '<li><span class="sw sw-rad"></span>Closed radiation zone: no entry</li>' +
       '<li><span class="sw sw-hot"></span>Hot Coast: no rescue</li>' +
@@ -1557,12 +1715,16 @@
   var lg = document.getElementById('legend');
   buildLists();
   buildChips(); buildList();
-  if (window.innerWidth > 700 && !isSheet()) lg.open = true;
+  if (window.innerWidth > 700 && !isSheet() && !currentsVisible) lg.open = true;
   buildLegend();
   lg.addEventListener('toggle', function () { if (lg.open && isSheet()) closeFinder(true); requestDraw(); });
   if (window.ResizeObserver) new ResizeObserver(resize).observe(mapEl); else window.addEventListener('resize', resize);
   window.addEventListener('resize', setVars);
   resize();
+  if (currentsVisible) {
+    if (selectedCurrent) focusCurrent(selectedCurrent);
+    else { fitCurrentWorld(); requestDraw(); }
+  }
   if (document.fonts && document.fonts.load) {
     Promise.all(['600 14px Rajdhani', '700 14px Rajdhani', '600 14px Saira'].map(function (f) { return document.fonts.load(f); })).then(requestDraw, requestDraw);
   }

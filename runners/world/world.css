@@ -30,6 +30,13 @@
 .map .seg button:last-child{border-right:0}
 .map .seg button[aria-pressed="true"],.map .tog[aria-pressed="true"]{background:var(--gold);color:#10161f}
 .map .tog[aria-pressed="false"]{color:#9fb3c4}
+#currents-picker{min-height:44px;max-width:min(100%,15rem);padding:0 8px;border:1px solid rgba(117,243,231,.55);border-radius:4px;background:#091722;color:#e9f1f5;font:700 .86rem var(--hud);color-scheme:dark}
+#currents-picker:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.currents-note{padding:12px 0;border-top:1px solid var(--line);color:#c5d3de;font-size:.92rem}
+.currents-note p{margin:0}
+.currents-note p + p:not(:empty){margin-top:4px}
+.currents-note strong,.sw-current{color:#75f3e7}
+.sw-current{flex:none;font-size:1.25rem;line-height:1}
 .map .zb{width:44px;height:44px;padding:0;font-size:1.3rem;line-height:1}
 .map .zb.wide{width:auto;padding:0 12px;font-size:.88rem}
 .map-hint{position:absolute;z-index:2;left:50%;bottom:10px;transform:translateX(-50%);margin:0;font-family:var(--spaced);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(217,201,163,.75);pointer-events:none;white-space:nowrap;transition:opacity .6s}

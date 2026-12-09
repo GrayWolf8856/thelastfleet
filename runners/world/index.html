@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="world.css">
 <script src="../../site.js" defer></script>
 <script src="world-data.js" defer></script>
+<script src="current-lanes.js" defer></script>
 <script src="world.js" defer></script>
 </head>
 <body class="world-page">
@@ -73,6 +74,10 @@
         <button type="button" data-view="flat" aria-pressed="true">Flat</button>
         <button type="button" data-view="globe" aria-pressed="false">Globe</button>
       </div>
+      <button type="button" class="tog" id="currents-toggle" aria-pressed="false" aria-controls="currents-note" hidden>Draft currents</button>
+      <select id="currents-picker" aria-label="Focus on a draft current" hidden>
+        <option value="">All currents</option>
+      </select>
     </div>
     <div class="map-ui top-right">
       <button type="button" class="zb" id="zoom-in" aria-label="Zoom in">+</button>
@@ -95,6 +100,12 @@
     <div class="readout" id="readout" hidden aria-live="polite"></div>
     <p class="map-hint" id="map-hint">Drag to move · scroll or pinch to zoom · press a port</p>
     <noscript><p class="map-noscript">The chart needs JavaScript. The ports and places are listed below.</p></noscript>
+  </div>
+  <div class="currents-note" id="currents-note" hidden>
+    <div class="wrap w">
+      <p><strong>Draft ocean currents.</strong> Arrows show the direction of flow. The routes are proposed for a future game update.</p>
+      <p id="currents-detail" aria-live="polite"></p>
+    </div>
   </div>
 </section>
 
