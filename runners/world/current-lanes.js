@@ -1,9 +1,10 @@
-// Draft current centerlines in World Atlas metres (+x east, +y south).
+// Current widths and centerlines from Runners Full's ocean_currents_v1.json, in World Atlas metres.
 // Points run downstream. The Grey Atlantic route continues past x=380000 to cross the chart seam.
 window.RUNNERS_CURRENT_LANES = [
   {
     id: "ari-coast",
     name: "ARI Coastal Current",
+    width_m: 1100,
     direction: "Southeast",
     description: "Past ARI home port and out of patrolled waters toward the Gulf of California.",
     points: [
@@ -17,6 +18,7 @@ window.RUNNERS_CURRENT_LANES = [
   {
     id: "grey-atlantic",
     name: "Grey Atlantic Current",
+    width_m: 1600,
     direction: "Eastbound",
     description: "From Norfolk’s offshore approaches toward Portsmouth across the Grey Atlantic.",
     points: [
@@ -34,6 +36,7 @@ window.RUNNERS_CURRENT_LANES = [
   {
     id: "japan-midway",
     name: "Japan–Midway Current",
+    width_m: 1500,
     direction: "Eastbound",
     description: "From the Ash Sea off Yokosuka into the Empty Quarter toward Midway.",
     points: [
@@ -48,6 +51,7 @@ window.RUNNERS_CURRENT_LANES = [
   {
     id: "coral-tasman",
     name: "Coral Sea Current",
+    width_m: 1300,
     direction: "Southbound",
     description: "Down the Coral Graves past the approaches to Sydney, then into the Tasman Sea.",
     points: [

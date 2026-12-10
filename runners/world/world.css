@@ -36,7 +36,7 @@
 .currents-note p{margin:0}
 .currents-note p + p:not(:empty){margin-top:4px}
 .currents-note strong,.sw-current{color:#75f3e7}
-.sw-current{flex:none;font-size:1.25rem;line-height:1}
+.sw-current{flex:none;min-width:24px;text-align:center;font-size:1rem;line-height:.85;border-block:1px solid currentColor;background:rgba(72,224,209,.38)}
 .map .zb{width:44px;height:44px;padding:0;font-size:1.3rem;line-height:1}
 .map .zb.wide{width:auto;padding:0 12px;font-size:.88rem}
 .map-hint{position:absolute;z-index:2;left:50%;bottom:10px;transform:translateX(-50%);margin:0;font-family:var(--spaced);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(217,201,163,.75);pointer-events:none;white-space:nowrap;transition:opacity .6s}

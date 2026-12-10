@@ -201,20 +201,41 @@
     return { it: p, path: path, ll: ll, pts: pts };
   });
   var CURRENT_COLOR = '#75f3e7';
+  // Offset the continuous centerline before wrapping it so the full width crosses the seam.
+  function currentBand(points, distances, halfWidth) {
+    var normals = points.slice(1).map(function (p, i) {
+      var length = distances[i + 1] - distances[i];
+      return [(points[i][1] - p[1]) / length, (p[0] - points[i][0]) / length];
+    });
+    var left = [], right = [];
+    points.forEach(function (p, i) {
+      var before = normals[Math.max(0, i - 1)], after = normals[Math.min(i, normals.length - 1)];
+      var step = halfWidth / (1 + before[0] * after[0] + before[1] * after[1]);
+      var dx = (before[0] + after[0]) * step, dy = (before[1] + after[1]) * step;
+      left.push([p[0] + dx, p[1] + dy]); right.push([p[0] - dx, p[1] - dy]);
+    });
+    var path = new Path2D(), ll = [];
+    left.concat(right.reverse()).forEach(function (p, i) {
+      if (i) path.lineTo(p[0], p[1]); else path.moveTo(p[0], p[1]);
+      ll.push(lamOf(p[0]), phiOf(p[1]));
+    });
+    path.closePath();
+    return { path: path, ll: ll };
+  }
   var CURRENT_LANES = (window.RUNNERS_CURRENT_LANES || []).map(function (lane) {
-    var path = new Path2D(), ll = [], distances = [0];
+    var distances = [0];
     var xs = [], ys = [];
     lane.points.forEach(function (p, i) {
       xs.push(p[0]); ys.push(p[1]);
       if (i) {
-        path.lineTo(p[0], p[1]);
         var previous = lane.points[i - 1];
         distances.push(distances[i - 1] + Math.hypot(p[0] - previous[0], p[1] - previous[1]));
-      } else path.moveTo(p[0], p[1]);
-      ll.push(lamOf(p[0]), phiOf(p[1]));
+      }
     });
     return Object.assign({}, lane, {
-      path: path, ll: [ll], distances: distances, length: distances[distances.length - 1],
+      band: currentBand(lane.points, distances, lane.width_m / 2),
+      widthLabel: lane.width_m / 1000 + ' km',
+      distances: distances, length: distances[distances.length - 1],
       bounds: [Math.min.apply(null, xs), Math.min.apply(null, ys), Math.max.apply(null, xs), Math.max.apply(null, ys)]
     });
   });
@@ -624,8 +645,6 @@
     ctx.beginPath(); ctx.arc(G.cx, G.cy, R, 0, 7); ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(217,201,163,0.4)'; ctx.stroke();
   }
 
-  // Draft currents use atlas world metres. A seam-crossing lane keeps continuous x values
-  // so the flat chart draws a coherent path on every copy of the world.
   function pointOnCurrent(lane, distance) {
     var ds = lane.distances, points = lane.points;
     var i = 1;
@@ -634,11 +653,13 @@
     var t = Math.max(0, Math.min(1, (distance - ds[i - 1]) / (ds[i] - ds[i - 1])));
     return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
   }
-  function drawCurrentStroke(path, scale, active) {
-    ctx.lineWidth = (active ? 8 : 6) / scale;
+  function drawCurrentBand(path, scale, active) {
+    ctx.lineWidth = 3 / scale;
     ctx.strokeStyle = 'rgba(6,16,26,0.86)';
     if (path) ctx.stroke(path); else ctx.stroke();
-    ctx.lineWidth = (active ? 2.8 : 2) / scale;
+    ctx.fillStyle = active ? 'rgba(72,224,209,0.53)' : 'rgba(72,224,209,0.38)';
+    if (path) ctx.fill(path); else ctx.fill();
+    ctx.lineWidth = (active ? 1.35 : 1) / scale;
     ctx.strokeStyle = CURRENT_COLOR;
     if (path) ctx.stroke(path); else ctx.stroke();
   }
@@ -672,8 +693,9 @@
       ctx.globalAlpha = selectedCurrent && !active ? 0.45 : 1;
       var count = Math.max(1, Math.min(28, Math.floor(lane.length * scale / 54)));
       if (globe) {
-        ctx.beginPath(); gLines(lane.ll);
-        drawCurrentStroke(null, 1, active);
+        ctx.beginPath();
+        if (!gRing(lane.band.ll, lane.band.ll.length)) return;
+        drawCurrentBand(null, 1, active);
         drawCurrentArrows(lane, function (p) {
           var q = gProj(lamOf(p[0]), phiOf(p[1]), [0, 0, 0]);
           return q[2] > 0.06 ? q : null;
@@ -681,7 +703,7 @@
       } else {
         OFF.forEach(function (off) {
           worldT(off);
-          drawCurrentStroke(lane.path, V.s, active);
+          drawCurrentBand(lane.band.path, V.s, active);
           screenT();
           drawCurrentArrows(lane, function (p) { return [sx(p[0], off), sy(p[1])]; }, count);
         });
@@ -693,8 +715,10 @@
     CURRENT_LANES.forEach(function (lane) {
       if (selectedCurrent && lane !== selectedCurrent) return;
       var p = pointOnCurrent(lane, lane.length * 0.5);
+      var name = selectedCurrent ? lane.name + ' · ' + lane.widthLabel : lane.name;
+      var gap = Math.max(11, lane.width_m * secPx() / (2 * SW) + 6);
       posOf(p[0], p[1]).forEach(function (q) {
-        label(lane.name, q[0], q[1], { size: 13, gap: 11, color: CURRENT_COLOR, weight: 700 });
+        label(name, q[0], q[1], { size: 13, gap: gap, color: CURRENT_COLOR, weight: 700 });
       });
     });
   }
@@ -1158,7 +1182,8 @@
     currentPicker.hidden = !currentsVisible;
     currentNote.hidden = !currentsVisible;
     currentPicker.value = selectedCurrent ? selectedCurrent.id : '';
-    currentDetail.textContent = selectedCurrent ? selectedCurrent.name + ' · ' + selectedCurrent.direction + ' · ' + selectedCurrent.description : '';
+    currentDetail.textContent = selectedCurrent ? selectedCurrent.name + ' · ' + selectedCurrent.direction +
+      ' · ' + selectedCurrent.widthLabel + ' wide. ' + selectedCurrent.description : '';
     setVars();
   }
   function fitCurrentWorld() {
@@ -1616,7 +1641,7 @@
     }
     h += '<h3>On the chart</h3><ul id="legend-marks"></ul>';
     h += '<h3>Water</h3><ul>' +
-      (currentsVisible ? '<li><span class="sw-current" aria-hidden="true">→</span>Draft current and flow direction</li>' : '') +
+      (currentsVisible ? '<li><span class="sw-current" aria-hidden="true">→</span>Ocean current band and flow direction</li>' : '') +
       '<li><span class="sw" style="background:#0c2338;background-image:repeating-linear-gradient(0deg,rgba(160,215,235,.4) 0 1px,transparent 1px 5px);border-style:dotted"></span>Flooded land: open water now</li>' +
       '<li><span class="sw sw-route"></span>Seaway through flooded land</li>' +
       '<li><span class="sw sw-rad"></span>Closed radiation zone: no entry</li>' +
