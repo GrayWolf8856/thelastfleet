@@ -16,10 +16,11 @@
 <link rel="preload" href="../../fonts/big-shoulders-stencil.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../fonts/rajdhani-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../style.css">
-<link rel="stylesheet" href="world.css">
+<link rel="stylesheet" href="world.css?v=20261209-currents">
 <script src="../../site.js" defer></script>
 <script src="world-data.js" defer></script>
-<script src="world.js" defer></script>
+<script src="current-lanes.js?v=20261209-currents" defer></script>
+<script src="world.js?v=20261209-currents" defer></script>
 </head>
 <body class="world-page">
 
@@ -54,7 +55,7 @@
     <a class="w-back" href="../">‹ Runners</a> <a class="w-back" href="../wiki/">Runners wiki ›</a>
     <div class="kick">Runners · The chart</div>
     <h1 class="h-st">The Flooded World</h1>
-    <p class="w-lead">2055. The sea has the coasts, and every stretch of water belongs to someone: a navy, a pirate crew, a neutral harbour, or nobody at all. Press a port to see what it sells and who you meet there.</p>
+    <p class="w-lead">2055. The sea has the coasts, and every stretch of water belongs to someone: a navy, a pirate crew, a neutral harbour, or nobody at all. Press a port to see what it sells and who you meet there. <a href="?currents=1#map">Explore the ocean currents.</a></p>
     <p class="w-note" id="w-note">The world of Runners, as planned. The game is in development and details will change.</p>
   </div>
 </section>
@@ -73,6 +74,10 @@
         <button type="button" data-view="flat" aria-pressed="true">Flat</button>
         <button type="button" data-view="globe" aria-pressed="false">Globe</button>
       </div>
+      <button type="button" class="tog" id="currents-toggle" aria-pressed="false" aria-controls="currents-note" hidden>Ocean currents</button>
+      <select id="currents-picker" aria-label="Focus on an ocean current" hidden>
+        <option value="">All currents</option>
+      </select>
     </div>
     <div class="map-ui top-right">
       <button type="button" class="zb" id="zoom-in" aria-label="Zoom in">+</button>
@@ -95,6 +100,13 @@
     <div class="readout" id="readout" hidden aria-live="polite"></div>
     <p class="map-hint" id="map-hint">Drag to move · scroll or pinch to zoom · press a port</p>
     <noscript><p class="map-noscript">The chart needs JavaScript. The ports and places are listed below.</p></noscript>
+  </div>
+  <div class="currents-note" id="currents-note" hidden>
+    <div class="wrap w">
+      <p><strong>Ocean currents in Runners Full.</strong> The teal bands show each current's width, and arrows point downstream. Sail with the flow to gain speed and save fuel. Sailing against it slows you down and burns more fuel.</p>
+      <p>Watch for streaks of foam along the edges. Once you have the Relic, its course guide warns when you're about to leave the band. In unpatrolled water, pirate skiffs can harpoon your ship and tow it out of the current. Use Interact (E by default, or A on a controller) to cut the cable.</p>
+      <p id="currents-detail" aria-live="polite"></p>
+    </div>
   </div>
 </section>
 
