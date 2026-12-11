@@ -89,7 +89,7 @@
   // the Hot Coast is orange (no rescue); the closed radiation zones it rings are black and yellow stripes (no entry)
   var HOT_COL = '#ff9a3c', RAD_YEL = '#f2dc2e';
   var KIND_COL = { toll: '#ff6a4d', stronghold: '#ff6a4d', crew: '#e06666', gate: '#e3b55c', fallout: HOT_COL, drone: '#ff2d4a',
-    city: '#d6b98a', graveyard: '#b9c3cc', fishing: '#f1c232', salvage: '#d6b98a', no_fuel: '#a79bf0' };
+    city: '#d6b98a', graveyard: '#b9c3cc', fishing: '#f1c232', salvage: '#d6b98a', no_fuel: '#a79bf0', storage: '#f0a66d' };
   function hexA(hex, a) {
     var n = parseInt(hex.slice(1), 16);
     return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')';
@@ -291,6 +291,7 @@
   function catOf(it) {
     if (it.isPort) return 'ports';
     if (it.isRig) return 'rigs';
+    if (it.kind === 'storage') return 'storage';
     if (it.isSea) return 'seas';
     return { faction: 'pirates', toll: 'pirates', stronghold: 'pirates', crew: 'pirates', fishing: 'fishing', graveyard: 'wrecks', city: 'wrecks', salvage: 'wrecks',
       gate: 'danger', fallout: 'danger', drone: 'danger', no_fuel: 'danger' }[it.kind] || 'other';
@@ -299,6 +300,7 @@
     { id: 'all', name: 'All', title: 'Everything' },
     { id: 'ports', name: 'Ports', title: 'Ports' },
     { id: 'rigs', name: 'Rigs', title: 'Oil rigs' },
+    { id: 'storage', name: 'Storage rigs', title: 'Storage rigs' },
     { id: 'pirates', name: 'Pirates', title: 'Pirate water and bases' },
     { id: 'fishing', name: 'Fishing', title: 'Fishing grounds' },
     { id: 'wrecks', name: 'Wrecks and ruins', title: 'Wrecks and ruins' },
@@ -813,6 +815,10 @@
       g.lineWidth = 2; g.strokeStyle = '#fff'; g.stroke();
       g.beginPath(); g.arc(X, Y, 2.4, 0, 7); g.fillStyle = dark; g.fill();
       if (big) { g.beginPath(); g.arc(X, Y, r + 5, 0, 7); g.lineWidth = 1.6; g.strokeStyle = '#e3b55c'; g.stroke(); }
+    } else if (kind === 'storage') {
+      g.fillStyle = dark; g.fillRect(X - 10, Y - 9, 20, 18);
+      g.strokeStyle = col; g.lineWidth = 2; g.strokeRect(X - 7, Y - 6, 14, 11);
+      g.beginPath(); g.moveTo(X - 4, Y + 5); g.lineTo(X - 4, Y + 9); g.moveTo(X, Y + 5); g.lineTo(X, Y + 9); g.moveTo(X + 4, Y + 5); g.lineTo(X + 4, Y + 9); g.stroke();
     } else if (kind === 'dead') {
       g.beginPath(); g.arc(X, Y, 8, 0, 7); g.fillStyle = dark; g.fill();
       g.beginPath(); g.arc(X, Y, 5.8, 0, 7); g.fillStyle = '#3a4550'; g.fill(); g.lineWidth = 1.8; g.strokeStyle = '#b8c3cc'; g.stroke();
@@ -1392,6 +1398,7 @@
       (p.detour ? '<dt>The way round</dt><dd>' + esc(p.detour) + '</dd>' : '') +
       (p.reward ? '<dt>The reward</dt><dd>' + esc(p.reward) + '</dd>' : '') + '</dl>';
     if (p.sectors && p.sectors.length === 1) { var s = SEC[p.sectors[0]]; if (s) h += seaHTML(s.s); }
+    if (p.kind === 'storage') h += '<p><a class="p-wiki" href="../wiki/storage-rigs.html#' + esc(p.id.replace(/^storage_/, '')) + '">Storage, berths and refits in the wiki ›</a></p>';
     h += '<a class="p-link" href="#' + esc(p.hash) + '">Link to this place</a>';
     return h;
   }
@@ -1655,8 +1662,8 @@
       pirates: [['faction', '#d0312d', 'Large pirate faction'], ['toll', KIND_COL.toll, 'Toll line'], ['stronghold', KIND_COL.stronghold, 'Pirate stronghold'], ['crew', KIND_COL.crew, 'Pirate crew base']],
       danger: [['gate', KIND_COL.gate, 'Sea gate'], ['drone', KIND_COL.drone, 'Drone water'], ['fallout', KIND_COL.fallout, 'Hot Coast (no rescue)'], ['no_fuel', KIND_COL.no_fuel, 'No-fuel water']],
       wrecks: [['graveyard', KIND_COL.graveyard, 'Ship graveyard'], ['city', KIND_COL.city, 'Drowned city'], ['salvage', KIND_COL.salvage, 'Salvage field']],
-      fishing: [['fishing', KIND_COL.fishing, 'Fishing grounds']], seas: [] };
-    var marks = filter === 'all' ? [].concat(all.ports, all.pirates, all.danger, all.wrecks, all.fishing, all.rigs) : all[filter] || [];
+      fishing: [['fishing', KIND_COL.fishing, 'Fishing grounds']], storage: [['storage', KIND_COL.storage, 'Storage rig']], seas: [] };
+    var marks = filter === 'all' ? [].concat(all.ports, all.pirates, all.danger, all.wrecks, all.fishing, all.rigs, all.storage) : all[filter] || [];
     marks.forEach(function (m) { var li = document.createElement('li'); li.appendChild(glyphCanvas(m[0], m[1])); li.appendChild(document.createTextNode(m[2])); ul.appendChild(li); });
     requestDraw();
   }

@@ -1,0 +1,38 @@
+# Storage rigs wiki generation — LITE-250
+
+The two patches record the changes made to the World Atlas `build/make_site_wiki.py`
+and `build/export_site_world.py`. They are already applied in the source vault. They
+use zero context so private source paths are not copied into this public repository.
+To recover them against the prior generator version, use `git apply --unidiff-zero`
+from the World Atlas directory. Do not apply twice.
+
+The generators read the storage catalog from Full commit
+`1dac520c59f51a1d72b6065419abaaf64de9509d`, without modifying that repository.
+Catalog SHA-256: `02caad126b3f7a4f07ea74d5d27f56b48f49e203dd4ed16b802fff8d9453a0d0`.
+
+Prepare `lite_rig_plan.json` from Lite commit `a1c8312`, then run the atlas exporter
+with `LITE_PLAN_JSON` pointing to that file, `--site` pointing to this checkout,
+and `--no-land --storage-only`. Run `make_site_wiki.py --site` next, followed by
+the same command with `--check`. Do not run `tools/build_wiki.py` for this change.
+
+`--storage-only` retains every existing chart field and replaces only storage
+places. A full export also changed an unrelated Leviathan mount description;
+that change is excluded. The final field comparison adds exactly six storage
+places and leaves all 663 oil rigs and all other chart values unchanged.
+
+Pictures are resized game stills from the Storage rigs 2026-11 collection:
+
+| Source | Web picture |
+| --- | --- |
+| 508_tanner_bank_bought_day.png | storage-tanner-bank.jpg |
+| 509_halfway_hall_crane.png | storage-halfway-hall.jpg |
+| 510_tanner_bank_three_hulls_close.png | storage-three-berths.jpg |
+
+Each JPEG is 1600 × 779; together they total 376,170 bytes. No model or texture
+downloads are included. Existing drone pages and pictures are unchanged.
+
+Validation on 28 November 2026: 112 generated pages pass public-text and internal
+link checks, with zero stale pages; JavaScript syntax and whitespace checks pass.
+The tables scroll horizontally on narrow viewports without widening the page.
+Browser visual and interactive review remains pending because browser access is
+disabled in the work environment. The draft must remain unmerged for review.

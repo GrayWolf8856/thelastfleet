@@ -1,0 +1,70 @@
+--- a/build/make_site_wiki.py
++++ b/build/make_site_wiki.py
+@@ -174,0 +175 @@
++      <li><a href="storage-rigs.html"><b>Storage rigs</b><span>Six places to keep your cargo, fuel and spare hulls. Buy a deed and make a base.</span></a></li>
+@@ -408,0 +410 @@
++    <p>Need a place of your own? <a href="storage-rigs.html">Storage rigs</a> have berths and stores for a runner's fleet.</p>
+@@ -451 +453,2 @@
+-         '<p class="wiki-lead">Where a runner can dock, what each port makes and needs, and which ships its yard sells. Every port has pictures and more on the world map.</p>' + ports,
++         '<p class="wiki-lead">Where a runner can dock, what each port makes and needs, and which ships its yard sells. Every port has pictures and more on the world map.</p>'
++         '<p>Keeping your old hull? Buy a <a href="storage-rigs.html">storage rig</a> and have the yard tow it to an empty berth.</p>' + ports,
+@@ -469,0 +473,56 @@
++
++
++def build_storage_rigs():
++    data = X.storage_rigs()
++    n = lambda value: format(value, ",")
++    rows = []
++    for rig in data["rigs"]:
++        short = rig["name"].removesuffix(" storage rig")
++        danger = ("Raids: Longliners" if rig["id"] == "storage_halfway" else "Raids" if rig["raid"] else
++                  "Navy inspections" if rig["inspect"] else "Safe: no raids or inspections")
++        seller = "Midway's ring — the crews that run Midway" if rig["id"] == "storage_halfway" else rig["seller_name"]
++        rows.append('<tr id="%s"><th scope="row"><a href="../world/#place-%s">%s</a></th><td>%s</td><td>%s</td><td>%s CR</td><td>%s</td></tr>' % (
++            rig["id"].removeprefix("storage_"), rig["id"].replace("_", "-"), e(short), e(rig["sector"]), e(seller), n(rig["price"]), e(danger)))
++    ref = data["refits"]
++    refits = [
++        ("Second hall", ref["hall"]["price"], "Adds %s units of hall space, for %s units total." % (n(ref["hall"]["hall_units_add"]), n(data["hall_units"] + ref["hall"]["hall_units_add"]))),
++        ("Second cold store", ref["cold_store"]["price"], "Adds %s t of cold storage, for %s t total." % (n(ref["cold_store"]["cold_store_kg_add"] // 1000), n((data["cold_store_kg"] + ref["cold_store"]["cold_store_kg_add"]) // 1000))),
++        ("Boom and lights", ref["boom"]["price"], "Halves the chance of a raid. Grand Isle and Halfway only."),
++        ("Faster crane", ref["crane"]["price"], "Halves loading time.")]
++    assert ref["boom"]["raid_chance_mult"] == ref["crane"]["load_time_mult"] == 0.5
++    refrows = "".join('<tr><th scope="row">%s</th><td>%s CR</td><td>%s</td></tr>' % (e(name), n(price), e(effect)) for name, price, effect in refits)
++    body = """
++    <p class="wiki-lead">A berth for the next hull. A hall for the haul you are saving. A tank for the long crossing.
++    Six old storage platforms can become a runner's own base.</p>
++    <p class="ship-meta">In development · 28 November 2026</p>
++    <figure class="cap"><a href="img/storage-tanner-bank.jpg"><img src="img/storage-tanner-bank.jpg" alt="Tanner Bank storage rig in daylight, bought and marked Yours" width="1600" height="779"></a><figcaption>Tanner Bank, after buying the deed. A still from the game.</figcaption></figure>
++    <h2>The six deeds</h2>
++    <p>Before the war, these platforms held crude and kit beside the oilfields. They never pumped oil. They sit apart from the oil rigs,
++    off the shipping lanes and a sector away from a port. Buy the deed from whoever holds the water.</p>
++    <div class="storage-table" role="region" aria-label="Six storage rigs" tabindex="0"><table class="wt"><thead><tr><th>Rig</th><th>Sector</th><th>Waters / seller</th><th>Deed</th><th>Danger</th></tr></thead><tbody>%(rows)s</tbody></table></div>
++    <p>Halfway sits in pirate sea, in Midway's ring: a fuel cache on the crossing between ARI and Asia. Tanner Bank is the quiet berth to come home to.</p>
++    <h2>What your rig holds</h2>
++    <dl class="facts"><dt>Ship berths</dt><dd>%(berths)s, for any hull.</dd><dt>Hall</dt><dd>%(hall)s units for goods, salvage and contraband.</dd>
++    <dt>Cold store</dt><dd>%(cold)s t of fish. Fish kept here does not spoil.</dd><dt>Tank</dt><dd>%(tank)s units of fuel or crude.</dd></dl>
++    <p>Sail in and use the crane to move cargo between boat and store. Nothing sells from the hall: load it aboard and take it to a port that buys it.</p>
++    <figure class="cap"><a href="img/storage-halfway-hall.jpg"><img src="img/storage-halfway-hall.jpg" alt="Halfway hall with the crane loading goods and separate cold-store and tank capacities" loading="lazy" width="1600" height="779"></a><figcaption>The crane at work in Halfway's hall.</figcaption></figure>
++    <h2>More than one hull</h2>
++    <p>Keep a ship for each job. Your other hulls stay berthed at your rigs; sail there to change boats.
++    At a shipyard, you can pay to tow the old hull to an empty berth instead of trading it in.</p>
++    <p>The tow costs %(tow)s CR per sector, with a minimum of one sector, and arrives after %(days)s game day. Leave a berth free for it.</p>
++    <figure class="cap"><a href="img/storage-three-berths.jpg"><img src="img/storage-three-berths.jpg" alt="Three different hulls moored around Tanner Bank storage rig" loading="lazy" width="1600" height="779"></a><figcaption>Three hulls at Tanner Bank. Keep the boat that suits tomorrow's work.</figcaption></figure>
++    <h2>Keep watch</h2>
++    <p>Grand Isle and Halfway can be raided. A radio warning gives you time to sail back; drive the boats off before they reach the hall.
++    An unanswered raid can take a quarter of the hall's contents. Berthed ships are not taken.</p>
++    <p>At Brown Bank, Jask and Tonkin, the navy can inspect the hall when you dock. Contraband and war salvage can be seized and bring a fine.
++    Tanner Bank has neither raids nor inspections.</p>
++    <h2>Refits</h2>
++    <p>Pay once for each refit at a rig you own.</p>
++    <div class="storage-table" role="region" aria-label="Storage rig refits" tabindex="0"><table class="wt"><thead><tr><th>Refit</th><th>Price</th><th>What it does</th></tr></thead><tbody>%(refrows)s</tbody></table></div>
++    <p><a class="btn ghost" href="../world/#place-storage-halfway">Find Halfway on the chart</a></p>
++""" % {"rows": "".join(rows), "berths": data["berths"], "hall": n(data["hall_units"]), "cold": data["cold_store_kg"] // 1000,
++       "tank": n(data["tank_units"]), "tow": data["delivery"]["fee_per_sector"], "days": data["delivery"]["arrive_after_days"], "refrows": refrows}
++    assert data["raid"]["loss_share"] == 0.25
++    page("runners/wiki/storage-rigs.html", "Storage rigs", "Places", body,
++         "Six storage rigs in Runners: buy a deed, berth spare hulls, store the haul and defend your base. Sites, prices, capacities and refits.",
++         [("index.html", "Wiki"), (None, "Storage rigs")])
+@@ -522 +581 @@
+-    build_home(); build_factions(); build_bounties(); build_ships(); build_places()
++    build_home(); build_factions(); build_bounties(); build_ships(); build_places(); build_storage_rigs()

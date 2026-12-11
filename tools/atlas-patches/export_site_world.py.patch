@@ -1,0 +1,37 @@
+--- a/build/export_site_world.py
++++ b/build/export_site_world.py
+@@ -27,0 +28 @@
++import subprocess
+@@ -61,0 +63,7 @@
++
++
++def storage_rigs():
++    """Read the accepted storage catalog without changing its source checkout."""
++    raw = subprocess.check_output(["git", "-C", RUNNERS, "show",
++        "1dac520c59f51a1d72b6065419abaaf64de9509d:game/data/storage_rigs_v1.json"])
++    return json.loads(raw)
+@@ -542,0 +551 @@
++    ap.add_argument("--storage-only", action="store_true", help="update only the six storage places in the existing public chart")
+@@ -946,0 +956,10 @@
++    # Storage platforms are additional places; the oil-rig catalog stays intact.
++    KIND["storage"] = "Storage rig"
++    for rig in storage_rigs()["rigs"]:
++        x, y = centre(parse_code(rig["sector"]))
++        danger = ("Raids. Answer the radio warning and defend the hall." if rig["raid"] else
++                  "Navy inspections on docking. War salvage and contraband can be seized." if rig["inspect"] else
++                  "Safe water: no raids or inspections.")
++        add(rig["id"], "storage", rig["name"], 2, x + rig["local_m"][0], y + rig["local_m"][1],
++            sectors=[rig["sector"]], holder=rig["seller_name"], rule=danger,
++            what="An old storage platform you can buy: three ship berths, a cargo hall, a cold store and a fuel or crude tank.")
+@@ -966 +985 @@
+-    lite = load(LITE_PLAN_JSON)
++    lite = load(os.environ.get("LITE_PLAN_JSON", LITE_PLAN_JSON))
+@@ -1280,0 +1300,8 @@
++    if args.storage_only:
++        current = open(out_path, encoding="utf-8").read()
++        prior = json.loads(current[current.index("=") + 1:].rstrip().rstrip(";"))
++        storage = [p for p in pois if p["kind"] == "storage"]
++        assert len(storage) == 6 and len({p["id"] for p in storage}) == 6
++        prior["places"] = [p for p in prior["places"] if p["kind"] != "storage"] + storage
++        data = prior
++
