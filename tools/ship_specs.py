@@ -20,6 +20,12 @@ def game_json(repo, ref, name):
 def player_specs(repo, ref):
     storage = game_json(repo, ref, "ship_storage")
     hulls = game_json(repo, ref, "hull_pads")["hulls"]
+    # RUN-588 (Kyle, 10 Dec 2026): one shared ship price list, game/data/shared/ship_prices.json. Older game revisions
+    # still carry the price in ship_storage.json.
+    try:
+        prices = {r["id"]: r["price"] for r in game_json(repo, ref, "ship_prices")["ships"]}
+    except subprocess.CalledProcessError:
+        prices = {r["hull_id"]: r["price"] for r in storage["ships"]}
     result = {}
     for row in storage["ships"]:
         ship = hulls[row["hull_id"]]
@@ -29,7 +35,7 @@ def player_specs(repo, ref):
         mounts = Counter(pad["size"] for pad in ship["pads"])
         card = "S-00" if row["hull_id"] == "rust_bucket" else row["atlas_card"]
         result[card] = {
-            **row, "gear_slots": len(slots), "mounts": sum(mounts.values()),
+            **row, "price": prices[row["hull_id"]], "gear_slots": len(slots), "mounts": sum(mounts.values()),
             "mounts_detail": ", ".join(f"{mounts[k]} {v}" for k, v in MOUNT_NAMES.items() if mounts[k]),
             "pallets_per_container": storage["pallets_per_container"],
             "deck_revised": "/container-deck-v4/" in ship["full_model"] or card in ("S-00", "S-01"),
