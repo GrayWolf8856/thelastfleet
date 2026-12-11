@@ -44,7 +44,7 @@ GROUPS = [
      ['star_shells', 'decoy_launcher', 'strike_drones', 'explosive_drones', 'tether_drone']),
     ('2045-refits', '2045 refits', 'Shipyard work on the hull.',
      ['ram_bow']),
-    ('mg', 'Machine guns', 'Ship hulls are reinforced against the deadly sea, so machine guns are for drones, missiles and boarders.',
+    ('mg', 'Machine guns', 'Ship hulls are reinforced against the deadly sea, so machine guns are for drones, missiles and boarders. Direct hits can disable exposed weapons, harpoon mounts and engines.',
      ['single_mg', 'heavy_mg', 'twin_mg']),
     ('deck', 'Deck gun refits', 'Fast deck guns available as Weapons refits at a port.',
      ['deck_gun_mk2', 'deck_gun_mk3']),
