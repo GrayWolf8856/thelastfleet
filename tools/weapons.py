@@ -33,6 +33,15 @@ FITTED_PHOTOS = {
     'tether_drone': [('tether-drone', 'full', 'The tethered spotter on the Patrol Escort')],
 }
 
+# The round each launcher fires (RUN-609 weapon refresh, 11 Dec 2026): a second picture on its page.
+ROUND_PICTURES = {
+    'missile_box': ('missile', 'The missile it fires'), 'missile_launcher': ('missile', 'The missile it fires'),
+    'native_naval_missile': ('missile', 'The missile it fires'),
+    'torpedo_twin': ('torpedo', 'The torpedo it fires'), 'torpedo_quad': ('torpedo', 'The torpedo it fires'),
+    'torpedo_beam': ('torpedo', 'The torpedo it fires'), 'hull_tubes': ('torpedo', 'The torpedo it fires'),
+    'mine_rack': ('mine', 'The mine it drops'),
+}
+
 # Groups in the order the table shows them: key, title, blurb, ids. Every in-game weapon must be in one group
 # (the build stops if the game adds a weapon that is not placed here, so the wiki never misses one).
 GROUPS = [
@@ -47,7 +56,7 @@ GROUPS = [
     ('mg', 'Machine guns', 'Fast, light fire for small boats. The single MG is the gun every runner starts with.',
      ['single_mg', 'heavy_mg', 'twin_mg']),
     ('deck', 'Deck gun refits', 'The starter deck gun after its Weapons refits at a port.',
-     ['deck_gun_mk2', 'deck_gun_mk3']),
+     ['deck_cannon_mk1', 'deck_gun_mk2', 'deck_gun_mk3']),
     ('cannon', 'Cannons', 'Shells instead of bullets: slower, harder-hitting and longer-reaching.',
      ['cannon_20', 'rotary_20', 'cannon_30', 'cannon_40', 'cannon_57', 'cannon_76', 'twin_cannon']),
     ('main', 'Main guns', "Warship guns that fit only a warship's own main-gun barbettes.",
@@ -73,6 +82,7 @@ ROLE = {
     'single_mg': 'The gun every runner starts with (it is the Deck gun Mk 1). Rapid, light fire for tracking small boats; it heats up if you hold the trigger.',
     'heavy_mg': 'Heavier automatic fire with longer reach than the single MG. Less punch per hit than a light cannon.',
     'twin_mg': 'Two heavy MGs on one mount: two rounds every volley, and it heats up faster.',
+    'deck_cannon_mk1': 'The compact 40 mm deck cannon the Rust bucket comes with: one aimed shell at a time.',
     'deck_gun_mk2': 'The starter deck gun after its first Weapons refit: harder hits and more reach.',
     'deck_gun_mk3': 'The starter deck gun after its second Weapons refit: the hardest-hitting it gets.',
     'cannon_20': 'Slow, accurate single shells that hit hard. Make each shot count. Longer reach than any MG.',
@@ -305,6 +315,13 @@ def render_pages(site, page, chrome, game, ref, esc, slug, item_url=None):
                 esc(src), esc(src), esc(w['name'])))
         else:
             body.append('<div class="nocap"><p>Picture to come</p></div>')
+        if w['id'] in ROUND_PICTURES:
+            rname, rcap = ROUND_PICTURES[w['id']]
+            rsrc = 'runners/weapons/media/rounds/%s.jpg' % rname
+            if not (Path(site) / 'wiki' / rsrc).is_file():
+                raise SystemExit('Missing round picture: ' + rsrc)
+            body.append('<div class="gal caps wiki-gal"><figure><a href="../../%s"><img src="../../%s" alt="%s" loading="lazy"></a><figcaption>%s</figcaption></figure></div>' % (
+                esc(rsrc), esc(rsrc), esc(rcap), esc(rcap)))
         if w['id'] in FITTED_PHOTOS:
             figures = []
             for item, edition, caption in FITTED_PHOTOS[w['id']]:
