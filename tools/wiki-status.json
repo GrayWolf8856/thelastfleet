@@ -109,7 +109,7 @@
    "quote": "The boat every player starts in: a Scrapper that was due for the scrapyard. Booker gives the Runner a boat nobody wanted.",
    "look": "The Scrapper run down: bent rails, the wheelhouse roof rusted through, the windows boarded up, and rust streaks and patched plating from bow to stern.",
    "works": [
-    "Starter: every player begins in her, free. Every first ship of the other lines is traded up from her.",
+    "Starter: every player begins in her. He buys her for 100 CR, every credit he kept; both games start with 100 CR. Every first ship of the other lines is traded up from her.",
     "Refit: at ARI's yard she can be traded in and rebuilt as a clean Scrapper for 500 CR.",
     "Cargo: 1 × 20 ft container on marked deck spots and 3 pallets on deck. A crane at the berth lifts cargo on and off from above; nothing rolls on.",
     "Scrap: her deck crane swings its magnet out over the side, lifts scrap from the water and drops it in the open bin on deck. Holds 8 units.",
@@ -120,7 +120,7 @@
    ],
    "facts": {
     "Speed / hull": "45 m/s, 90 HP",
-    "Price": "Free (starter)",
+    "Price": "100 CR",
     "Containers on deck": "1 × 20 ft",
     "Pallet places": "3"
    },
