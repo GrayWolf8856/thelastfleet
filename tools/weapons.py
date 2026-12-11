@@ -44,12 +44,12 @@ GROUPS = [
      ['star_shells', 'decoy_launcher', 'strike_drones', 'explosive_drones', 'tether_drone']),
     ('2045-refits', '2045 refits', 'Shipyard work on the hull.',
      ['ram_bow']),
-    ('mg', 'Machine guns', 'Fast, light fire for small boats. The single MG is the gun every runner starts with.',
+    ('mg', 'Machine guns', 'Ship hulls are reinforced against the deadly sea, so machine guns are for drones, missiles and boarders.',
      ['single_mg', 'heavy_mg', 'twin_mg']),
-    ('deck', 'Deck gun refits', 'The starter deck gun after its Weapons refits at a port.',
+    ('deck', 'Deck gun refits', 'Fast deck guns available as Weapons refits at a port.',
      ['deck_gun_mk2', 'deck_gun_mk3']),
     ('cannon', 'Cannons', 'Shells instead of bullets: slower, harder-hitting and longer-reaching.',
-     ['cannon_20', 'rotary_20', 'cannon_30', 'cannon_40', 'cannon_57', 'cannon_76', 'twin_cannon']),
+     ['deck_cannon_mk1', 'cannon_20', 'rotary_20', 'cannon_30', 'cannon_40', 'cannon_57', 'cannon_76', 'twin_cannon']),
     ('main', 'Main guns', "Warship guns that fit only a warship's own main-gun barbettes.",
      ['destroyer_main_gun', 'cruiser_main_gun', 'main_gun']),
     ('pd', 'Point defence', 'Guns that shoot down incoming missiles.',
@@ -70,14 +70,15 @@ OLD_SAVES_ONLY = {'legacy_mg', 'legacy_cannon', 'legacy_heavy', 'legacy_missile'
 NAMES = {'native_naval_missile': 'Built-in missile battery'}
 # One plain line each on what the weapon is for. Numbers stay in the sheet below it, read from the game.
 ROLE = {
-    'single_mg': 'The gun every runner starts with (it is the Deck gun Mk 1). Rapid, light fire for tracking small boats; it heats up if you hold the trigger.',
+    'single_mg': 'Light close defence against drones, missiles and boarders. Sustained fire heats the mount.',
     'heavy_mg': 'Heavier automatic fire with longer reach than the single MG. Less punch per hit than a light cannon.',
     'twin_mg': 'Two heavy MGs on one mount: two rounds every volley, and it heats up faster.',
-    'deck_gun_mk2': 'The starter deck gun after its first Weapons refit: harder hits and more reach.',
-    'deck_gun_mk3': 'The starter deck gun after its second Weapons refit: the hardest-hitting it gets.',
-    'cannon_20': 'Slow, accurate single shells that hit hard. Make each shot count. Longer reach than any MG.',
+    'deck_gun_mk2': 'A fast deck gun for close defence. It reaches farther than the single MG.',
+    'deck_gun_mk3': 'A heavier close-defence refit for the deck gun.',
+    'cannon_20': 'A fast 20 mm gun for close defence.',
     'rotary_20': 'A spinning-barrel 20 mm gun: a stream of light shells.',
     'cannon_30': 'The escort autocannon: steady, heavy shells out past the reach of the MGs.',
+    'deck_cannon_mk1': 'A compact 40 mm cannon issued with the Rust bucket at the start of a voyage.',
     'cannon_40': 'A single 40 mm naval gun: a slow, heavy shell.',
     'cannon_57': 'A 57 mm naval gun: hard hits out to long range.',
     'cannon_76': 'The 76 mm naval gun: the biggest gun a large mount takes.',
@@ -238,6 +239,8 @@ def sheet(w):
     ammo = w.get('ammo') or {}
     released = w['id'] in GEAR_2045
     rows = released_sheet(w) if released else stock_sheet(w, s)
+    if s.get('hull_damage_multiplier') is not None:
+        rows.append(('Reinforced hull', '%s damage per hit' % _num(float(s['damage']) * float(s['hull_damage_multiplier']))))
     if ammo.get('capacity'):
         units = ('drones' if s.get('drone_kind') else
                  'shells' if w['id'] == 'star_shells' else
@@ -278,7 +281,7 @@ def render_pages(site, page, chrome, game, ref, esc, slug, item_url=None):
                 raise SystemExit('Missing weapon render: ' + render)
             return render, None
         hit = sorted(p for p in pics if p.endswith('-%s-1.jpg' % slug(w['name'])) and p.startswith('e-'))
-        model_slug = 'main-gun' if w['id'] == 'native_naval_triple' else media_slug(w)
+        model_slug = {'native_naval_triple': 'main-gun', 'deck_cannon_mk1': 'cannon-40'}.get(w['id'], media_slug(w))
         render = 'runners/weapons/media/' + model_slug + '/picture-grey.jpg'
         if (Path(site) / 'wiki' / render).is_file():
             return render, hit[0][:-6] if hit else None
@@ -322,7 +325,8 @@ def render_pages(site, page, chrome, game, ref, esc, slug, item_url=None):
         if w['fits'] and w['group'] == 'torpedo': where.append(('Fits', ', '.join(w['fits'])))
         if details.get('source'):
             where.append(('Other sources', details['source']))
-        if w['group'] == 'deck': where.append(('How to get it', 'A Weapons refit for the starter deck gun, at a port'))
+        if w['group'] == 'deck': where.append(('How to get it', 'A Weapons refit at a port'))
+        if w['id'] == 'deck_cannon_mk1': where.append(('How to get it', 'Issued with the Rust bucket on a new voyage'))
         if not where: where.append(('How to get it', 'Not sold at any port yet'))
         body.append('<h2>Where to get it</h2>' + dl(where))
         if eq: body.append('<p class="lore-link"><a class="btn ghost" href="../equipment/%s.html">The model: its size and how it moves</a></p>' % esc(eq))
@@ -344,7 +348,8 @@ def render_pages(site, page, chrome, game, ref, esc, slug, item_url=None):
         for w in g:
             src, _ = picture(w)
             st = dict(sheet(w))
-            sub = ' · '.join(x for x in [mount(w), st.get('Damage'), st.get('Targets'), st.get('Range'), st.get('Price')] if x)
+            damage = st.get('Reinforced hull', st.get('Damage'))
+            sub = ' · '.join(x for x in [mount(w), damage, st.get('Targets'), st.get('Range'), st.get('Price')] if x)
             img = '<img src="../../%s" alt="" width="120" height="75" loading="lazy">' % esc(src) if src else '<span class="noimg"></span>'
             cards.append('<li><a class="wcard st-card" href="%s">%s<span class="wt"><b>%s</b><small>%s</small></span></a></li>' % (esc(slug_for(w, slug)), img, esc(w['name']), esc(sub)))
         body.append('<section class="cls" id="%s"><h2>%s</h2><p>%s</p><ul class="wiki-cards">%s</ul></section>' % (gk, esc(gt), esc(gb), ''.join(cards)))
