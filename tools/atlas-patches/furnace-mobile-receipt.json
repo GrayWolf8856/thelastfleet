@@ -1,0 +1,9 @@
+{
+  "at": "2026-11-29T15:19:54.793984-06:00",
+  "source_full_merge": "09819bd449512ed54bf03c4f5b89640bd1a10315",
+  "source_lite_merge": "18be3cd62ff6d1d4723631cce946c73b6051fc2e",
+  "generator_before": "66e21d14cc026025f4c9e34fee19effabe2fc00905bc5016886474113a5d11c3",
+  "generator_after": "9f14a199f028ce810cd1856fd10bd88abf12823bae1d990e9bfc70ba954cc023",
+  "patch": "make_site_wiki.furnace-mobile.patch",
+  "scope": "Public implementation status only; private Dex story/proposal text unchanged. ExistingPR30; no publication."
+}

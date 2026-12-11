@@ -1,0 +1,130 @@
+--- a/make_site_wiki.py
++++ b/make_site_wiki.py
+@@ -174,5 +174,5 @@
+       <li><a href="lantern-rigs.html"><b>Lantern rigs</b><span>Old oil rigs where people live, by day and at night.</span></a></li>
+       <li><a href="storage-rigs.html"><b>Storage rigs</b><span>Six places to keep your cargo, fuel and spare hulls. Buy a deed and make a base.</span></a></li>
+-      <li><a href="rig-works.html"><b>Rig works</b><span>Planned: machines, weekly prices, bulk orders, repairs and drones of your own at your storage rigs.</span></a></li>
++      <li><a href="rig-works.html"><b>Rig works</b><span>Working Furnaces in Full, weekly market prices, and the planned fish plant, repairs and drones.</span></a></li>
+       <li><a href="seas.html"><b>The seas</b><span>Thirteen named seas, each with its own kind of danger.</span></a></li>
+       <li><a href="ports.html"><b>Ports</b><span>Where you can dock, and which ships each yard sells.</span></a></li>
+@@ -487,5 +487,6 @@
+     ref = data["refits"]
+     refits = [
+-        ("Second hall", ref["hall"]["price"], "Adds %s units of hall space, for %s units total." % (n(ref["hall"]["hall_units_add"]), n(data["hall_units"] + ref["hall"]["hall_units_add"]))),
++        ("Hall refit", ref["hall"]["price"], "Increases cargo capacity from 20 to 50 containers."),
++        ("Freight depot", ref["freight_depot"]["price"], "Increases cargo capacity from 50 to 100 containers. Requires the Hall refit."),
+         ("Second cold store", ref["cold_store"]["price"], "Adds %s t of cold storage, for %s t total." % (n(ref["cold_store"]["cold_store_kg_add"] // 1000), n((data["cold_store_kg"] + ref["cold_store"]["cold_store_kg_add"]) // 1000))),
+         ("Boom and lights", ref["boom"]["price"], "Halves the chance of a raid. Grand Isle and Halfway only."),
+@@ -496,6 +497,8 @@
+     <p class="wiki-lead">A berth for the next hull. A hall for the haul you are saving. A tank for the long crossing.
+     Six old storage platforms can become a runner's own base.</p>
+-    <p class="ship-meta">In development · 28 November 2026</p>
+-    <figure class="cap"><a href="img/storage-tanner-bank.jpg"><img src="img/storage-tanner-bank.jpg" alt="Tanner Bank storage rig in daylight, bought and marked Yours" width="1600" height="779"></a><figcaption>Tanner Bank, after buying the deed. A still from the game.</figcaption></figure>
++    <p class="ship-meta">Implemented · 29 November 2026</p>
++    <p>The smaller working platform and the 20 / 50 / 100-container tiers are implemented in Full. The same update is being adapted for the mobile edition.</p>
++    <figure class="cap"><a href="img/storage-compact-full.jpg"><img src="img/storage-compact-full.jpg" alt="Smaller irregular working platform with separate Furnace workshop, crane and cargo bays" width="1600" height="900"></a><figcaption>The compact storage platform in Runners Full, with its Furnace fitted. A still from the game.</figcaption></figure>
++    <figure class="cap"><a href="img/storage-tanner-bank.jpg"><img src="img/storage-tanner-bank.jpg" alt="Tanner Bank storage rig in daylight, bought and marked Yours" width="1600" height="779"></a><figcaption>Tanner Bank in an earlier build, after buying the deed. A still from the game.</figcaption></figure>
+     <h2>The six deeds</h2>
+     <p>Before the war, these platforms held crude and kit beside the oilfields. They never pumped oil. They sit apart from the oil rigs,
+@@ -504,8 +507,8 @@
+     <p>Halfway sits in pirate sea, in Midway's ring: a fuel cache on the crossing between ARI and Asia. Tanner Bank is the quiet berth to come home to.</p>
+     <h2>What your rig holds</h2>
+-    <dl class="facts"><dt>Ship berths</dt><dd>%(berths)s, for any hull.</dd><dt>Hall</dt><dd>%(hall)s units for goods, salvage and contraband.</dd>
++    <dl class="facts"><dt>Ship berths</dt><dd>%(berths)s, for any hull.</dd><dt>Hall</dt><dd>%(hall)s containers for cargo, rising to 50 and then 100 with refits. Eight finished pallets fill one container.</dd>
+     <dt>Cold store</dt><dd>%(cold)s t of fish. Fish kept here does not spoil.</dd><dt>Tank</dt><dd>%(tank)s units of fuel or crude.</dd></dl>
+     <p>Sail in and use the crane to move cargo between boat and store. Nothing sells from the hall: load it aboard and take it to a port that buys it.</p>
+-    <figure class="cap"><a href="img/storage-halfway-hall.jpg"><img src="img/storage-halfway-hall.jpg" alt="Halfway hall with the crane loading goods and separate cold-store and tank capacities" loading="lazy" width="1600" height="779"></a><figcaption>The crane at work in Halfway's hall.</figcaption></figure>
++    <figure class="cap"><a href="img/storage-halfway-hall.jpg"><img src="img/storage-halfway-hall.jpg" alt="Halfway hall with the crane loading goods and separate cold-store and tank capacities" loading="lazy" width="1600" height="779"></a><figcaption>The crane at work in Halfway's hall in an earlier build.</figcaption></figure>
+     <h2>More than one hull</h2>
+     <p>Keep a ship for each job. Your other hulls stay berthed at your rigs; sail there to change boats.
+@@ -522,8 +525,7 @@
+     <div class="storage-table" role="region" aria-label="Storage rig refits" tabindex="0"><table class="wt"><thead><tr><th>Refit</th><th>Price</th><th>What it does</th></tr></thead><tbody>%(refrows)s</tbody></table></div>
+     <h2>Rig works</h2>
+-    <p>Planned: machines that turn your rig into a business. A furnace for ship steel, a fish plant, a repair berth, weekly prices to trade on,
+-    and drones of your own. <a href="rig-works.html">Read about rig works</a>.</p>
++    <p>The Furnace is implemented in Full: scrap and oil become steel pallets, then containers you can load and sell. Weekly prices are implemented in both games. A fish plant, repair berth and player drones are still planned. <a href="rig-works.html">Read about rig works</a>.</p>
+     <p><a class="btn ghost" href="../world/#place-storage-halfway">Find Halfway on the chart</a></p>
+-""" % {"rows": "".join(rows), "berths": data["berths"], "hall": n(data["hall_units"]), "cold": data["cold_store_kg"] // 1000,
++""" % {"rows": "".join(rows), "berths": data["berths"], "hall": n(data["hall_units"] // 8), "cold": data["cold_store_kg"] // 1000,
+        "tank": n(data["tank_units"]), "tow": data["delivery"]["fee_per_sector"], "days": data["delivery"]["arrive_after_days"], "refrows": refrows}
+     assert data["raid"]["loss_share"] == 0.25
+@@ -535,14 +537,14 @@
+ def build_rig_works():
+     """Rig works (28 Nov 2026): machines, trading, repairs and drones at a storage rig. Planned; the World Build's "Rig works"
+-    section is the source. Weekly markets implemented 29 Nov; other refits planned. Public text only."""
++    section is the source. Full Furnace and weekly markets implemented 29 Nov; other machines planned. Public text only."""
+     drone_img = "../../wiki/runners/img/drones/"
+     drone_page = "../../wiki/runners/drones/"
+     machines = [
+-        ("Furnace", "10,000", "Melts drift scrap and hull steel from the hall into ship steel."),
+-        ("Fish plant", "12,000", "Turns fish from the rig's existing cold store into boxed or tinned fish."),
+-        ("Repair berth", "8,000", "Repairs the ships berthed at the rig with your own ship steel."),
+-        ("Market board", "4,000", "Shows this week's prices at the ports near the rig, and word of next week."),
+-        ("Drone core lab", "20,000", "Wipes a salvaged drone core and builds a drone of your own around it."),
+-        ("Armoury (Full only)", "6,000", "Holds ammunition bought in bulk and rearms your ships at the rig."),
++        ("Furnace — Full implemented", "10,000", "Melts drift scrap and hull steel from the hall into ship steel. Mobile adaptation in progress."),
++        ("Fish plant — planned", "12,000", "Turns fish from the rig's existing cold store into boxed or tinned fish."),
++        ("Repair berth — planned", "8,000", "Repairs the ships berthed at the rig with your own ship steel."),
++        ("Market board — planned", "4,000", "Shows this week's prices at the ports near the rig, and word of next week."),
++        ("Drone core lab — planned", "20,000", "Wipes a salvaged drone core and builds a drone of your own around it."),
++        ("Armoury (Full only) — planned", "6,000", "Holds ammunition bought in bulk and rearms your ships at the rig."),
+     ]
+     mrows = "".join('<tr><th scope="row">%s</th><td>%s CR</td><td>%s</td></tr>' % (e(n), p_, e(d)) for n, p_, d in machines)
+@@ -551,16 +553,19 @@
+     steel from scrap, tins from fish, repairs for the hulls you left in the berths, and drones of your own.</p>
+     <p class="ship-meta">Partly implemented · 29 November 2026</p>
+-    <p>Storage rigs and weekly market prices are implemented. Machine refits, oil deliveries, the market board, bulk orders, repairs, rig supply routes and player drones remain planned. The numbers are starting values and may change in testing.</p>
+-    <h2>Planned: how the works run</h2>
++    <p>Storage rigs and weekly market prices are implemented in both games. Full also has the Furnace, pallet packing, container loading and the smaller working platform. The mobile edition is receiving those additions. The fish plant, oil deliveries, market board, bulk orders, repairs, rig supply routes and player drones remain planned. Rates and prices are starting values for testing.</p>
++    <h2>How the Furnace works</h2>
+     <dl class="facts"><dt>Refits</dt><dd>Each machine is a refit you buy once at a rig you own. Every one of the six rigs can take every machine.</dd>
+-    <dt>While you are away</dt><dd>A machine keeps working until its inputs or its oil run out, then the rig calls you on the radio.</dd>
+-    <dt>Oil</dt><dd>The machines burn oil from the rig's tank, crude first, then fuel.</dd>
++    <dt>While you are away</dt><dd>The Furnace keeps working while you sail until its scrap or oil runs out, or its pallet staging area is full. The rig calls you when it stops.</dd>
++    <dt>Oil</dt><dd>The Furnace burns oil from the rig's tank, crude first, then fuel. The planned Fish plant also consumes oil.</dd>
+     <dt>Selling</dt><dd>Nothing sells from the hall. Load what you made and take it to a port that wants it.</dd></dl>
+     <div class="storage-table" role="region" aria-label="Rig works machines" tabindex="0"><table class="wt"><thead><tr><th>Machine</th><th>Refit</th><th>What it does</th></tr></thead><tbody>%(mrows)s</tbody></table></div>
+-    <h2 id="furnace">The furnace: ship steel</h2>
+-    <p>Four loads of drift scrap, or three of hull steel, melt down into one load of ship steel, worth about one and a half times the scrap
+-    in a quarter of the space. The furnace makes one load an hour and burns a little oil for each.
+-    Sanya makes its own steel and pays least for it. ARI, Breakwater and Iran need it and pay most.</p>
+-    <h2 id="fish-plant">The fish plant: boxed and tinned fish</h2>
++    <h2 id="furnace">Implemented in Full: the Furnace</h2>
++    <p>Four units of drift scrap, or three of hull steel, plus five oil make one pallet of ship steel per game hour.
++    Finished pallets wait outside the workshop. The eighth pallet packs a container automatically and moves to the cargo area.
++    Your rig starts with room for 20 containers; refits raise that to 50 and then 100. Cold storage and oil have separate limits.</p>
++    <p>A full cargo area leaves the pallets outside. Once the eight-pallet staging area is full, the Furnace stops without burning more inputs.
++    Load complete containers onto a ship and sail to a buyer. Prices depend on the port, stock and the current market week.</p>
++    <p>Sanya starts with steel for sale. ARI, Breakwater and Iran have higher base demand prices; the actual counter shows what you will receive.</p>
++    <h2 id="fish-plant">Planned: the fish plant: boxed and tinned fish</h2>
+     <div class="storage-table" role="region" aria-label="Fish plant products" tabindex="0"><table class="wt"><thead><tr><th>Product</th><th>Worth</th><th>Keeps</th><th>Who pays most</th></tr></thead><tbody>
+     <tr><th scope="row">Boxed fish</th><td>1.3 × the fish</td><td>Three days out of a cold store, then half price</td><td>Breakwater and the near ports</td></tr>
+@@ -569,6 +574,5 @@
+     The better the fish, the better the tin.</p>
+     <h2 id="oil">Oil for the machines</h2>
+-    <p>Bring it in yourself from an oil rig, or order it at your rig: the nearest oil rig that sells it sends a barge the next day,
+-    at its own price plus 150 CR for each sector. Once you own a tanker, fill her at the oil rigs and pump straight into the rig's tank.</p>
++    <p>You can carry oil aboard and transfer it into the rig's tank. Planned delivery orders will send a barge from the nearest oil rig that sells it, arriving the next day at its counter price plus 150 CR per sector. Tankers will supply larger loads.</p>
+     <h2 id="armoury">The armoury: buy ammunition in bulk (Full only)</h2>
+     <p>The planned armoury is for Runners Full, where ships consume ammunition.</p>
+@@ -585,16 +589,16 @@
+     <tr><th scope="row">A big catch landed</th><td>Fish goes down at a fishing port.</td></tr></tbody></table></div>
+     <p>Still planned: cargo boats will share next week's news a few days early, and a market board fitted to your rig will show nearby prices and rumours. Those refits and early tips are not implemented yet.</p>
+-    <h2 id="tenders">Bulk orders</h2>
++    <h2 id="tenders">Planned: bulk orders</h2>
+     <p>Navies and ports post bulk orders: so many loads of one good, at one port, by a set day, at a good price.
+     Fill one from your hall in as many trips as it takes and you are paid for each delivery. Miss the day and the buyer remembers.</p>
+-    <h2 id="repair-berth">The repair berth</h2>
++    <h2 id="repair-berth">Planned: the repair berth</h2>
+     <p>Repair drones crawl over the hulls in your berths and weld them back together with ship steel from the hall.
+     Slower than a shipyard, and much cheaper, because the steel is yours.</p>
+     <figure class="cap"><a href="%(di)sd-13-repair-drone-1.jpg"><img src="%(di)sd-13-repair-drone-1.jpg" alt="A small repair drone" loading="lazy"></a><figcaption>A repair drone. <a href="%(dp)sd-13-repair-drone.html">More pictures</a>.</figcaption></figure>
+-    <h2 id="network">Your rigs together</h2>
++    <h2 id="network">Planned: your rigs together</h2>
+     <p>Own more than one rig and they feed each other: steel made at one fixes ships at another, and oil hauled to one runs another's fish plant.
+     From any rig you own you can see what every other one holds and what its machines are short of. Later, drone haulers run a set route
+     between two of your rigs on their own.</p>
+-    <h2 id="drones">Drones of your own</h2>
++    <h2 id="drones">Planned: drones of your own</h2>
+     <p>Drone cores are recovered from the fleet wreckage in Dex's Wake, at its established locations. Ordinary stray drones are not a core source.
+     Recovering these cores and using them at your rig is part of the planned expansion.</p>

@@ -1,0 +1,10 @@
+{
+  "source": "private World Atlas public wiki generator",
+  "before_sha256": "b971b8bda2ffc89f520a80068c978aaaf7846b14655b3c9421c231e4d64e9a93",
+  "after_sha256": "0d297a4545de8cf2c1305a2e48219d323663a938ee50928bd529ed537b25fa1d",
+  "full_pr": 148,
+  "full_merge": "f96a2adf65024c2393abb83fb7e5969e3b93279b",
+  "website_pr28": "OPEN DRAFT c546e2c2",
+  "website_pr30": "OPEN b47867cb; update existing",
+  "private_story_changed": false
+}

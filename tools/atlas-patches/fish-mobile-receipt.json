@@ -1,0 +1,8 @@
+{
+  "story": "LITE-255",
+  "merge": "537e66b7d57303024913d088c94f3b98a6846d68",
+  "tested": "08ef8a8cd03d3f47e7dee1e3c3429044c46103cb",
+  "generator_before": "1bbc925225d37bd5c00018de81aae3785671129a3f5ecc0616b2450c3de6f427",
+  "generator_after": "b971b8bda2ffc89f520a80068c978aaaf7846b14655b3c9421c231e4d64e9a93",
+  "scope": "Public implementation status only; private generator/story not exported; PR30 only; no publication"
+}

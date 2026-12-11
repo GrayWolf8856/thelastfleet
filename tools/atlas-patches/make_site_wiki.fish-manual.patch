@@ -1,0 +1,30 @@
+--- a/build/make_site_wiki.py
++++ b/build/make_site_wiki.py
+@@ -176 +176 @@
+-      <li><a href="rig-works.html"><b>Rig works</b><span>Working Furnaces, weekly market prices, and the planned fish plant, repairs and drones.</span></a></li>
++      <li><a href="rig-works.html"><b>Rig works</b><span>Working Furnaces, the Full fish plant, manual container trading and planned repairs and drones.</span></a></li>
+@@ -527 +527 @@
+-    <p>The Furnace is implemented in both games: scrap and oil become steel pallets, then containers you can load and sell. Mobile device testing and distribution are still pending. Weekly prices are implemented in both games. A fish plant, repair berth and player drones are still planned. <a href="rig-works.html">Read about rig works</a>.</p>
++    <p>The Furnace is implemented in both games: scrap and oil become steel pallets, then containers you can load and sell. Mobile device testing and distribution are still pending. Weekly prices are implemented in both games. The Fish plant is also implemented in Full; its mobile copy is next. Repairs and player drones remain planned. <a href="rig-works.html">Read about rig works</a>.</p>
+@@ -544 +544 @@
+-        ("Fish plant — planned", "12,000", "Turns fish from the rig's existing cold store into boxed or tinned fish."),
++        ("Fish plant — Full implemented", "12,000", "Turns fish from the rig's existing cold store into boxed or tinned fish."),
+@@ -555 +555 @@
+-    <p>Storage rigs, weekly market prices, the Furnace, pallet packing, container loading and the smaller working platform are implemented in both games. Mobile device testing and distribution are still pending. Oil delivery orders and tanker supply are also implemented in both games. The fish plant, market board, bulk orders, repairs, rig supply routes and player drones remain planned. Rates and prices are starting values for testing.</p>
++    <p>Storage rigs, weekly market prices, the Furnace, pallet packing, container loading and the smaller working platform are implemented in both games. Mobile device testing and distribution are still pending. Oil delivery orders and tanker supply are also implemented in both games. The Fish plant is implemented in Full, with its mobile copy next. Market boards, bulk orders, repairs, rig planning and player drones remain planned. Cargo collection, hauling and selling are manual; automatic cargo routes are deferred. Rates and prices are starting values for testing.</p>
+@@ -559,2 +559,2 @@
+-    <dt>Oil</dt><dd>The Furnace burns oil from the rig's tank, crude first, then fuel. The planned Fish plant also consumes oil.</dd>
+-    <dt>Selling</dt><dd>Nothing sells from the hall. Load what you made and take it to a port that wants it.</dd></dl>
++    <dt>Oil</dt><dd>The Furnace burns oil from the rig's tank, crude first, then fuel. The Full Fish plant also consumes oil.</dd>
++    <dt>Selling</dt><dd>Collect finished containers yourself, load them aboard and sail to a port or another oil rig to sell at its counter. Goods stay in your rig until you pick them up.</dd></dl>
+@@ -569 +569 @@
+-    <h2 id="fish-plant">Planned: the fish plant: boxed and tinned fish</h2>
++    <h2 id="fish-plant">Implemented in Full: the Fish plant</h2>
+@@ -574,0 +575,3 @@
++    <p>The plant makes two pallets per game hour. Each takes one tonne of raw fish and three oil; tins also use one drift scrap per four pallets. Eight pallets wait outside the workshop, then pack into one container in the cargo area. Load it onto your ship and sell it yourself at a port or oil rig.</p>
++    <p>Boxed containers use spare space in the rig's cold store as well as a cargo place. Raw catch and chilled boxes share the cold limit. Outside refrigeration, their warm time accumulates; moving or selling a container does not make it fresh again. Old boxed fish is labelled in the hold.</p>
++    <figure class="cap"><a href="img/fish-plant-full.jpg"><img src="img/fish-plant-full.jpg" alt="Working Fish plant on the compact Full platform with finished pallets outside" width="1600" height="900" loading="lazy"></a><figcaption>The Fish plant and its outside pallet area in Runners Full. A still from the game.</figcaption></figure>
+@@ -601,2 +604 @@
+-    From any rig you own you can see what every other one holds and what its machines are short of. Later, drone haulers run a set route
+-    between two of your rigs on their own.</p>
++    The planned network view shows what every other rig holds and what its machines are short of. You carry supplies and finished containers yourself. Automatic cargo routes are deferred.</p>
