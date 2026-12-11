@@ -17,16 +17,14 @@ FITTINGS = 'game/data/shared/fittings.json'
 HULL_PADS = 'game/data/shared/hull_pads.json'
 GEAR_2045 = json.loads(Path(__file__).with_name('weapons-2045.json').read_text())
 
+# (RUN-609, 11 Dec 2026) the twin cannon's and the triple turret's on-deck photos showed the old models; dropped until
+# they are photographed again on the refreshed models.
 FITTED_PHOTOS = {
     'emp_cannon': [('emp-cannon', 'full', 'The EMP cannon on the Patrol Escort in Runners')],
     'microwave_gun': [('microwave-gun', 'full', 'The microwave gun on the Blockade Runner in Runners')],
     'railgun': [('railgun', 'full', 'The railgun on the Corvette in Runners')],
     'tank_turret': [('tank-turret', 'full', 'The salvaged tank turret on the Patrol Escort in Runners'),
                     ('tank-turret', 'lite', 'The salvaged tank turret on the Patrol Escort in Runners Lite')],
-    'twin_cannon': [('twin-cannon', 'full', 'The heavy twin cannon on the Destroyer in Runners'),
-                     ('twin-cannon', 'lite', 'The heavy twin cannon on the Destroyer in Runners Lite')],
-    'native_naval_triple': [('main-gun', 'full', 'The triple turret on the Battleship in Runners')],
-    'main_gun': [('main-gun', 'lite', 'The triple turret on the Battleship in Runners Lite')],
     'strike_drones': [('strike-drones', 'full', 'The strike drone crate on a marked equipment spot'),
                       ('strike-drones', 'empty', 'The same spot with the crate stowed')],
     'explosive_drones': [('explosive-drones', 'full', 'The explosive drone crate on the Patrol Escort')],
@@ -41,6 +39,10 @@ ROUND_PICTURES = {
     'torpedo_beam': ('torpedo', 'The torpedo it fires'), 'hull_tubes': ('torpedo', 'The torpedo it fires'),
     'mine_rack': ('mine', 'The mine it drops'),
 }
+
+# A caption in place of "The current model" where the picture is not of the gun on its own.
+CAPTIONS = {'native_naval_aa': 'Built into the Battleship: her light guns are part of the hull',
+            'native_naval_secondary': 'Built into the Battleship: her secondary turrets are part of the hull'}
 
 # Groups in the order the table shows them: key, title, blurb, ids. Every in-game weapon must be in one group
 # (the build stops if the game adds a weapon that is not placed here, so the wiki never misses one).
@@ -105,10 +107,10 @@ ROLE = {
     'torpedo_beam': "A destroyer's torpedoes: a twin mount on each side, between the funnel and the after deckhouse.",
     'hull_tubes': "The Frigate's own fixed tubes, one on each side.",
     'mine_rack': 'Drops contact mines off the stern. A mine arms a moment after it lands; a hull that touches it takes the full blast, and boats close by take half. Mines sink after a while.',
-    'native_naval_gun': 'A twin-barrel naval gun that comes built into the ship.',
-    'native_naval_gun_mk1': 'The built-in twin-barrel naval gun, Mk 1.',
-    'native_naval_gun_mk2': 'The built-in twin-barrel naval gun, Mk 2: harder hits and more reach.',
-    'native_naval_gun_mk3': 'The built-in twin-barrel naval gun, Mk 3: the hardest-hitting of the three.',
+    'native_naval_gun': 'A naval gun that comes built into the ship.',
+    'native_naval_gun_mk1': 'The built-in naval gun, Mk 1.',
+    'native_naval_gun_mk2': 'The built-in naval gun, Mk 2: harder hits and more reach.',
+    'native_naval_gun_mk3': 'The built-in naval gun, Mk 3: the hardest-hitting of the three.',
     'native_naval_aa': 'A light, fast-firing anti-aircraft gun built into the ship.',
     'native_naval_cannon': 'A heavy cannon built into the ship: hard hits at short range.',
     'native_naval_secondary': "A big warship's built-in secondary turret: long reach, slow fire.",
@@ -311,8 +313,8 @@ def render_pages(site, page, chrome, game, ref, esc, slug, item_url=None):
             body.append(f'<figure class="weapon-picture"><a href="../../{render}">'
                         f'<img src="../../{render}" alt="{alt}" width="1400" height="1050"></a></figure>')
         elif src:
-            body.append('<div class="gal caps wiki-gal"><figure><a href="../../%s"><img src="../../%s" alt="The %s" loading="lazy"></a><figcaption>The current model</figcaption></figure></div>' % (
-                esc(src), esc(src), esc(w['name'])))
+            body.append('<div class="gal caps wiki-gal"><figure><a href="../../%s"><img src="../../%s" alt="The %s" loading="lazy"></a><figcaption>%s</figcaption></figure></div>' % (
+                esc(src), esc(src), esc(w['name']), esc(CAPTIONS.get(w['id'], 'The current model'))))
         else:
             body.append('<div class="nocap"><p>Picture to come</p></div>')
         if w['id'] in ROUND_PICTURES:
