@@ -74,7 +74,7 @@ Apply `make_site_wiki.oil-mobile.patch` after the Full oil patch with `git apply
 
 ## Full Fish plant and manual cargo (29 November2026)
 
-Apply `make_site_wiki.fish-manual.patch` after the mobile oil patch. FullPR144 merged0929a4ee; both products, lot freshness/cold capacity and actual workshop implemented. Lite Fish255 remains next. Kyle confirmed manual pickup, hauling and counter sales at ports or other oil rigs; automatic cargo routes are deferred. The new picture is an actual Full native frame. No private story text, site publication or release.
+Apply `make_site_wiki.fish-manual.patch` after the mobile oil patch. FullPR144 merged0929a4ee; both products, lot freshness/cold capacity and actual workshop implemented. Lite Fish255 remains next. Confirmed: manual pickup, hauling and counter sales at ports or other oil rigs; automatic cargo routes are deferred. The new picture is an actual Full native frame. No private story text, site publication or release.
 
 ## Full bulk orders implemented (29 November 2026)
 
@@ -84,7 +84,7 @@ Apply `make_site_wiki.tenders-full.patch` after the mobile Market board patch. F
 
 ## Minimal in-world dock controls in progress (29 November 2026)
 
-Apply `make_site_wiki.minimal-dock-planned.patch` after the Lite tenders patch. Kyle replaced the large dock GUI with a full-screen overhead world and a single direct Crane mode. The public page marks it in development, not merged, and retains Full-first/mobile-copy ordering. Private dock/access/story details remain excluded. Existing PR28 remains open/draft and PR30 open; no publication. Generator SHA-256: `ee102d2560792bc0af478cfce590020a56269c86125fc60e70ddffde68fb8fe5`.
+Apply `make_site_wiki.minimal-dock-planned.patch` after the Lite tenders patch. The design replaced the large dock GUI with a full-screen overhead world and a single direct Crane mode. The public page marks it in development, not merged, and retains Full-first/mobile-copy ordering. Private dock/access/story details remain excluded. Existing PR28 remains open/draft and PR30 open; no publication. Generator SHA-256: `ee102d2560792bc0af478cfce590020a56269c86125fc60e70ddffde68fb8fe5`.
 
 
 ## Minimal manual dock implemented in both editions (30 November2026)
