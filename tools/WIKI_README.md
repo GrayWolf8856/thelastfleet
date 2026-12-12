@@ -91,7 +91,7 @@ drafts and other versions are skipped. To change a pick, change the `GOOD` and `
 
 ## Adding a game later
 
-The wiki home (`wiki/index.html`) already lists Artemis Protocol and Runners Lite as "coming later". Give a game its own
+Give a game its own
 folder (`wiki/artemis-protocol/`, `wiki/runners-lite/`) and its own sources in the generator. Never mix ships between games.
 
 
@@ -110,3 +110,14 @@ Each 2045 fitting uses its approved model render, `wiki/runners/weapons/media/<s
 Legacy weapon portraits with a gray studio background use `wiki/runners/weapons/media/<slug>/picture-grey.jpg` on the weapons index and page. The equipment gallery keeps its original pictures and model links.
 
 On-deck screenshots use `fitted-full.jpg` and `fitted-lite.jpg` in the same weapon media folders. Add their captions in `FITTED_PHOTOS` in `weapons.py` and rebuild the weapons pages.
+
+
+## Runners Lite weapon models
+
+`python3 tools/lite_weapons.py` builds just `wiki/runners-lite/weapons/index.html`. Both weapons and full wiki builds also include this page. Run `python3 tools/build_search.py` after changing any names or anchor IDs.
+
+`tools/lite-weapons.json` records the Lite revision, display names, shared models and the ship in each picture. Names follow Lite’s fitting catalog, including the shared wiki display name for the built-in battery. The group order comes from `weapons.GROUPS`. Check coverage against the Lite revision before adding a fitting.
+
+Use Lite’s `FittingPhotos.model` with its runtime IDs to group the actual showroom models. Save the model ID for a reused picture under `models`. For a different on-deck appearance, add a dedicated picture under the fitting’s own ID in `photos`, as for the Scrapper’s starter. The ram bow has separate Scrapper and Gunrunner views. Three drone entries have an additional picture of the aircraft.
+
+The gallery uses stills from the Lite mobile renderer with the camera close to the ship, and studio renders with the game’s showroom materials. Keep pictures under `wiki/runners-lite/weapons/media/`. Use the ID with hyphens plus `-deck.jpg` or `-studio.jpg` at 1440 × 900 and `-deck-small.jpg` or `-studio-small.jpg` at 512 × 320. Drone portraits use `-flight.jpg`. No model or texture files belong here.

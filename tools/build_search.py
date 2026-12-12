@@ -19,6 +19,9 @@ for page in sorted(root.rglob('*.html')):
     group = ' / '.join(x.replace('-', ' ').title() for x in section if not x.endswith('.html'))
     if url.startswith('runners/wiki/'): group = group.replace('Wiki','World guide')
     entries.append([special.get(url, title), url, group or 'The Last Fleet'])
+    if url == 'wiki/runners-lite/weapons/':
+        for key, name in re.findall(r'<li id="([^"]+)" data-group="[^"]+"[^>]*>\s*<a class="model-card".*?<b>([^<]+)</b>', source, re.S):
+            entries.append([html.unescape(name), url+'#'+key, 'Runners Lite / Weapons'])
     if url == 'runners/wiki/ports.html':
         for key, name in re.findall('<section class="port" id="([^"]+)"><h2>(.*?)</h2>', source):
             entries.append([html.unescape(name), url+'#'+key, 'Runners / Ports'])

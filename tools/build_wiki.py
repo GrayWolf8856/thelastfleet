@@ -1029,11 +1029,15 @@ def render_wiki_home(items, chrome):
       <li><a href="runners/equipment/"><b>Equipment</b><span>Browse gear for your boat.</span></a></li>
       <li><a href="runners/concept-art/"><b>Concept art</b><span>Explore the art of Runners.</span></a></li>
     </ul>
+    <h2>Runners Lite</h2>
+    <ul class="wiki-sections">
+      <li><a href="runners-lite/weapons/"><b>Weapon models</b><span>See the gear on deck and in the studio.</span></a></li>
+      <li><a href="../runners-lite/#trailer"><b>Gameplay trailer</b><span>Watch Runners Lite at sea.</span></a></li>
+    </ul>
     <h2>More games</h2>
     <ul class="wiki-sections">
       <li><a href="../holdout/support.html"><b>Holdout</b><span>Support and frequently asked questions.</span></a></li>
       <li><a href="../artemis-protocol/#fleet"><b>Artemis Protocol</b><span>Meet the fleet and explore the factions.</span></a></li>
-      <li><a href="../runners-lite/#trailer"><b>Runners Lite</b><span>Watch the gameplay trailer.</span></a></li>
       <li><a href="../mayday/"><b>Mayday</b><span>Explore radio rescue.</span></a></li>
       <li><a href="../tradewinds/"><b>Tradewinds</b><span>See life on a trading rig.</span></a></li>
       <li><a href="../breakwater/"><b>Breakwater</b><span>Discover the port builder.</span></a></li>

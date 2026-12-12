@@ -110,6 +110,7 @@
     ['Holdout support','holdout/support.html','Holdout'],
     ['Artemis Protocol fleet','artemis-protocol/#fleet','Artemis Protocol'],
     ['Runners resources','wiki/runners/','Ships, gear and lore'],
+    ['Weapon models','wiki/runners-lite/weapons/','Runners Lite'],
     ['World map','runners/world/','Runners'],
     ['Ports','runners/wiki/ports.html','Runners'],
     ['Factions','runners/wiki/factions/','Runners'],
