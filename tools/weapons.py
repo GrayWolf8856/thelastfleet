@@ -353,6 +353,7 @@ def render_pages(site, page, chrome, game, ref, esc, slug, item_url=None):
     body = ['    <h1 class="h-st">Weapons</h1>',
             '    <p class="wiki-note">Runners is in development. Details will change.</p>',
             '    <p class="wiki-lead">Find weapons and combat gear in Runners and Runners Lite. Each page shows where to fit it, how it works and where to buy or recover it.</p>',
+            '<p><a href="../../runners-lite/weapons/index.html">See the Runners Lite models on deck and in the studio.</a></p>',
             '    <p class="ship-meta">%d fittings · 2045 weapons in both editions</p>' % len(ws),
             '<blockquote class="atlas">%s<cite>World Atlas, Weapons in 2055</cite></blockquote>' % ''.join('<p>%s</p>' % esc(x) for x in LORE),
             '<nav class="cls-jump">%s</nav>' % ''.join('<a href="#%s">%s</a>' % (gk, esc(gt)) for gk, gt, _, ids in GROUPS if any(w['group'] == gk for w in ws))]
@@ -370,4 +371,6 @@ def render_pages(site, page, chrome, game, ref, esc, slug, item_url=None):
     crumbs = [('Wiki', '../../index.html'), ('Runners', '../index.html'), ('Weapons', None)]
     pages['runners/weapons/index.html'] = page(chrome, 3, 'Weapons — Runners', 'Every weapon in Runners, The Last Fleet: damage, range, price and where to get it.',
                                                crumbs, '\n    '.join(body), kick='Runners')
+    from lite_weapons import DIRECTORY, render_gallery
+    pages[DIRECTORY + 'index.html'] = render_gallery(site, page, chrome, GROUPS)
     return pages, ws, gone
