@@ -106,14 +106,15 @@
     ['All games','#games','The Last Fleet']
   ];
   const resources = [
-    ['World map','runners/world/','Runners'],
+    ['All resources','wiki/','All games'],
+    ['Holdout support','holdout/support.html','Holdout'],
+    ['Artemis Protocol fleet','artemis-protocol/#fleet','Artemis Protocol'],
     ['Runners resources','wiki/runners/','Ships, gear and lore'],
+    ['World map','runners/world/','Runners'],
     ['Ports','runners/wiki/ports.html','Runners'],
     ['Factions','runners/wiki/factions/','Runners'],
     ['Compare ships','wiki/runners/ships/fleet.html','Runners'],
     ['Fleet Voices','runners/voices.html','Runners'],
-    ['Support','holdout/support.html','Holdout'],
-    ['All resources','wiki/','All games'],
     ['Fleet news','#news','The Last Fleet'],
     ['Trailers','#watch','The Last Fleet'],
     ['Community','#join','The Last Fleet']
@@ -157,7 +158,7 @@
   let index;
   function search() {
     const q = input.value.trim().toLowerCase();
-    if (!q) return render(resources.slice(0,5));
+    if (!q) return render(games.slice(0,7));
     if (!index) {list.textContent='Loading…';return;}
     const words = q.split(/\s+/);
     const hits = index.map(([name,path,info]) => {
@@ -182,7 +183,7 @@
       panel.querySelector('strong').textContent = ['Games','Wiki & resources','Search The Last Fleet'][i];
       input.hidden = i!==2;
       input.value='';
-      render([games,resources,resources.slice(0,5)][i]);
+      render([games,resources,games.slice(0,7)][i]);
       panel.showModal();
       panel.scrollTop=0;
       if (i!==2) return;

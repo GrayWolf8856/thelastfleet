@@ -51,3 +51,14 @@ section.hero:has(.fleet-actions){height:auto;min-height:max(100svh,720px);max-he
  .game-list a{padding:12px;font-size:16px}
  .game-list small{font-size:13px}
 }
+
+@media(min-width:901px){
+ #games .game-list{grid-template-columns:repeat(12,minmax(0,1fr))}
+ #games .game-list a{grid-column:span 4}
+ #games .game-list a:nth-child(n+4){grid-column:span 3}
+}
+@media(max-width:900px){
+ #games .game-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #games .game-list a{grid-column:span 1}
+ #games .game-list a:first-child{grid-column:span 2}
+}
