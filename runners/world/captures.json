@@ -44,7 +44,8 @@
     },
     {
      "file": "img/ports/breakwater_2.jpg",
-     "alt": "Deck-height view inside Breakwater: one of the rig platforms with lit windows and a derrick, a tug and a fuel boat at anchor, the patched wall behind."
+     "captured_from": "Runners Full, Mac capture from the harbor tug update",
+     "alt": "A view from the water beneath Breakwater's rust-streaked rig platforms, with cranes overhead and quay buildings along the wall."
     }
    ]
   },
@@ -57,7 +58,8 @@
     },
     {
      "file": "img/ports/last_resort_2.jpg",
-     "alt": "Deck-height view between the two cruise liners, their cabin windows lit, looking at the small pier with cranes, a tug and other boats."
+     "captured_from": "Runners Full, Mac capture from the harbor tug update",
+     "alt": "Deck-height view at The Last Resort with the Recovery Workboat by the crane pier, a fuel boat to the left and a liner behind."
     }
    ]
   },
@@ -283,7 +285,8 @@
    "name": "Barge-Hound",
    "in_game": true,
    "file": "img/ships/barge_hound.jpg",
-   "alt": "The Barge-Hound, a rust-streaked grey-green tug with a heavy black bow fender, red towing gear, a lifeboat and a tall mast with a lamp.",
+   "captured_from": "Runners Full, Mac capture from the harbor tug update",
+   "alt": "The grey Barge-Hound, hull 22, with yellow deck fittings and its wheelhouse aft.",
    "kind": "player hull"
   },
   "skipjack": {
@@ -374,7 +377,8 @@
    "name": "TUG",
    "in_game": true,
    "file": "img/ships/tug.jpg",
-   "alt": "A grey harbour tug with a black bow fender, orange towing gear, an orange lifeboat and a lit wheelhouse.",
+   "captured_from": "Runners Full, Mac capture from the harbor tug update",
+   "alt": "The grey Recovery Workboat, hull 19, with its open towing gantry astern.",
    "kind": "traffic"
   },
   "fishing_boat": {
