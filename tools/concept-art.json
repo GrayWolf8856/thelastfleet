@@ -1,6 +1,144 @@
 {
   "entries": [
     {
+      "slug": "postwar-seas",
+      "title": "Postwar Seas",
+      "subtitle": "A salvage boat crosses a drowned city, outruns a squall and follows the lights home.",
+      "status": "Atmosphere studies",
+      "date": "2026-12-11",
+      "summary": "These sixteen paintings began as lighting and atmosphere studies for Runners Lite. Four of them shaped the look of both games. Look for the oil around wrecks, the flooded streets, the ash haze and the sunlight breaking through the clouds.",
+      "works": [
+        {
+          "title": "Oil on the water",
+          "alt": "A slick of iridescent oil curls out from a rusting shipwreck beside a salvage boat.",
+          "image": "postwar-01-oil-on-the-water.jpg",
+          "thumbnail": "postwar-01-oil-on-the-water-small.jpg",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "title": "Drifting cargo",
+          "alt": "A container juts out of the water beside a trail of drifting crates and pallets.",
+          "image": "postwar-02-drifting-cargo.jpg",
+          "thumbnail": "postwar-02-drifting-cargo-small.jpg",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "title": "Drowned city",
+          "alt": "A small workboat enters a flooded avenue between hollow towers and a tilted glass building.",
+          "image": "postwar-03-drowned-city.jpg",
+          "thumbnail": "postwar-03-drowned-city-small.jpg",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "title": "The broken crossing",
+          "alt": "A workboat heads for a gap beneath the hanging cables of a broken suspension bridge.",
+          "image": "postwar-04-the-broken-crossing.jpg",
+          "thumbnail": "postwar-04-the-broken-crossing-small.jpg",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "title": "Dead platform",
+          "alt": "An abandoned offshore platform lists toward a workboat as smoke rises along the coast.",
+          "image": "postwar-05-dead-platform.jpg",
+          "thumbnail": "postwar-05-dead-platform-small.jpg",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "title": "Ship graveyard",
+          "alt": "Towering rusted bows and the rounded hull of a capsized freighter close in on a small boat.",
+          "image": "postwar-06-ship-graveyard.jpg",
+          "thumbnail": "postwar-06-ship-graveyard-small.jpg",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "title": "Storm shelf",
+          "alt": "Lightning forks down from a wall of dark rain ahead of a lone boat.",
+          "image": "postwar-07-storm-shelf.jpg",
+          "thumbnail": "postwar-07-storm-shelf-small.jpg",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "title": "Ash haze",
+          "alt": "A pale sun and the silhouettes of industrial chimneys hang above an ochre horizon.",
+          "image": "postwar-08-ash-haze.jpg",
+          "thumbnail": "postwar-08-ash-haze-small.jpg",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "title": "A break in the clouds",
+          "alt": "A shaft of sunlight catches a patch of sea near a distant drilling rig.",
+          "image": "postwar-09-sun-break.jpg",
+          "thumbnail": "postwar-09-sun-break-small.jpg",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "title": "Patched workshop",
+          "alt": "An amber light shines over a workshop door surrounded by rusted corrugated panels.",
+          "image": "postwar-10-patched-workshop.jpg",
+          "thumbnail": "postwar-10-patched-workshop-small.jpg",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "title": "Rig lights",
+          "alt": "Orange windows and crane lights reflect in the waves beneath a working platform at dusk.",
+          "image": "postwar-11-rig-lights.jpg",
+          "thumbnail": "postwar-11-rig-lights-small.jpg",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "title": "Port of refuge",
+          "alt": "A boat enters a rain-soaked channel lined with the warm lights of a settlement.",
+          "image": "postwar-12-port-refuge.jpg",
+          "thumbnail": "postwar-12-port-refuge-small.jpg",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "title": "Loose steel",
+          "alt": "Frayed cables, torn cloth and steel beams hang above a deck railing.",
+          "image": "postwar-13-loose-steel.jpg",
+          "thumbnail": "postwar-13-loose-steel-small.jpg",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "title": "Radio static",
+          "alt": "A radio dial glows inside the wheelhouse beneath a rain-streaked window.",
+          "image": "postwar-14-radio-static.jpg",
+          "thumbnail": "postwar-14-radio-static-small.jpg",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "title": "An unseen foghorn",
+          "alt": "A boat sweeps a searchlight through the fog toward a single red navigation buoy.",
+          "image": "postwar-15-fog-horn.jpg",
+          "thumbnail": "postwar-15-fog-horn-small.jpg",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "title": "One light left",
+          "alt": "One lamp lights a ladder leading up the flooded side of a building.",
+          "image": "postwar-16-one-light.jpg",
+          "thumbnail": "postwar-16-one-light-small.jpg",
+          "width": 1672,
+          "height": 941
+        }
+      ]
+    },
+    {
       "slug": "remnant-of-ash",
       "title": "The Remnant of Ash",
       "subtitle": "A fleet rebuilt in scorched steel and ash",
@@ -13,11 +151,37 @@
       "alt": "Ship concept sheet: a soot-black armoured runner with large pale dragged handprints, mismatched steel armour, chains, boarding gear and amber work lights, with runner and corvette profiles below.",
       "summary": "The Remnant of Ash believe the Exchange was the Rapture and those left behind are already damned. Their ships carry that belief in scorched steel, ash-grey marks and rough repairs.",
       "details": [
-        ["The dragged hand", "A palm smudge with five long grey streaks running down the hull toward the waterline. Smaller marks carry the same identity around the bridge."],
-        ["Salvaged armour", "Mismatched steel plates, exposed bolts and repair seams change the outline of the bridge and gun positions."],
-        ["A working pirate ship", "Stowed boarding ladders, tow chains, grappling lines and sheltered work lights make the deck feel used and repeatedly rebuilt."]
+        [
+          "The dragged hand",
+          "A palm smudge with five long grey streaks running down the hull toward the waterline. Smaller marks carry the same identity around the bridge."
+        ],
+        [
+          "Salvaged armour",
+          "Mismatched steel plates, exposed bolts and repair seams change the outline of the bridge and gun positions."
+        ],
+        [
+          "A working pirate ship",
+          "Stowed boarding ladders, tow chains, grappling lines and sheltered work lights make the deck feel used and repeatedly rebuilt."
+        ]
       ],
-      "palette": [["Soot charcoal", "#252827"], ["Ash grey", "#A9A79C"], ["Oxidized steel", "#744936"], ["Work-light amber", "#D69B48"]]
+      "palette": [
+        [
+          "Soot charcoal",
+          "#252827"
+        ],
+        [
+          "Ash grey",
+          "#A9A79C"
+        ],
+        [
+          "Oxidized steel",
+          "#744936"
+        ],
+        [
+          "Work-light amber",
+          "#D69B48"
+        ]
+      ]
     }
   ]
 }
