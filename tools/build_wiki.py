@@ -690,6 +690,41 @@ def build_items(a, images):
 
 
 # ---------------------------------------------------------------- writing pictures
+HULL_PHOTOS = 'runners/hull-photos'
+PAINT_STUDIES = [
+    ('lite-refit', 'Lite · Orange after a clean refit', 'Scuffed orange plates and the white 001 stencil'),
+    ('lite-mid', 'Lite · After time at sea', 'Orange paint wearing thin around the seams and waterline'),
+    ('lite-worn', 'Lite · Heavy wear', 'Long rust streaks below the cabin and salt along the orange hull'),
+    ('full-orange', 'Full · Orange paint', 'Dark rust runs over orange paint and around the tyre fenders'),
+    ('full-blue', 'Full · Blue and white paint', 'The same worn plates under blue paint with yellow rails'),
+    ('lite-blue', 'Lite · Blue and white after a clean refit', 'Chips in the blue paint below the yellow rails'),
+]
+
+
+def add_hull_portrait(it, out):
+    """Use the at-sea view for browsing. Keep the existing deck views and fleet table."""
+    if it['section'] not in ('ships', 'npc', 'dressed', 'drones', 'pirates', 'bounties'):
+        return
+    if it['status'] not in ('approved', 'final', 'review'):
+        return
+    stem = HULL_PHOTOS + '/' + slug(it['id'])
+    large, small = stem + '.jpg', stem + '-small.jpg'
+    if not os.path.isfile(os.path.join(out, large)):
+        return
+    if not os.path.isfile(os.path.join(out, small)):
+        raise ValueError('Missing hull thumbnail ' + small)
+    it['pictures'].insert(0, dict(src=large, caption='Runners Full · Weathered steel',
+                                   alt=it['name'] + ' at sea, with salt and rust on the paintwork'))
+    it['thumb'] = small
+    if it['id'] == 'S-00':
+        it['paint_studies'] = []
+        for key, caption, alt in PAINT_STUDIES:
+            src = HULL_PHOTOS + '/' + key + '.jpg'
+            if not os.path.isfile(os.path.join(out, src)):
+                raise ValueError('Missing paint study ' + src)
+            it['paint_studies'].append(dict(src=src, caption=caption, alt=alt))
+
+
 def make_pictures(items, images):
     for it in items:
         sec, base = it['section'], slug('%s-%s' % (it['id'], it['name']))
@@ -748,6 +783,8 @@ def make_pictures(items, images):
                 it['thumb'] = images.make(os.path.join(images.out, deck_views[0]['src']),
                                           'runners/img/thumb/%s.jpg' % base, maxpx=480, quality=74)
 
+        add_hull_portrait(it, images.out)
+
 
 # ---------------------------------------------------------------- rendering pages
 def item_url(it): return '%s.html' % slug('%s-%s' % (it['id'], it['name']))
@@ -765,9 +802,13 @@ def facts_html(rows):
 def gallery(it, depth_to_wiki):
     if not it['pictures']:
         return '<div class="nocap"><p>%s</p></div>' % ('No pictures: not used' if it['status'] == 'notused' else 'Pictures to come')
+    return picture_grid(it['pictures'], depth_to_wiki)
+
+
+def picture_grid(pictures, depth_to_wiki):
     return '<div class="gal caps wiki-gal">%s</div>' % ''.join(
         '<figure><a href="%s"><img src="%s" alt="%s" loading="lazy"></a><figcaption>%s</figcaption></figure>' % (
-            esc(depth_to_wiki + p['src']), esc(depth_to_wiki + p['src']), esc(p['alt']), esc(p['caption'])) for p in it['pictures'])
+            esc(depth_to_wiki + p['src']), esc(depth_to_wiki + p['src']), esc(p['alt']), esc(p['caption'])) for p in pictures)
 
 
 def status_block(it):
@@ -803,6 +844,12 @@ def render_item(it, a, chrome, by_id):
         body.append('<p class="ship-meta">%s · Level %s · %s</p>' % (esc(it['cls']), esc(it['level']), esc(it['id'])))
         if it.get('quote'): body.append('<p class="wiki-lead">%s</p>' % md_inline(it['quote']))
         body.append(gallery(it, W))
+        if it.get('paint_studies'):
+            body.append('<h2 id="paint-and-wear">Paint and wear</h2>'
+                        '<p>Look just below the cabin, beside the white 001. In Full, the rust streaks stay when you '
+                        'change the hull colour. In Lite, a clean refit removes the rust. Dents and old patches '
+                        'still show through the paint. Salt and rust build up again as you sail.</p>')
+            body.append(picture_grid(it['paint_studies'], W))
         st = it['stats']
         rows = [(k, md_inline(v)) for k, v in it['table']] or [
             ('Size', '%s m long, %s m beam' % (st['length'], st['beam']) if st.get('length') else None), ('Speed', '%s m/s' % st['speed'] if st.get('speed') else None),
@@ -901,6 +948,9 @@ def render_section(key, items, a, chrome, by_id):
     body = ['    <h1 class="h-st">%s</h1>' % esc(title), '    <p class="wiki-lead">%s</p>' % esc(blurb), '    <p class="ship-meta">%d in all · %s</p>' % (len(items), esc(summary))]
     if key == 'ships':
         body.append('<p class="lore-link"><a class="btn" href="fleet.html">See the whole fleet in one table: pictures and every stat</a></p>')
+        if by_id.get('S-00', {}).get('paint_studies'):
+            body.append('<p><a href="%s#paint-and-wear">Compare paint and wear on the Rust Bucket in Full and Lite</a></p>'
+                        % item_url(by_id['S-00']))
     if len(groups) > 1:
         body.append('<nav class="cls-jump">%s</nav>' % ''.join('<a href="#%s">%s</a>' % (g[0], re.sub(r'<[^>]+>', '', g[1])) for g in groups))
     if key == 'bounties':

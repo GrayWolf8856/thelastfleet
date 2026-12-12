@@ -89,6 +89,18 @@ The ship cards and fleet table read container capacity and separate pallet space
 Pictures are picked by name: whole-ship views (bow quarter, side, stern quarter) first. Close-ups, damage, check sheets,
 drafts and other versions are skipped. To change a pick, change the `GOOD` and `BAD` lists in the script, not the page.
 
+## Runners hull portraits
+
+The first picture on each ship page shows the hull at sea in Full. Put the web JPEGs in
+`wiki/runners/hull-photos/` as a pair named after the lowercase wiki ID, for example
+`s-00.jpg` (1600 × 1000) and `s-00-small.jpg` (480 × 300). The small picture appears on the
+section card. The fleet table keeps its loaded deck view. Leave the pictures off entries marked
+**Not used** and the two raft entries without exposed plating. A picture does not change a design's status.
+
+The Rust Bucket also has a paint comparison. Keep the same framing on the hull number for the Full and
+Lite stills, and update `PAINT_STUDIES` in `build_wiki.py` when changing the captions or filenames.
+These JPEGs live outside the generated model image cache. Run the normal wiki build to include them.
+
 ## Adding a game later
 
 Give a game its own
