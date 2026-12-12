@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="stylesheet" href="fleet.css">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Last Fleet — Naval games from Crosswake Studios</title>
@@ -43,25 +44,19 @@ img{display:block;max-width:100%}
 .nav nav a{opacity:.85}.nav nav a:hover{opacity:1;color:var(--gold)}
 .menu{display:none;font:inherit;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;background:none;border:0;color:#fff;padding:10px 0;align-items:center;gap:10px;cursor:pointer}
 .menu i{display:inline-block;width:24px;height:8px;border-top:1.5px solid #fff;border-bottom:1.5px solid #fff}
-.drawer{display:none;position:fixed;inset:0;z-index:40;background:rgba(10,9,8,.97);backdrop-filter:blur(12px);padding:100px 32px 40px;overflow:auto}
-.drawer.open{display:block}
-.drawer a{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
-.drawer a.st{font-size:2.2rem}
-.drawer .cap{display:block;margin:28px 0 6px}
-.drawer .x{position:absolute;top:26px;right:32px;font:inherit;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;background:none;border:0;color:#fff;cursor:pointer;padding:10px 0}
 
 /* Hero */
 .hero{position:relative;height:100vh;min-height:720px;max-height:1000px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
 .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:scale(1.06);animation:push 22s ease-out forwards}
 @keyframes push{to{transform:scale(1)}}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 2%,rgba(10,9,8,.35) 42%,rgba(10,9,8,.3) 70%,rgba(10,9,8,.65) 100%)}
+.hero::before{z-index:1;content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 2%,rgba(10,9,8,.35) 42%,rgba(10,9,8,.3) 70%,rgba(10,9,8,.65) 100%)}
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 220px rgba(0,0,0,.75)}
 .hero .w{position:relative;z-index:2;width:100%;padding-bottom:50px}
 .tester{display:inline-flex;align-items:center;gap:12px;margin-bottom:26px;padding:7px 16px 7px 7px;border:1px solid rgba(227,181,92,.45);background:rgba(10,9,8,.55);backdrop-filter:blur(8px);font-size:.84rem}
 .tester b{background:var(--gold);color:#14110c;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;padding:4px 9px;font-weight:700}
 .tester:hover{border-color:var(--gold)}
 .hero .cap{display:block;margin-bottom:18px;text-shadow:0 1px 12px rgba(0,0,0,.9)}
-.mega{font-size:clamp(5rem,17.5vw,17rem);margin:0 0 0 -.04em;color:#fff;text-shadow:0 10px 60px rgba(0,0,0,.5)}
+.mega{font-size:clamp(5rem,min(17vw,24vh),15rem);margin:0 0 0 -.04em;color:#fff;text-shadow:0 10px 60px rgba(0,0,0,.5)}
 .under{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;margin-top:30px;padding-top:28px;border-top:1px solid var(--line)}
 .under p{margin:0;max-width:560px;color:#d8d2c7;font-size:1.08rem}
 .play{display:flex;align-items:center;gap:18px;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase}
@@ -69,15 +64,6 @@ img{display:block;max-width:100%}
 .play b::before{content:"";margin-left:4px;border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}
 .play:hover b{background:var(--gold);border-color:var(--gold)}
 .scroll{position:absolute;z-index:2;right:48px;top:50%;writing-mode:vertical-rl;font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;color:var(--soft)}
-
-/* Game-name ticker */
-.marq{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:22px 0}
-.marq div{display:inline-block;animation:mq 40s linear infinite}
-.marq:hover div{animation-play-state:paused}
-.marq a{display:inline-block;font-size:2.4rem;margin-right:40px;color:transparent;-webkit-text-stroke:1px rgba(244,239,230,.4);transition:color .2s}
-.marq a.f{color:var(--gold);-webkit-text-stroke:0}
-.marq a:hover{color:#fff;-webkit-text-stroke:0}
-@keyframes mq{to{transform:translateX(-50%)}}
 
 /* Featured games: one chapter each */
 .ch{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:640px;border-bottom:1px solid var(--line)}
@@ -200,31 +186,15 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;font-size:.9rem}
   <div class="w">
     <a class="brand" href="index.html"><b>The Last Fleet</b><span>Crosswake Studios</span></a>
     <nav aria-label="Site">
+      <a href="runners/world/">Runners world map</a>
       <a href="#games">Games</a>
       <a href="#watch">Trailers</a>
       <a href="wiki/">Wiki</a>
       <a href="#join">Join</a>
     </nav>
-    <button class="menu" type="button" aria-controls="drawer" aria-expanded="false">Menu <i></i></button>
+    <a class="menu" href="#games">Games</a>
   </div>
 </header>
-
-<div class="drawer" id="drawer" role="dialog" aria-label="Menu">
-  <button class="x" type="button">Close ✕</button>
-  <span class="cap">The games</span>
-  <a class="st" href="artemis-protocol/">Artemis Protocol</a>
-  <a class="st" href="holdout/">Holdout</a>
-  <a class="st" href="runners/">Runners</a>
-  <a class="st" href="runners-lite/">Runners Lite</a>
-  <a class="st" href="tradewinds/">Tradewinds</a>
-  <a class="st" href="mayday/">Mayday</a>
-  <a class="st" href="breakwater/">Breakwater</a>
-  <span class="cap">More</span>
-  <a href="#watch">Trailers</a>
-  <a href="wiki/">Wiki</a>
-  <a href="holdout/testers.html">Test Holdout early</a>
-  <a href="https://discord.gg/N4xDqqQ7GF" target="_blank" rel="noopener">Discord</a>
-</div>
 
 <section class="hero">
   <img class="bg" src="artemis-protocol/img/10_artemis_dusk.jpg" alt="The carrier ARTEMIS and her battle group at dusk" fetchpriority="high">
@@ -237,16 +207,27 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;font-size:.9rem}
       <p>A drowned Earth after a war that nobody won. The last ships of the old navies, and the people who salvage, trade and run cargo around them, try to survive.</p>
       <a class="play" href="#watch"><b></b>Watch the trailer</a>
     </div>
+    <div class="fleet-actions"><a href="runners/world/">Runners world map</a><a href="wiki/">Wiki &amp; resources</a></div>
   </div>
 </section>
 
-<div class="marq"><div>
-  <a class="st f" href="artemis-protocol/">Artemis Protocol</a><a class="st" href="holdout/">Holdout</a><a class="st f" href="runners/">Runners</a><a class="st" href="runners-lite/">Runners Lite</a><a class="st f" href="mayday/">Mayday</a><a class="st" href="tradewinds/">Tradewinds</a><a class="st f" href="breakwater/">Breakwater</a>
-  <span aria-hidden="true"><a class="st f" href="artemis-protocol/" tabindex="-1">Artemis Protocol</a><a class="st" href="holdout/" tabindex="-1">Holdout</a><a class="st f" href="runners/" tabindex="-1">Runners</a><a class="st" href="runners-lite/" tabindex="-1">Runners Lite</a><a class="st f" href="mayday/" tabindex="-1">Mayday</a><a class="st" href="tradewinds/" tabindex="-1">Tradewinds</a><a class="st f" href="breakwater/" tabindex="-1">Breakwater</a></span>
-</div></div>
+<div class="fleet-strip"><a href="runners/world/">Runners world map</a><a href="runners/wiki/ports.html">Ports</a><a href="wiki/runners/ships/fleet.html">Compare ships</a><a href="holdout/support.html">Holdout support</a><a href="wiki/">All resources</a></div>
 
 <!-- Featured games. To feature a different game, swap a chapter's picture, text and links. -->
 <section id="games">
+  <div class="w directory">
+    <h2 class="st">All games</h2>
+    <div class="game-list">
+      <a href="holdout/">Holdout<small>iPhone · Out now</small></a>
+      <a href="artemis-protocol/">Artemis Protocol<small>Mac &amp; Windows · Patreon playtest</small></a>
+      <a href="runners/">Runners<small>Mac &amp; Windows · In development</small></a>
+      <a href="runners-lite/">Runners Lite<small>iPhone · In development</small></a>
+      <a href="tradewinds/">Tradewinds<small>Trading post · In development</small></a>
+      <a href="mayday/">Mayday<small>Radio rescue · In development</small></a>
+      <a href="breakwater/">Breakwater<small>Port builder · First look to come</small></a>
+      <a href="wiki/">Wiki &amp; resources<small>Maps, ships and guides →</small></a>
+    </div>
+  </div>
   <article class="ch">
     <div class="pic"><img src="artemis-protocol/img/06_artemis_storm_front.jpg" alt="ARTEMIS under fire in a storm" loading="lazy"></div>
     <div class="txt">
@@ -287,6 +268,14 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;font-size:.9rem}
   </div>
 </section>
 
+<section class="w directory" id="news">
+  <h2 class="st">Fleet news</h2>
+  <div class="game-list">
+    <a href="wiki/runners/concept-art/postwar-seas.html">Postwar Seas<small>See 16 paintings from the world of Runners →</small></a>
+    <a href="holdout/">Holdout on iPhone<small>Explore the game and get it on the App Store →</small></a>
+    <a href="runners/voices.html">Fleet Voices<small>Record radio chatter for Runners →</small></a>
+  </div>
+</section>
 <section class="watch" id="watch">
   <div class="w">
     <div class="head">
@@ -373,24 +362,13 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;font-size:.9rem}
 </footer>
 
 <script>
-// Homepage only: solid header after scrolling, and the phone menu.
+// Homepage only: solid header after scrolling.
 (function () {
   var nav = document.querySelector('.nav');
   function onScroll() { nav.classList.toggle('solid', window.scrollY > 40); }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  var drawer = document.getElementById('drawer');
-  var btn = document.querySelector('.menu');
-  function set(open) {
-    drawer.classList.toggle('open', open);
-    btn.setAttribute('aria-expanded', open);
-    document.body.style.overflow = open ? 'hidden' : '';
-  }
-  btn.addEventListener('click', function () { set(true); });
-  drawer.querySelector('.x').addEventListener('click', function () { set(false); });
-  drawer.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
 })();
 </script>
 </body>
