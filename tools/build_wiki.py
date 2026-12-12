@@ -995,36 +995,50 @@ def render_runners_home(items, a, chrome, built):
     tally = ''.join('<div><dt>%s</dt><dd>%d</dd></div>' % (esc(STATUS[k][0]), counts.get(k, 0)) for k, _ in STATUS_HELP if counts.get(k))
     body = '''    <h1 class="h-st">Runners</h1>
     <p class="wiki-note">Runners is in development. Details will change.</p>
-    <p class="wiki-lead">Every ship and every piece of gear in Runners, with its pictures and where it stands. When a ship's final model is signed off, it is marked Final here.</p>
+    <h2>Explore the world</h2>
+    <ul class="wiki-sections">
+      <li><a href="../../runners/world/"><b>World map</b><span>Find ports, borders and pirate waters.</span></a></li>
+      <li><a href="../../runners/wiki/ports.html"><b>Ports</b><span>Check markets and meet the locals.</span></a></li>
+      <li><a href="../../runners/wiki/seas.html"><b>Seas</b><span>Explore the regions of the flooded world.</span></a></li>
+      <li><a href="../../runners/wiki/factions/"><b>Factions</b><span>Meet the six pirate factions.</span></a></li>
+      <li><a href="../../runners/wiki/lantern-rigs.html"><b>Oil rigs</b><span>Explore the Lantern rigs.</span></a></li>
+      <li><a href="../../runners/wiki/"><b>World guide</b><span>Read the history of 2055 and explore life at sea.</span></a></li>
+    </ul>
+    <h2>Ships and equipment</h2>
+    <p><a class="btn ghost" href="ships/fleet.html">Compare all player ships</a> <a class="btn ghost" href="../../runners/voices.html">Join Fleet Voices</a></p>
     <ul class="wiki-sections">%s</ul>
-    <h2>Where things stand</h2>
+    <details class="build-progress"><summary>Development status and model approvals</summary>
     <dl class="stats">%s</dl>
     <h2>What the marks mean</h2>
     <dl class="st-legend">%s</dl>
-    %s
-    <p class="f-draft">Updated %s. The full list is also in <a href="status.json">status.json</a>.</p>''' % (
-        ''.join(secs), tally, legend,
-        '<p class="lore-link"><a class="btn ghost" href="../../runners/wiki/index.html">The Runners wiki: factions, seas, ports and the world in 2055</a></p>' if (
-            os.path.isfile(os.path.join(a.site, 'runners/wiki/index.html')) or (a.lore_from and os.path.isfile(os.path.join(a.lore_from, 'runners/wiki/index.html')))) else '',
-        esc(built))
+    <p class="f-draft">Updated %s. <a href="status.json">Download status data</a></p></details>''' % (
+        ''.join(secs), tally, legend, esc(built))
     return page(chrome, 2, 'Runners', 'The ships and gear of Runners, The Last Fleet: pictures, stats and where each one stands.', [('Wiki', '../index.html'), ('Runners', None)], body)
 
 
 def render_wiki_home(items, chrome):
-    fin = sum(1 for i in items if i['status'] == 'final')
-    body = '''    <h1 class="h-st">The Last Fleet wiki</h1>
-    <p class="wiki-lead">The ships, gear and places of the games of The Last Fleet, in one place. Pictures only: the models themselves stay inside the games.</p>
+    body = '''    <h1 class="h-st">Wiki &amp; resources</h1>
+    <h2>Runners</h2>
     <ul class="wiki-sections">
-      <li><a href="runners/index.html"><b>Runners</b><span>Every ship and piece of gear: %d entries, %d with a final model.</span></a></li>
-      <li><a href="runners/ships/index.html"><b>Runners: player ships</b><span>The fleet by class, including the starter Rust Bucket.</span></a></li>
-      <li><a href="runners/ships/fleet.html"><b>Runners: the fleet table</b><span>Every player ship on one page, fully loaded, with her stats.</span></a></li>
-      <li><a href="runners/weapons/index.html"><b>Runners: weapons</b><span>Every weapon in the game, with its damage, range, price and where to get it.</span></a></li>
-      <li><a href="runners/concept-art/index.html"><b>Runners: Concept Art</b><span>Explore the visual ideas behind the ships, factions and places.</span></a></li>
-      <li><span class="soon"><b>Artemis Protocol</b><span>Coming later.</span></span></li>
-      <li><span class="soon"><b>Runners Lite</b><span>Coming later.</span></span></li>
+      <li><a href="../runners/world/"><b>World map</b><span>Find ports, borders and pirate waters.</span></a></li>
+      <li><a href="runners/"><b>All Runners resources</b><span>Browse ships, gear, factions, rigs and concept art.</span></a></li>
+      <li><a href="../runners/wiki/ports.html"><b>Ports</b><span>Plan your next trading run.</span></a></li>
+      <li><a href="../runners/wiki/"><b>World guide</b><span>Explore seas, factions and the history of 2055.</span></a></li>
+      <li><a href="runners/ships/fleet.html"><b>Compare ships</b><span>Compare speed, hull and cargo capacity.</span></a></li>
+      <li><a href="runners/ships/"><b>Player ships</b><span>Browse the fleet by class.</span></a></li>
+      <li><a href="runners/equipment/"><b>Equipment</b><span>Browse gear for your boat.</span></a></li>
+      <li><a href="runners/concept-art/"><b>Concept art</b><span>Explore the art of Runners.</span></a></li>
     </ul>
-    <p class="f-draft">The games are in development. What is here is the plan as it stands, and it will change.</p>''' % (len(items), fin)
-    return page(chrome, 1, 'The Last Fleet wiki', 'The ships, gear and places of The Last Fleet games.', [('Wiki', None)], body)
+    <h2>More games</h2>
+    <ul class="wiki-sections">
+      <li><a href="../holdout/support.html"><b>Holdout</b><span>Support and frequently asked questions.</span></a></li>
+      <li><a href="../artemis-protocol/#fleet"><b>Artemis Protocol</b><span>Meet the fleet and explore the factions.</span></a></li>
+      <li><a href="../runners-lite/#trailer"><b>Runners Lite</b><span>Watch the gameplay trailer.</span></a></li>
+      <li><a href="../mayday/"><b>Mayday</b><span>Explore radio rescue.</span></a></li>
+      <li><a href="../tradewinds/"><b>Tradewinds</b><span>See life on a trading rig.</span></a></li>
+      <li><a href="../breakwater/"><b>Breakwater</b><span>Discover the port builder.</span></a></li>
+    </ul>'''
+    return page(chrome, 1, 'Player resources', 'The ships, gear and places of The Last Fleet games.', [('Wiki', None)], body)
 
 
 # ---------------------------------------------------------------- main

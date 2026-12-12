@@ -86,3 +86,114 @@
     if (a.host && a.host !== location.host && /^https?:/.test(a.protocol)) event('out/' + a.host, location.pathname);
   }, true);
 })();
+
+// One header for the homepage, game pages and both wiki collections.
+// Keep the original HTML links available without JavaScript.
+(function () {
+  const header = document.querySelector('header.site,header#top');
+  const brand = header && header.querySelector('.brand');
+  if (!brand || !window.HTMLDialogElement) return;
+  const root = new URL('.', document.currentScript.src);
+  const url = path => new URL(path, root).href;
+  const games = [
+    ['Holdout','holdout/','iPhone · Out now'],
+    ['Artemis Protocol','artemis-protocol/','Mac & Windows · Patreon playtest'],
+    ['Runners','runners/','Mac & Windows · In development'],
+    ['Runners Lite','runners-lite/','iPhone · In development'],
+    ['Tradewinds','tradewinds/','Trading post · In development'],
+    ['Mayday','mayday/','Radio rescue · In development'],
+    ['Breakwater','breakwater/','Port builder · First look to come'],
+    ['All games','#games','The Last Fleet']
+  ];
+  const resources = [
+    ['World map','runners/world/','Runners'],
+    ['Runners resources','wiki/runners/','Ships, gear and lore'],
+    ['Ports','runners/wiki/ports.html','Runners'],
+    ['Factions','runners/wiki/factions/','Runners'],
+    ['Compare ships','wiki/runners/ships/fleet.html','Runners'],
+    ['Fleet Voices','runners/voices.html','Runners'],
+    ['Support','holdout/support.html','Holdout'],
+    ['All resources','wiki/','All games'],
+    ['Fleet news','#news','The Last Fleet'],
+    ['Trailers','#watch','The Last Fleet'],
+    ['Community','#join','The Last Fleet']
+  ];
+  // The atlas exporter owns the world guide. Connect its pages to the
+  // central directory even when the exporter refreshes the entire guide.
+  if (location.pathname.startsWith(new URL('runners/wiki/',root).pathname)) {
+    const crumbs = document.querySelector('.wiki-crumbs');
+    if (crumbs) {
+      const hub = document.createElement('a');
+      hub.href = url('wiki/runners/');
+      hub.textContent = 'Runners resources';
+      crumbs.prepend(hub,' › ');
+    }
+    if (location.pathname.replace(/index\.html$/, '') === new URL('runners/wiki/',root).pathname) {
+      document.querySelector('main h1').textContent='Runners world guide';
+    }
+  }
+  const bar = document.createElement('div');
+  bar.className = 'fleet-bar';
+  bar.innerHTML = '<nav class="fleet-links" aria-label="Site"><button>Games<span> ▾</span></button><button>Wiki<span> &amp; resources ▾</span></button><a href="'+url('#news')+'">News</a><a href="'+url('#watch')+'">Trailers</a><a href="'+url('#join')+'">Community</a><button>Search</button></nav>';
+  bar.prepend(brand);
+  header.replaceChildren(bar);
+  const panel = document.createElement('dialog');
+  panel.className = 'fleet-panel';
+  panel.setAttribute('aria-labelledby','fleet-title');
+  panel.innerHTML = '<div class="fleet-head"><strong id="fleet-title"></strong><button>Close</button></div><input type="search" aria-label="Search the site" placeholder="Search games, maps, ships and ports"><div class="fleet-list" aria-live="polite"></div>';
+  document.body.append(panel);
+  const input = panel.querySelector('input'), list = panel.lastElementChild;
+  function render(rows) {
+    list.replaceChildren();
+    for (const [name,path,info] of rows) {
+      const a = document.createElement('a'), small = document.createElement('small');
+      a.href = url(path);
+      small.textContent = info;
+      a.append(name,small);
+      list.append(a);
+    }
+    if (!rows.length) list.textContent = 'No matches. Try “map”, “Rust Bucket” or a game name.';
+  }
+  let index;
+  function search() {
+    const q = input.value.trim().toLowerCase();
+    if (!q) return render(resources.slice(0,5));
+    if (!index) {list.textContent='Loading…';return;}
+    const words = q.split(/\s+/);
+    const hits = index.map(([name,path,info]) => {
+      const title = name.toLowerCase();
+      const text = [title,info,path,path==='runners/world/'?'atlas chart maps':''].join(' ').toLowerCase();
+      const score = title===q?100:title.startsWith(q)?50:words.filter(w=>title.includes(w)).length*10;
+      return {row:[name,path,info],score,match:words.every(w=>text.includes(w))};
+    }).filter(hit=>hit.match).sort((a,b)=>b.score-a.score);
+    render(hits.map(hit=>hit.row));
+  }
+  input.addEventListener('input',search);
+  input.addEventListener('keydown',e=>{
+    if (e.key==='Escape') {e.preventDefault(); panel.close(); return;}
+    if (e.key==='Enter' && list.firstElementChild) list.firstElementChild.click();
+  });
+  panel.addEventListener('click',e=>{
+    if (e.target.closest('button,a') || e.target===panel) panel.close();
+  });
+  bar.querySelectorAll('button').forEach((button,i)=>{
+    button.setAttribute('aria-haspopup','dialog');
+    button.onclick = async ()=>{
+      panel.querySelector('strong').textContent = ['Games','Wiki & resources','Search The Last Fleet'][i];
+      input.hidden = i!==2;
+      input.value='';
+      render([games,resources,resources.slice(0,5)][i]);
+      panel.showModal();
+      panel.scrollTop=0;
+      if (i!==2) return;
+      input.focus();
+      if (index) return;
+      try {
+        index = await (await fetch(url('search.json'))).json();
+      } catch {
+        index = [...games,...resources];
+      }
+      if (!input.hidden) search();
+    };
+  });
+})();
