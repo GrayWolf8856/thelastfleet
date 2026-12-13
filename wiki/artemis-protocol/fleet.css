@@ -1,0 +1,102 @@
+/* Artemis Protocol fleet guide. */
+.ap { --sea:#83e9d8; --edge:#294357; --muted:#abc0ce; --panel:#101f2d; }
+.ap .wrap { max-width:1200px; }
+.ap [hidden] { display:none !important; }
+.ap :where(input,select,button,summary,a):focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+.ap button,.ap summary { cursor:pointer; }
+.ap .ap-banner {
+  background:linear-gradient(90deg,#071321 2%,#071321ee 35%,#07132122 90%),url(../../artemis-protocol/img/13_fleet_formation.jpg) center 55% /cover;
+  padding:clamp(18px,3vw,36px); border:1px solid var(--edge); border-radius:6px;
+}
+.ap .ap-banner h1.h-st { font-size:clamp(2.3rem,5.3vw,4.4rem); margin:0 0 .2em; }
+.ap .ap-banner p { max-width:52ch; margin:0; font-size:1.06rem; color:#e6f2fa; text-wrap:pretty; }
+.ap-paths { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin:22px 0 8px; }
+.ap-paths > div { border-left:2px solid var(--edge); padding-left:15px; }
+.ap-paths strong,.ap .station,.ap dt,.ap #boat-filters label {
+  display:block; color:var(--muted); font:700 .9rem/1.35 var(--hud); letter-spacing:.065em; text-transform:uppercase;
+}
+.ap-paths strong { color:var(--gold); }
+.ap-paths b { color:#f1f6fa; font:700 1.22rem/1.3 var(--hud); }
+.ap-paths p,.ap .ap-help li,.ap .ap-tail { color:#bfceda; font-size:.92rem; line-height:1.48; margin:.3em 0 0; }
+.ap kbd { font:inherit; color:white; border:1px solid #416681; border-radius:3px; padding:0 .3em; }
+.ap-help { border-bottom:1px solid var(--edge); margin:0 0 1em; }
+.ap-help summary,.ap .plan summary { min-height:44px; color:#96dbfa; font:600 1.07rem/1.4 var(--hud); padding:10px 0; }
+.ap-help ul { max-width:84ch; margin:0 0 1.2em; padding-left:1.35em; }
+.ap-help li::marker { color:var(--gold); }
+.ap-help li b { color:#f4fbff; }
+.ap #boat-filters { display:grid; grid-template-columns:1.6fr repeat(3,1fr); gap:4px 14px; }
+.ap input,.ap select {
+  color-scheme:dark; display:block; margin-top:5px; width:100%; appearance:auto; box-sizing:border-box;
+  font:500 1rem/1.3 system-ui,sans-serif; color:#eef8ff; background:#0c1a27; padding:8px 11px; min-height:44px; border:1px solid #425e72; border-radius:5px;
+}
+.ap input::placeholder { color:#9ab4c6; }
+.ap label { min-width:0; }
+.ap-count,.ap #boat-view > div { display:flex; align-items:center; gap:8px; justify-content:space-between; }
+.ap-count { grid-column:1/-1; color:var(--sea); font:700 1.1rem/1.3 var(--hud); }
+.ap-count button,.ap #boat-view button { background:none; border:0; color:#a6d9ff; font:600 1rem/1 var(--hud); min-height:44px; text-decoration:underline; text-underline-offset:4px; }
+.ap-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; align-items:start; }
+.ap-grid article { scroll-margin-top:94px; background:var(--panel); border:1px solid var(--edge); border-radius:7px; }
+.ap-grid article:target { border-color:var(--gold); box-shadow:0 0 0 2px #e3b55c55; }
+.ap .portrait { padding:0; background:#092a39; width:100%; border:0; display:block; position:relative; cursor:zoom-in; color:#fff; overflow:hidden; border-radius:6px 6px 0 0; }
+.ap .portrait:disabled { cursor:auto; }
+.ap .portrait:enabled::after { content:'⤢'; position:absolute; bottom:6px; right:9px; font:1.4rem/1 system-ui,sans-serif; color:var(--muted); }
+.ap .portrait:enabled:hover::after { color:white; }
+.ap .portrait img,.ap dialog img { width:100%; height:auto; display:block; }
+.ap .boat-text { padding:16px 18px 7px; }
+.ap .station { display:flex; flex-wrap:wrap; gap:6px 13px; align-items:center; font-size:.83rem; }
+.ap .station b { color:var(--gold); font-weight:700; }
+.ap .station.both b { color:var(--sea); }
+.ap .station span + span { color:var(--sea); }
+.ap .boat-text h2 { margin:.22em 0 0; padding:0; border:0; font:700 1.65rem/1.2 var(--hud); letter-spacing:0; text-transform:none; }
+.ap .boat-text h2 a { color:#fff; }
+.ap .purpose { line-height:1.45; font-size:.92rem; margin:4px 0 12px; min-height:4.35em; }
+.ap dl { margin:0; padding:10px 0; border-block:1px solid var(--edge); display:grid; grid-template-columns:.65fr 1fr 1.3fr; gap:9px 5px; }
+.ap dl > div:first-child { grid-column:1/-1; }
+.ap dt { font-size:.81rem; }
+.ap dd { margin:1px 0 0; font-size:.92rem; line-height:1.4; font-variant-numeric:tabular-nums; color:#fff; }
+.ap .plan summary,.ap .ready { margin:0; min-height:65px; font:700 1.05rem/1.3 var(--hud); }
+.ap .plan summary small,.ap .plan li small { display:block; color:var(--muted); font-size:.94rem; font-weight:500; }
+.ap .plan ol { margin:0; padding-left:1.2em; font-size:.92rem; }
+.ap .plan li { margin-bottom:.5em; }
+.ap .plan li::marker { color:var(--gold); }
+.ap .plan li small,.ap .plan p { font-size:.88rem; }
+.ap .ready { display:flex; align-items:center; color:var(--sea); }
+.ap .ap-tail { margin:1.25em 0; }
+.ap .ap-tail a { display:inline-block; margin-right:1.5em; }
+.ap #boat-view { width:min(94%,782px); max-width:100%; background:var(--panel); color:#fff; border:1px solid var(--edge); border-radius:6px; padding:0; }
+.ap #boat-view > div { padding:3px 16px; font:700 1.3rem/1.3 var(--hud); }
+.ap #boat-view::backdrop { background:#010912dc; }
+@media(max-width:990px) {
+  .ap-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .ap #boat-filters { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:10px; }
+}
+@media(max-width:740px) {
+  .ap-paths { grid-template-columns:1fr; gap:13px; }
+  .ap-paths strong { display:inline; margin-right:10px; }
+  .ap .ap-banner { background-image:linear-gradient(0deg,#071321f5,#07132188),url(../../artemis-protocol/img/13_fleet_formation.jpg); }
+  .ap .ap-banner p { font-size:.95rem; }
+  .ap-grid article { scroll-margin-top:125px; }
+}
+@media(max-width:650px) {
+  .ap-grid { grid-template-columns:1fr; }
+  .ap .wrap { padding-inline:14px; }
+  .ap .purpose { min-height:0; }
+  .ap #boat-filters { column-gap:8px; }
+  .ap input,.ap select { padding-inline:5px; }
+}
+@media(max-width:370px) {
+  .ap #boat-filters { grid-template-columns:1fr; }
+}
+@media(min-width:741px) {
+  .ap-grid.single article:not([hidden]) {
+    grid-column:1/-1;
+    display:grid;
+    grid-template-columns:minmax(0,1.1fr) minmax(320px,1fr);
+    align-items:center;
+    background:linear-gradient(90deg,#092a39 52%,var(--panel) 52%);
+  }
+  .ap-grid.single .boat-text { padding:22px 24px 10px; }
+  .ap-grid.single .purpose { min-height:0; }
+  .ap-grid.single .plan li { display:flex; gap:10px; justify-content:space-between; flex-wrap:wrap; }
+  .ap-grid.single .plan ol { padding-left:0; }
+}

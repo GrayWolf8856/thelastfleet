@@ -108,7 +108,7 @@
   const resources = [
     ['All resources','wiki/','All games'],
     ['Holdout support','holdout/support.html','Holdout'],
-    ['Artemis Protocol fleet','artemis-protocol/#fleet','Artemis Protocol'],
+    ['Boats and shipbuilding','wiki/artemis-protocol/','Artemis Protocol'],
     ['Runners resources','wiki/runners/','Ships, gear and lore'],
     ['Weapon models','wiki/runners-lite/weapons/','Runners Lite'],
     ['World map','runners/world/','Runners'],

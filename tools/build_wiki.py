@@ -1084,10 +1084,14 @@ def render_wiki_home(items, chrome):
       <li><a href="runners-lite/weapons/"><b>Weapon models</b><span>See the gear on deck and in the studio.</span></a></li>
       <li><a href="../runners-lite/#trailer"><b>Gameplay trailer</b><span>Watch Runners Lite at sea.</span></a></li>
     </ul>
+    <h2>Artemis Protocol</h2>
+    <ul class="wiki-sections">
+      <li><a href="artemis-protocol/"><b>Boats and shipbuilding</b><span>Find a hull, its build location, crew, cost and research path.</span></a></li>
+      <li><a href="../artemis-protocol/#fleet"><b>Meet the fleet</b><span>See ARTEMIS and her pre-war escorts.</span></a></li>
+    </ul>
     <h2>More games</h2>
     <ul class="wiki-sections">
       <li><a href="../holdout/support.html"><b>Holdout</b><span>Support and frequently asked questions.</span></a></li>
-      <li><a href="../artemis-protocol/#fleet"><b>Artemis Protocol</b><span>Meet the fleet and explore the factions.</span></a></li>
       <li><a href="../mayday/"><b>Mayday</b><span>Explore radio rescue.</span></a></li>
       <li><a href="../tradewinds/"><b>Tradewinds</b><span>See life on a trading rig.</span></a></li>
       <li><a href="../breakwater/"><b>Breakwater</b><span>Discover the port builder.</span></a></li>
@@ -1135,6 +1139,8 @@ def main():
         for i in g: pages['runners/%s/%s' % (k, item_url(i))] = render_item(i, a, chrome, by_id)
     pages['runners/ships/fleet.html'] = render_fleet_table(items, chrome)
     if not a.ships_only:
+        from build_artemis import render_guide
+        pages['artemis-protocol/index.html'] = render_guide(a.site, page, chrome)
         from concept_art import render_pages as render_concept_pages
         pages.update(render_concept_pages(a.site, page, chrome))
         from weapons import render_pages as render_weapon_pages
