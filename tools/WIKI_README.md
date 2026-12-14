@@ -133,3 +133,11 @@ On-deck screenshots use `fitted-full.jpg` and `fitted-lite.jpg` in the same weap
 Use Lite’s `FittingPhotos.model` with its runtime IDs to group the actual showroom models. Save the model ID for a reused picture under `models`. For a different on-deck appearance, add a dedicated picture under the fitting’s own ID in `photos`, as for the Scrapper’s starter. The ram bow has separate Scrapper and Gunrunner views. Three drone entries have an additional picture of the aircraft.
 
 The gallery uses stills from the Lite mobile renderer with the camera close to the ship, and studio renders with the game’s showroom materials. Keep pictures under `wiki/runners-lite/weapons/media/`. Use the ID with hyphens plus `-deck.jpg` or `-studio.jpg` at 1440 × 900 and `-deck-small.jpg` or `-studio-small.jpg` at 512 × 320. Drone portraits use `-flight.jpg`. No model or texture files belong here.
+
+## Artemis Protocol fleet guide
+
+Run `python3 -B tools/build_artemis.py` to generate the shipbuilding guide and its link on the wiki home page. Then run `python3 -B tools/build_search.py` for the individual boat links. The full build includes the guide. The page works without JavaScript. Search, mode filtering and portrait enlargement are optional enhancements.
+
+`tools/artemis-fleet.json` holds surface ship names, menu labels, prices, crew, times and ordered research paths. Match these to the RTS Shipbuilder list and the actual location checks in that game. A boat appearing in the list of candidates alone does not make it buildable at a rig. The crew and costs in the ship entries are per hull. Research prices are the normal, one-time values after the research ring multiplier and rounding. `rigs` is the campaign requirement and `matchRigs` applies to standalone matches.
+
+Use the current hull from the game for each studio portrait. Keep the 780 × 376 JPEG under `wiki/artemis-protocol/img/`, with the filename formed from the lowercase hyphenated display name. Update incoming links and search when changing a name. Only the pictures belong in this repository.
